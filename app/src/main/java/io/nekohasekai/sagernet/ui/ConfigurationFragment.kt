@@ -42,7 +42,7 @@ import androidx.fragment.app.viewModels
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import top.nkbe.mikubox.ui.component.mikuComposeView
-import top.nkbe.mikubox.ui.page.profiles.ProfilesScreen
+import com.neverlose.ui.QxNodesScreen
 import top.nkbe.mikubox.ui.page.profiles.ProfilesScreenCallbacks
 import top.nkbe.mikubox.ui.viewmodel.ProfilesViewModel
 import androidx.preference.PreferenceDataStore
@@ -199,7 +199,7 @@ class ConfigurationFragment @JvmOverloads constructor(
     ): View? {
         if (!select) {
             return mikuComposeView {
-                ProfilesScreen(
+                QxNodesScreen(
                     viewModel = profilesViewModel,
                     callbacks = ProfilesScreenCallbacks(
                         onOpenMenu = {
@@ -260,6 +260,12 @@ class ConfigurationFragment @JvmOverloads constructor(
                                 .showBlur()
                         },
                     ),
+                    onBack = {
+                        (activity as? MainActivity)?.displayFragmentWithId(
+                            R.id.nav_qx_home,
+                            reverseAnim = true,
+                        )
+                    },
                 )
             }
         }

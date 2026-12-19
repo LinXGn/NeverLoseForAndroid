@@ -814,8 +814,8 @@ seçeneği seç."</string>
     <string name="uwu_general_settings_title">Genel ayarlar</string>
     <string name="uwu_maintainer_title">Bu uygulama bakım aşamasındadır</string>
     <string name="uwu_maintainer_summary">Nari</string>
-    <string name="uwu_splash_title">"Miku Infinity ∞"</string>
-    <string name="uwu_splash_summary">Made by Nari</string>
+    <string name="uwu_splash_title">Never Loser</string>
+    <string name="uwu_splash_summary">Never Lose For Android</string>
     <string name="uwu_theme_settings_title">Tema ayarları</string>
     <string name="uwu_theme_settings_summary">Vurgu rengini kendin seç</string>
     <string name="uwu_banner_settings_title">Selam...</string>
@@ -836,7 +836,7 @@ seçeneği seç."</string>
     <string name="uwu_miku_height_summary">158 cm</string>
 
     <string name="uwu_nekobox">NekoBox</string>
-    <string name="uwu_mikubox">MikuBox</string>
+    <string name="uwu_mikubox">Never Loser</string>
     <string name="uwu_hatsune">Hatsune</string>
     <string name="uwu_hsskyboy">NkBe (NPCN)</string>
     <string name="uwu_big_thanks">Çok teşekkürler</string>

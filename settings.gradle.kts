@@ -18,5 +18,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MikuBoxForAndroid"
+rootProject.name = "NeverLose"
 include(":app")

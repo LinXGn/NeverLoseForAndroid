@@ -85,17 +85,6 @@
             android:exported="false" />
 
         <activity
-            android:name="com.neko.welcome.app.WelcomeActivity"
-            android:configChanges="uiMode|orientation|screenSize"
-            android:exported="true"
-            android:screenOrientation="portrait">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
-        <activity
             android:name="io.nekohasekai.sagernet.ui.MainActivity"
             android:configChanges="uiMode|orientation|screenSize"
             android:exported="true"
@@ -163,8 +152,13 @@
         <activity
             android:name="com.neko.splash.app.SplashActivity"
             android:configChanges="uiMode|orientation|screenSize"
-            android:exported="false"
-            android:screenOrientation="portrait" />
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name="com.neko.hostnamefinder.HostnameFinder"

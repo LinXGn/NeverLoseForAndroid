@@ -119,7 +119,7 @@ fun AboutScreen(
                     onOpenMenu = callbacks.onOpenMenu,
                     pills = { palette ->
                         MikuHeroGlassPill(
-                            text = "Miku ∞",
+                            text = stringResource(R.string.qx_internal_name),
                             heroPalette = palette,
                         )
                         if (state.singBoxVersion.isNotBlank()) {

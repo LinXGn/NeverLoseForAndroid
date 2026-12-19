@@ -218,7 +218,7 @@ fun Project.setupApp() {
             outputs.all {
                 this as BaseVariantOutputImpl
                 outputFileName = outputFileName
-                    .replace(project.name, "MikuBox-$versionName")
+                    .replace(project.name, "NeverLose-$versionName")
                     .replace("-mikubox", "")
                     .replace("-preview", "")
                     .replace("-release", "")

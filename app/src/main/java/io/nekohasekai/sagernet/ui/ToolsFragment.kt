@@ -42,8 +42,8 @@ import org.json.JSONObject
 import top.nkbe.mikubox.ui.component.mikuComposeView
 import top.nkbe.mikubox.ui.page.tools.BackupImportCandidate
 import top.nkbe.mikubox.ui.page.tools.ToolsCallbacks
-import top.nkbe.mikubox.ui.page.tools.ToolsScreen
 import top.nkbe.mikubox.ui.page.tools.ToolsUiState
+import com.neverlose.ui.QxToolsScreen
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -90,7 +90,7 @@ class ToolsFragment : ToolbarFragment() {
         savedInstanceState: Bundle?,
     ): View {
         return mikuComposeView {
-            ToolsScreen(
+            QxToolsScreen(
                 state = uiState,
                 callbacks = ToolsCallbacks(
                     onOpenMenu = {
@@ -166,6 +166,12 @@ class ToolsFragment : ToolbarFragment() {
                         triggerFullRestart(requireContext())
                     },
                 ),
+                onBack = {
+                    (activity as? MainActivity)?.displayFragmentWithId(
+                        R.id.nav_qx_home,
+                        reverseAnim = true,
+                    )
+                },
             )
         }
     }

@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.ktx.onMainDispatcher
 import io.nekohasekai.sagernet.ktx.readableMessage
 import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
@@ -14,7 +15,7 @@ import io.nekohasekai.sagernet.ktx.snackbar
 import libcore.Libcore
 import moe.matsuri.nb4a.utils.SendLog
 import top.nkbe.mikubox.ui.component.mikuComposeView
-import top.nkbe.mikubox.ui.page.logs.LogcatScreen
+import com.neverlose.ui.QxLogScreen
 import top.nkbe.mikubox.ui.page.logs.LogcatScreenCallbacks
 
 class LogcatFragment : ToolbarFragment() {
@@ -28,7 +29,7 @@ class LogcatFragment : ToolbarFragment() {
     ): View {
         reloadSession()
         return mikuComposeView {
-            LogcatScreen(
+            QxLogScreen(
                 lines = logLines,
                 callbacks = LogcatScreenCallbacks(
                     onOpenMenu = {
@@ -44,6 +45,12 @@ class LogcatFragment : ToolbarFragment() {
                     },
                     onClearLog = { clearLog() },
                 ),
+                onBack = {
+                    (activity as? MainActivity)?.displayFragmentWithId(
+                        R.id.nav_qx_home,
+                        reverseAnim = true,
+                    )
+                },
             )
         }
     }

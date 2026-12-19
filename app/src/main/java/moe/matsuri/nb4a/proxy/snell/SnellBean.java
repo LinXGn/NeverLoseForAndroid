@@ -12,7 +12,7 @@ import io.nekohasekai.sagernet.fmt.KryoConverters;
 
 public class SnellBean extends AbstractBean {
 
-    public static final Creator<SnellBean> CREATOR = new Creator<SnellBean>() {
+    public static final Creator<SnellBean> CREATOR = new CREATOR<SnellBean>() {
         @NonNull
         @Override
         public SnellBean newInstance() {

@@ -465,7 +465,7 @@ fun MikuNavigationSheetContent(
 ) {
     val primaryItems = remember {
         listOf(
-            NavDestination(R.id.nav_configuration, R.string.menu_configuration, R.drawable.ic_baseline_home_24),
+            NavDestination(R.id.nav_qx_home, R.string.qx_nav_home, R.drawable.ic_baseline_home_24),
             NavDestination(R.id.nav_group, R.string.menu_group, R.drawable.ic_youtube_subscription),
             NavDestination(R.id.nav_route, R.string.menu_route, R.drawable.ic_baseline_add_road_24),
             NavDestination(R.id.nav_settings, R.string.settings, R.drawable.ic_action_settings),

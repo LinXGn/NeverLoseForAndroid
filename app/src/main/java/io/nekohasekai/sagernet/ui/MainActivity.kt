@@ -76,6 +76,10 @@ import top.nkbe.mikubox.ui.component.MikuInsets
 import top.nkbe.mikubox.ui.component.clearDefaultSheetBackground
 import top.nkbe.mikubox.ui.component.mikuComposeView
 import top.nkbe.mikubox.ui.page.sheets.MikuNavigationSheetContent
+import com.neverlose.ui.QxHomeFragment
+import com.neverlose.ui.QxRuntimeState
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 
 class MainActivity : ThemedActivity(),
     SagerConnection.Callback,
@@ -86,6 +90,9 @@ class MainActivity : ThemedActivity(),
     private lateinit var navMenuController: NavMenuController
 
     private val TAG_SHEET_DEFAULT = "DEFAULT_BANNER_SHEET"
+
+    /** Runtime state for the Quantumult X style home screen (Never Loser). */
+    val qxRuntime = MutableStateFlow(QxRuntimeState())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -113,16 +120,16 @@ class MainActivity : ThemedActivity(),
         }
 
         if (savedInstanceState == null) {
-            displayFragmentWithId(R.id.nav_configuration)
+            displayFragmentWithId(R.id.nav_qx_home)
         }
         
         onBackPressedDispatcher.addCallback {
             if (binding.drawerLayout.isDrawerOpen(GravityCompat.START)) {
                 binding.drawerLayout.closeDrawer(GravityCompat.START)
-            } else if (supportFragmentManager.findFragmentById(R.id.fragment_holder) is ConfigurationFragment) {
+            } else if (supportFragmentManager.findFragmentById(R.id.fragment_holder) is QxHomeFragment) {
                 moveTaskToBack(true)
             } else {
-                displayFragmentWithId(R.id.nav_configuration, reverseAnim = true)
+                displayFragmentWithId(R.id.nav_qx_home, reverseAnim = true)
             }
         }
 
@@ -147,32 +154,8 @@ class MainActivity : ThemedActivity(),
         
         updateDrawerLockMode()
 
-        val lottieView: LottieAnimationView = binding.lottieWelcome
-
-        if (DataStore.showWelcomeAnim) {
-            lottieView.visibility = View.VISIBLE
-            lottieView.playAnimation()
-
-            lottieView.addAnimatorListener(object : android.animation.Animator.AnimatorListener {
-                override fun onAnimationStart(animation: android.animation.Animator) {}
-
-                override fun onAnimationEnd(animation: android.animation.Animator) {
-                    lottieView.animate()
-                        .alpha(0f)
-                        .setDuration(900)
-                        .withEndAction { 
-                            lottieView.visibility = View.GONE
-                            lottieView.alpha = 1f 
-                        }
-                        .start()
-                }
-
-                override fun onAnimationCancel(animation: android.animation.Animator) {}
-                override fun onAnimationRepeat(animation: android.animation.Animator) {}
-            })
-        } else {
-            lottieView.visibility = View.GONE
-        }
+        // Never Loser uses its own QX style UI; the Miku welcome animation is disabled.
+        binding.lottieWelcome.visibility = View.GONE
 
         changeState(BaseService.State.Idle)
         connection.connect(this, this)
@@ -206,12 +189,8 @@ class MainActivity : ThemedActivity(),
     
     private fun updateDrawerLockMode() {
         if (::binding.isInitialized) {
-            val lockMode = if (DataStore.disableBottomSheetHome) {
-                DrawerLayout.LOCK_MODE_UNLOCKED
-            } else {
-                DrawerLayout.LOCK_MODE_LOCKED_CLOSED
-            }
-            binding.drawerLayout.setDrawerLockMode(lockMode)
+            // Navigation is handled by the QX style screens now; the old drawer stays closed.
+            binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         }
     }
     
@@ -322,6 +301,7 @@ class MainActivity : ThemedActivity(),
         Theme.applyWindowBlur(dialog.window)
 
         val currentNavId = when (supportFragmentManager.findFragmentById(R.id.fragment_holder)) {
+            is QxHomeFragment -> R.id.nav_qx_home
             is GroupFragment -> R.id.nav_group
             is RouteFragment -> R.id.nav_route
             is SettingsFragment -> R.id.nav_settings
@@ -353,27 +333,12 @@ class MainActivity : ThemedActivity(),
 
     @SuppressLint("CommitTransaction")
     fun displayFragment(fragment: ToolbarFragment, reverseAnim: Boolean = false) {
-        if (fragment is ConfigurationFragment) {
-            binding.stats.allowShow = true
-            binding.stats.performShow()
-            binding.fab.show()
-            updateQuickActionsVisibility(isHome = true)
-            binding.bottomDockContainer.post {
-                MikuInsets.updateDockVisibilityHeight(binding.bottomDockContainer.height)
-            }
-        } else if (!DataStore.showBottomBar) {
-            binding.stats.allowShow = false
-            binding.stats.performHide()
-            binding.fab.hide()
-            updateQuickActionsVisibility(isHome = false)
-            MikuInsets.updateDockVisibilityHeight(0)
-        } else {
-            updateQuickActionsVisibility(isHome = false)
-            binding.bottomDockContainer.post {
-                val h = if (binding.stats.isShown) binding.bottomDockContainer.height else 0
-                MikuInsets.updateDockVisibilityHeight(h)
-            }
-        }
+        // Every screen is now a QX style Compose page with its own top/bottom chrome.
+        binding.stats.allowShow = false
+        binding.stats.performHide()
+        binding.fab.hide()
+        updateQuickActionsVisibility(isHome = false)
+        MikuInsets.updateDockVisibilityHeight(0)
 
         val transaction = supportFragmentManager.beginTransaction()
 
@@ -387,6 +352,7 @@ class MainActivity : ThemedActivity(),
             .commitAllowingStateLoss()
             
         val id = when(fragment) {
+            is QxHomeFragment -> R.id.nav_qx_home
             is ConfigurationFragment -> R.id.nav_configuration
             is GroupFragment -> R.id.nav_group
             is RouteFragment -> R.id.nav_route
@@ -404,6 +370,7 @@ class MainActivity : ThemedActivity(),
 
     fun displayFragmentWithId(@IdRes id: Int, reverseAnim: Boolean = false): Boolean {
         when (id) {
+            R.id.nav_qx_home -> displayFragment(QxHomeFragment(), reverseAnim)
             R.id.nav_configuration -> displayFragment(ConfigurationFragment(), reverseAnim)
             R.id.nav_group -> displayFragment(GroupFragment()) 
             R.id.nav_route -> displayFragment(RouteFragment())
@@ -500,6 +467,15 @@ class MainActivity : ThemedActivity(),
                 }
                 .setNegativeButton(android.R.string.cancel, null)
                 .showBlur()
+        }
+    }
+
+    /** Connection toggle used by the Quantumult X style home switch. */
+    fun qxToggleConnection() {
+        if (DataStore.serviceState.canStop) {
+            SagerNet.stopService()
+        } else {
+            ensureSelectedProfileThenConnect()
         }
     }
 
@@ -613,6 +589,7 @@ class MainActivity : ThemedActivity(),
         animate: Boolean = false,
     ) {
         DataStore.serviceState = state
+        qxRuntime.update { it.copy(serviceState = state) }
         binding.fab.changeState(state, DataStore.serviceState, animate)
         binding.stats.changeState(state)
         if (msg != null) snackbar(getString(R.string.vpn_error, msg)).show()
@@ -651,6 +628,14 @@ class MainActivity : ThemedActivity(),
 
     override fun cbSpeedUpdate(stats: SpeedDisplayData) {
         binding.stats.updateSpeed(stats.txRateProxy, stats.rxRateProxy)
+        qxRuntime.update {
+            it.copy(
+                txRate = stats.txRateProxy + stats.txRateDirect,
+                rxRate = stats.rxRateProxy + stats.rxRateDirect,
+                txTotal = stats.txTotal,
+                rxTotal = stats.rxTotal,
+            )
+        }
     }
 
     override fun cbTrafficUpdate(data: TrafficData) {
@@ -704,8 +689,7 @@ class MainActivity : ThemedActivity(),
     }
 
     private fun updateSnowflakesVisibility() {
-        binding.snowflakesView.visibility =
-            if (DataStore.showSnowflakes) View.VISIBLE else View.GONE
+        binding.snowflakesView.visibility = View.GONE
     }
 
     private fun updateNavBannerImage() {
@@ -729,25 +713,15 @@ class MainActivity : ThemedActivity(),
                 }
                 "show_fab_timer" -> binding.fab.refreshTimerVisibility()
                 "show_quick_actions" -> {
-                    val isHome = supportFragmentManager.findFragmentById(R.id.fragment_holder) is ConfigurationFragment
-                    updateQuickActionsVisibility(isHome)
+                    updateQuickActionsVisibility(isHome = false)
                 }
                 "show_snowflakes" -> updateSnowflakesVisibility()
                 Key.SHOW_BOTTOM_BAR -> {
-                    val current = supportFragmentManager.findFragmentById(R.id.fragment_holder)
-                    val shouldShow = current is ConfigurationFragment || DataStore.showBottomBar
-                    binding.stats.allowShow = shouldShow
-                    if (shouldShow) {
-                        binding.stats.performShow()
-                        binding.fab.show()
-                        binding.bottomDockContainer.post {
-                            MikuInsets.updateDockVisibilityHeight(binding.bottomDockContainer.height)
-                        }
-                    } else {
-                        binding.stats.performHide()
-                        binding.fab.hide()
-                        MikuInsets.updateDockVisibilityHeight(0)
-                    }
+                    binding.stats.allowShow = false
+                    binding.stats.performHide()
+                    binding.fab.hide()
+                    updateQuickActionsVisibility(isHome = false)
+                    MikuInsets.updateDockVisibilityHeight(0)
                 }
                 Key.ENABLE_CLASH_API -> refreshNavMenu(DataStore.enableClashAPI)
                 Key.SERVICE_MODE -> onBinderDied()

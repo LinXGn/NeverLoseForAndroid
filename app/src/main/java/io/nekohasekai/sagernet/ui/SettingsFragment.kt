@@ -493,9 +493,15 @@ class SettingsFragment : ToolbarFragment() {
                 },
             )
 
-            SettingsScreen(
+            com.neverlose.ui.QxSettingsScreen(
                 viewModel = viewModel,
                 callbacks = callbacks,
+                onBack = {
+                    (activity as? MainActivity)?.displayFragmentWithId(
+                        R.id.nav_qx_home,
+                        reverseAnim = true,
+                    )
+                },
             )
 
             pendingUpdateDialog?.let { updateState ->

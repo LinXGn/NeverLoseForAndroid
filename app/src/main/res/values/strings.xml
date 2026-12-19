@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">MikuBox</string>
-    <string name="app_name_long" translatable="false">MikuBox for Android</string>
+    <string name="app_name" translatable="false">Never Lose For Android</string>
+    <string name="app_name_long" translatable="false">Never Lose For Android</string>
     <string name="app_desc">The universal proxy toolchain for Android, written in Kotlin.</string>
     <string name="project">Project</string>
     <string name="github">Source code</string>
@@ -868,7 +868,7 @@ Please grant this permission in System Settings."</string>
     <string name="hostchecker_complete">Check Complete</string>
 
     <!-- uwu -->
-    <string name="uwu_miku_ui">"Miku's Wardrobe"</string>
+    <string name="uwu_miku_ui">"Appearance"</string>
     <string name="uwu_miku_ui_summary">"Let's dress up Miku to make her even cuter!"</string>
     <string name="uwu_name_title">App Name</string>
     <string name="uwu_version_name_title">Version Name</string>
@@ -877,8 +877,8 @@ Please grant this permission in System Settings."</string>
     <string name="uwu_mikubox_author_title">Author</string>
     <string name="uwu_author_summary" translatable="false">Nari</string>
     <string name="uwu_build_date_title">Build Date</string>
-    <string name="uwu_about_miku_title">Who is Hatsune Miku?</string>
-    <string name="uwu_about_miku_summary">Hatsune Miku is a Vocaloid-based virtual singer released by Crypton Future Media, code-named CV01. Known for her long turquoise twintails and clear voice, she is a 16-year-old girl and a globally renowned virtual idol. She is active in music, concerts, and anime, and is deeply loved by her fans.</string>
+    <string name="uwu_about_miku_title">About Never Loser</string>
+    <string name="uwu_about_miku_summary">Never Lose For Android is a sing-box based network tool for Android. The interface is modeled on Quantumult X. The internal name is Never Loser.</string>
     <string name="uwu_about_version_title">About app</string>
     <string name="uwu_about_version_summary">Tap here or arrow icon to know more about the app.</string>
     <string name="uwu_banner_title">master</string>
@@ -901,8 +901,8 @@ you need."</string>
     <string name="uwu_general_settings_title">General settings</string>
     <string name="uwu_maintainer_title">This app is under maintenance</string>
     <string name="uwu_maintainer_summary">Nari</string>
-    <string name="uwu_splash_title">"Miku Infinity ∞"</string>
-    <string name="uwu_splash_summary">Made by Nari</string>
+    <string name="uwu_splash_title">Never Loser</string>
+    <string name="uwu_splash_summary">Never Lose For Android</string>
     <string name="uwu_theme_settings_title">Theme settings</string>
     <string name="uwu_theme_settings_summary">Choose the accent color yourself</string>
     <string name="uwu_banner_settings_title">Hello there...</string>
@@ -924,7 +924,7 @@ you need."</string>
     <string name="uwu_miku_height_summary">158 cm</string>
 
     <string name="uwu_nekobox">NekoBox</string>
-    <string name="uwu_mikubox">MikuBox</string>
+    <string name="uwu_mikubox">Never Loser</string>
     <string name="uwu_hatsune">Hatsune</string>
     <string name="uwu_hsskyboy">NkBe (NPCN)</string>
     <string name="uwu_big_thanks">Big thanks</string>
@@ -934,9 +934,9 @@ you need."</string>
     <string name="uwu_next">Next</string>
     <string name="uwu_start">Start</string>
     <string name="uwu_welcome_title">Welcome to</string>
-    <string name="uwu_welcome_summary_1">"MikuBox,
+    <string name="uwu_welcome_summary_1">"Never Loser,
 A sing-box client for Android."</string>
-    <string name="uwu_welcome_summary_2">Sing-box client for Android With a Miku UI style from the UwU development.</string>
+    <string name="uwu_welcome_summary_2">Sing-box client for Android with a Quantumult X style interface.</string>
     <string name="uwu_welcome_summary_3">Made with Heart, Kotlin, Java code and more.</string>
 
     <!-- MikuRay UI Phase 1 -->
@@ -1002,4 +1002,160 @@ A sing-box client for Android."</string>
     <string name="snell_obfs_host">Obfs Host</string>
     <string name="snell_mode">Mode</string>
     <string name="snell_options">Options</string>
+    <!-- Never Loser / Quantumult X style home -->
+    <string name="qx_internal_name">Never Loser</string>
+    <string name="qx_home_subtitle">Never Lose For Android</string>
+    <string name="qx_status_connected">Connected</string>
+    <string name="qx_status_connecting">Connecting...</string>
+    <string name="qx_status_stopping">Disconnecting...</string>
+    <string name="qx_status_idle">Not connected</string>
+    <string name="qx_module_nodes">Nodes</string>
+    <string name="qx_module_groups">Strategy</string>
+    <string name="qx_module_route">Routing</string>
+    <string name="qx_module_logs">Logs</string>
+    <string name="qx_upload">Upload</string>
+    <string name="qx_download">Download</string>
+    <string name="qx_session_traffic">This session  ↑ %1$s  ↓ %2$s</string>
+    <string name="qx_section_proxies">Strategy &amp; Nodes</string>
+    <string name="qx_manage">Manage</string>
+    <string name="qx_empty_proxies">No nodes yet</string>
+    <string name="qx_add_profile">Add node</string>
+    <string name="qx_nav_home">Home</string>
+    <string name="qx_nav_nodes">Nodes</string>
+    <string name="qx_nav_route">Routing</string>
+    <string name="qx_nav_settings">Settings</string>
+    <string name="qx_back">Back</string>
+    <string name="qx_close">Close</string>
+    <string name="qx_ok">OK</string>
+    <string name="qx_cancel">Cancel</string>
+    <string name="qx_ungrouped">Ungrouped</string>
+    <string name="qx_node_count">%1$d nodes</string>
+    <string name="qx_dock_edit">Edit</string>
+    <string name="qx_dock_add">Add</string>
+    <string name="qx_dock_stats">Stats</string>
+    <string name="qx_dock_network">Network</string>
+    <string name="qx_dock_logs">Logs</string>
+    <string name="qx_dock_settings">Settings</string>
+    <string name="qx_no_proxy">No node selected</string>
+    <string name="qx_nodes_title">Nodes</string>
+    <string name="qx_groups_title">Strategy Groups</string>
+    <string name="qx_route_title">Routing Rules</string>
+    <string name="qx_logs_title">Logs</string>
+    <string name="qx_tools_title">Network Tools</string>
+    <string name="qx_settings_title">Settings</string>
+    <string name="qx_about_title">About</string>
+    <string name="qx_select_group">Group</string>
+    <string name="qx_update_all">Update all</string>
+    <string name="qx_speed_test">Speed test</string>
+    <string name="qx_delete">Delete</string>
+    <string name="qx_edit">Edit</string>
+    <string name="qx_share_qr">Share QR</string>
+    <string name="qx_copy_link">Copy link</string>
+    <string name="qx_add_group">Add group</string>
+    <string name="qx_add_rule">Add rule</string>
+    <string name="qx_manage_assets">Manage rule assets</string>
+    <string name="qx_reset_rules">Reset rules</string>
+    <string name="qx_clear">Clear</string>
+    <string name="qx_refresh">Refresh</string>
+    <string name="qx_send_log">Send log</string>
+    <string name="qx_route_empty">No custom routing rules</string>
+    <string name="qx_groups_empty">No groups yet</string>
+    <string name="qx_node_empty_hint">Import a subscription or add a node to start.</string>
+    <string name="qx_subscription">Subscription</string>
+    <string name="qx_local_group">Local group</string>
+    <string name="qx_update">Update</string>
+    <string name="qx_expired_days">%1$d days left</string>
+    <string name="qx_used_traffic">Used %1$s / %2$s</string>
+    <string name="qx_updated_at">Updated %1$s</string>
+    <string name="qx_main_dns">DNS</string>
+    <string name="qx_about_desc">Never Lose For Android is a sing-box based network tool. The interface follows the Quantumult X layout. Internal name: Never Loser.</string>
+    <string name="qx_version_format">Never Loser %1$s</string>
+    <string name="qx_license">License</string>
+    <string name="qx_source">Source code</string>
+    <string name="qx_unknown">Unknown</string>
+    <string name="qx_default">Default</string>
+    <string name="qx_none">None</string>
+    <string name="qx_on">On</string>
+    <string name="qx_off">Off</string>
+    <string name="qx_general">General</string>
+    <string name="qx_network">Network</string>
+    <string name="qx_rules">Rules</string>
+    <string name="qx_appearance">Appearance</string>
+    <string name="qx_other">Other</string>
+    <string name="qx_about">About</string>
+    <string name="qx_auto_connect">Connect on boot</string>
+    <string name="qx_service_mode">Service mode</string>
+    <string name="qx_tun_implementation">TUN implementation</string>
+    <string name="qx_mtu">MTU</string>
+    <string name="qx_speed_interval">Traffic refresh interval</string>
+    <string name="qx_traffic_stats">Per-profile traffic statistics</string>
+    <string name="qx_stability">Connection stability check</string>
+    <string name="qx_stability_interval">Stability check interval</string>
+    <string name="qx_direct_speed">Show direct traffic speed</string>
+    <string name="qx_group_notification">Show group in notification</string>
+    <string name="qx_confirm_delete_pref">Confirm before deleting a node</string>
+    <string name="qx_show_address">Always show node address</string>
+    <string name="qx_metered">Metered network awareness</string>
+    <string name="qx_wakelock">Acquire wake lock</string>
+    <string name="qx_hide_recent">Hide from recent apps</string>
+    <string name="qx_log_level">Log level</string>
+    <string name="qx_log_buf">Log buffer size</string>
+    <string name="qx_proxy_apps">Per-app proxy</string>
+    <string name="qx_bypass_lan">Bypass LAN</string>
+    <string name="qx_bypass_lan_core">Bypass LAN (core)</string>
+    <string name="qx_sniffing">Traffic sniffing</string>
+    <string name="qx_resolve_destination">Resolve destination</string>
+    <string name="qx_ipv6">IPv6 mode</string>
+    <string name="qx_rules_provider">Rules provider</string>
+    <string name="qx_geosite_url">Geosite URL</string>
+    <string name="qx_geoip_url">GeoIP URL</string>
+    <string name="qx_remote_dns">Remote DNS</string>
+    <string name="qx_direct_dns">Direct DNS</string>
+    <string name="qx_dns_strategy_remote">Remote DNS domain strategy</string>
+    <string name="qx_dns_strategy_server">Server DNS domain strategy</string>
+    <string name="qx_dns_routing">DNS routing</string>
+    <string name="qx_fake_dns">Fake DNS</string>
+    <string name="qx_mixed_port">Mixed port</string>
+    <string name="qx_append_http">Append HTTP proxy</string>
+    <string name="qx_allow_lan">Allow LAN connections</string>
+    <string name="qx_connection_test">Connection test URL</string>
+    <string name="qx_connection_concurrent">Connection test concurrency</string>
+    <string name="qx_clash_api">Clash API dashboard</string>
+    <string name="qx_net_reset">Reset connections on network change</string>
+    <string name="qx_wake_reset">Reset connections on wake</string>
+    <string name="qx_allow_insecure">Allow insecure TLS globally</string>
+    <string name="qx_tls_version">Minimum app TLS version</string>
+    <string name="qx_app_manager">App manager</string>
+    <string name="qx_global_config">Global custom config</string>
+    <string name="qx_clear_cache">Clear cache</string>
+    <string name="qx_check_update">Check for updates</string>
+    <string name="qx_theme">Theme</string>
+    <string name="qx_dynamic_theme">Dynamic color</string>
+    <string name="qx_night_theme">Dark mode</string>
+    <string name="qx_true_black">True black</string>
+    <string name="qx_language">Language</string>
+    <string name="qx_sound_connect">Sound on connect</string>
+    <string name="qx_show_splash">Show splash screen</string>
+    <string name="qx_font_scale">Font scale</string>
+    <string name="qx_tools_backup">Backup</string>
+    <string name="qx_tools_restore">Restore</string>
+    <string name="qx_tools_reset">Reset settings</string>
+    <string name="qx_tools_network">Network tools</string>
+    <string name="qx_test_ping">Latency</string>
+    <string name="qx_route_outbound">Outbound</string>
+    <string name="qx_enabled">Enabled</string>
+    <string name="qx_version">Version</string>
+    <string name="qx_package_name">Package</string>
+    <string name="qx_build_date">Build date</string>
+    <string name="qx_core">Core</string>
+    <string name="qx_log_empty">No logs</string>
+    <string name="qx_backup_all_hint">Nodes, groups, rules and settings</string>
+    <string name="qx_share_backup">Share backup</string>
+    <string name="qx_importing">Importing…</string>
+    <string name="qx_import_confirm">Import backup content: %1$s. The app will restart after import.</string>
+    <string name="qx_reset_confirm">Reset all settings? The app will restart.</string>
+    <string name="qx_export_clipboard">Copy all links</string>
+    <string name="qx_export_file">Export to file</string>
+    <string name="qx_move_up">Move up</string>
+    <string name="qx_move_down">Move down</string>
 </resources>

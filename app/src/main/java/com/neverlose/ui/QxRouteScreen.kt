@@ -1,0 +1,241 @@
+package com.neverlose.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import io.nekohasekai.sagernet.R
+import top.nkbe.mikubox.ui.page.route.RouteScreenCallbacks
+import top.nkbe.mikubox.ui.page.route.RouteUiState
+import top.nkbe.mikubox.ui.page.route.RuleItemUi
+
+@Composable
+fun QxRouteScreen(
+    state: RouteUiState,
+    callbacks: RouteScreenCallbacks,
+    onBack: () -> Unit,
+) {
+    val palette = rememberQxPalette()
+    var menuFor by remember { mutableStateOf<Long?>(null) }
+    var headerMenu by remember { mutableStateOf(false) }
+
+    QxScaffold(
+        title = stringResource(R.string.qx_route_title),
+        palette = palette,
+        onBack = onBack,
+        actions = {
+            QxIconButton(
+                icon = R.drawable.ic_av_playlist_add,
+                contentDescription = stringResource(R.string.qx_add_rule),
+                tint = palette.accent,
+                onClick = callbacks.onCreateRoute,
+            )
+            Box {
+                QxIconButton(
+                    icon = R.drawable.ic_baseline_more_vert_24,
+                    contentDescription = stringResource(R.string.qx_manage_assets),
+                    tint = palette.accent,
+                    onClick = { headerMenu = true },
+                )
+                DropdownMenu(
+                    expanded = headerMenu,
+                    onDismissRequest = { headerMenu = false },
+                    containerColor = palette.card,
+                ) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.qx_manage_assets), color = palette.label) },
+                        onClick = {
+                            headerMenu = false
+                            callbacks.onManageAssets()
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.qx_reset_rules), color = palette.label) },
+                        onClick = {
+                            headerMenu = false
+                            callbacks.onResetRules()
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text("Route docs", color = palette.label) },
+                        onClick = {
+                            headerMenu = false
+                            callbacks.onOpenDocs()
+                        },
+                    )
+                }
+            }
+        },
+    ) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .navigationBarsPadding(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            item(key = "assets") {
+                QxCard(palette = palette) {
+                    QxRow(
+                        title = stringResource(R.string.qx_manage_assets),
+                        subtitle = "GeoIP / Geosite / SRS",
+                        palette = palette,
+                        onClick = callbacks.onManageAssets,
+                        trailing = { QxChevron(palette) },
+                    )
+                }
+            }
+            if (state.rules.isEmpty()) {
+                item(key = "empty") {
+                    Text(
+                        text = stringResource(R.string.qx_route_empty),
+                        color = palette.secondaryLabel,
+                        fontSize = 14.sp,
+                        modifier = Modifier.padding(vertical = 40.dp, horizontal = 8.dp),
+                    )
+                }
+            }
+            itemsIndexed(state.rules, key = { _, item -> item.id }) { index, rule ->
+                QxRuleCard(
+                    rule = rule,
+                    index = index,
+                    palette = palette,
+                    menuExpanded = menuFor == rule.id,
+                    onDismissMenu = { menuFor = null },
+                    onOpenMenu = { menuFor = rule.id },
+                    callbacks = callbacks,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun QxRuleCard(
+    rule: RuleItemUi,
+    index: Int,
+    palette: QxPalette,
+    menuExpanded: Boolean,
+    onDismissMenu: () -> Unit,
+    onOpenMenu: () -> Unit,
+    callbacks: RouteScreenCallbacks,
+) {
+    QxCard(palette = palette) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { callbacks.onEditRule(rule.id) }
+                .padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = rule.name,
+                        color = palette.label,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = rule.outboundLabel,
+                        color = palette.accent,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium,
+                    )
+                }
+                if (rule.summary.isNotBlank()) {
+                    Text(
+                        text = rule.summary,
+                        color = palette.secondaryLabel,
+                        fontSize = 11.sp,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            QxSwitch(
+                checked = rule.enabled,
+                palette = palette,
+                onCheckedChange = { callbacks.onToggleRule(rule.id, it) },
+            )
+            Box {
+                QxIconButton(
+                    icon = R.drawable.ic_baseline_more_vert_24,
+                    contentDescription = stringResource(R.string.qx_edit),
+                    tint = palette.secondaryLabel,
+                    onClick = onOpenMenu,
+                )
+                DropdownMenu(
+                    expanded = menuExpanded,
+                    onDismissRequest = onDismissMenu,
+                    containerColor = palette.card,
+                ) {
+                    if (index > 0) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.qx_move_up), color = palette.label) },
+                            onClick = {
+                                onDismissMenu()
+                                callbacks.onMoveRule(rule.id, -1)
+                            },
+                        )
+                    }
+                    if (index < Int.MAX_VALUE) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.qx_move_down), color = palette.label) },
+                            onClick = {
+                                onDismissMenu()
+                                callbacks.onMoveRule(rule.id, 1)
+                            },
+                        )
+                    }
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.qx_edit), color = palette.label) },
+                        onClick = {
+                            onDismissMenu()
+                            callbacks.onEditRule(rule.id)
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.qx_delete), color = palette.red) },
+                        onClick = {
+                            onDismissMenu()
+                            callbacks.onDeleteRule(rule.id)
+                        },
+                    )
+                }
+            }
+        }
+    }
+}

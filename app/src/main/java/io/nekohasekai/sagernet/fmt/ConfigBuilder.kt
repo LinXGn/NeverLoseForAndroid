@@ -346,7 +346,7 @@ fun buildConfig(
                             // cannot use the TCP mapping); route that server traffic
                             // through the next hop by destination instead
                             val pastServer = pastBean.serverAddress
-                            val pastPort = pastBean.serverPort.toString()
+                            val pastPort = pastBean.serverPort
                             if (pastServer.isIpAddress()) {
                                 route.rules.add(0, Rule_DefaultOptions().apply {
                                     ip_cidr = listOf(if (pastServer.contains(':')) "$pastServer/128" else "$pastServer/32")

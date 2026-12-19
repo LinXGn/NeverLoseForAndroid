@@ -21,7 +21,7 @@ import io.nekohasekai.sagernet.ktx.snackbar
 import io.nekohasekai.sagernet.ktx.startFilesForResult
 import io.nekohasekai.sagernet.widget.QRCodeDialog
 import top.nkbe.mikubox.ui.component.mikuComposeView
-import top.nkbe.mikubox.ui.page.group.GroupScreen
+import com.neverlose.ui.QxGroupsScreen
 import top.nkbe.mikubox.ui.page.group.GroupScreenCallbacks
 import top.nkbe.mikubox.ui.page.group.GroupViewModel
 
@@ -61,7 +61,7 @@ class GroupFragment : ToolbarFragment() {
     ): View {
         return mikuComposeView {
             val state by viewModel.uiState.collectAsState()
-            GroupScreen(
+            QxGroupsScreen(
                 state = state,
                 callbacks = GroupScreenCallbacks(
                     onOpenMenu = {
@@ -126,6 +126,12 @@ class GroupFragment : ToolbarFragment() {
                         viewModel.deleteGroup(groupId)
                     },
                 ),
+                onBack = {
+                    (activity as? MainActivity)?.displayFragmentWithId(
+                        R.id.nav_qx_home,
+                        reverseAnim = true,
+                    )
+                },
             )
         }
     }

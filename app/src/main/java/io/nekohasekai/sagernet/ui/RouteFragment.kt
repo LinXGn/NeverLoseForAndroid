@@ -8,10 +8,11 @@ import android.view.ViewGroup
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.fragment.app.viewModels
+import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.ktx.launchCustomTab
 import io.nekohasekai.sagernet.ktx.needReload
 import top.nkbe.mikubox.ui.component.mikuComposeView
-import top.nkbe.mikubox.ui.page.route.RouteScreen
+import com.neverlose.ui.QxRouteScreen
 import top.nkbe.mikubox.ui.page.route.RouteScreenCallbacks
 import top.nkbe.mikubox.ui.page.route.RouteViewModel
 
@@ -29,7 +30,7 @@ class RouteFragment : ToolbarFragment() {
         }
         return mikuComposeView {
             val state by viewModel.uiState.collectAsState()
-            RouteScreen(
+            QxRouteScreen(
                 state = state,
                 callbacks = RouteScreenCallbacks(
                     onOpenMenu = {
@@ -65,6 +66,12 @@ class RouteFragment : ToolbarFragment() {
                         viewModel.resetRules()
                     },
                 ),
+                onBack = {
+                    (activity as? MainActivity)?.displayFragmentWithId(
+                        R.id.nav_qx_home,
+                        reverseAnim = true,
+                    )
+                },
             )
         }
     }
