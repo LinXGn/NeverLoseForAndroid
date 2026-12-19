@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -46,6 +47,7 @@ import com.neko.ip.hostchecker.HostChecker
 import com.neko.speedtest.SpeedTestActivity
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.ui.StunActivity
+import com.neverlose.app.MieruPlugin
 import com.neverlose.app.ToolsCallbacks
 import com.neverlose.app.ToolsUiState
 
@@ -132,6 +134,31 @@ fun QxToolsScreen(
                         }
                         if (pair.size == 1) Spacer(Modifier.weight(1f))
                     }
+                }
+            }
+            item(key = "mieru") {
+                val context = LocalContext.current
+                val installed = remember { MieruPlugin.isInstalled(context) }
+                QxCard(palette = palette) {
+                    QxRow(
+                        title = "Mieru 插件",
+                        subtitle = if (installed) {
+                            "已安装 · 点击重新安装或更新"
+                        } else {
+                            "内置 3.40.0 (arm64-v8a) · 点击安装"
+                        },
+                        palette = palette,
+                        onClick = { MieruPlugin.install(context) },
+                        leading = {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_hardware_router),
+                                contentDescription = null,
+                                tint = palette.accent,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        },
+                        trailing = { QxChevron(palette) },
+                    )
                 }
             }
             item(key = "other_label") {

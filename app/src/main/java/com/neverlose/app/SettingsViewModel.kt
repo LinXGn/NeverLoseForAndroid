@@ -109,7 +109,6 @@ data class SettingsUiState(
     val appLanguageTag: String = currentNormalizedAppLocale(),
 
     // Wardrobe: Home, BottomBar & Effects
-    val soundOnConnect: Boolean = DataStore.soundOnConnect,
     val showSplashScreen: Boolean = DataStore.showSplashScreen,
     val showWelcomeAnim: Boolean = DataStore.showWelcomeAnim,
     val showBottomBar: Boolean = DataStore.showBottomBar,
@@ -201,7 +200,6 @@ data class SettingsUiState(
             fontSize = DataStore.fontSize,
             dpiValue = DataStore.dpiValue,
             appLanguageTag = currentNormalizedAppLocale(),
-            soundOnConnect = DataStore.soundOnConnect,
             showSplashScreen = DataStore.showSplashScreen,
             showWelcomeAnim = DataStore.showWelcomeAnim,
             showBottomBar = DataStore.showBottomBar,

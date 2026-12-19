@@ -19,7 +19,6 @@ import io.nekohasekai.sagernet.utils.Subnet
 import libbox.Libbox
 import libbox.TunOptions
 import android.net.VpnService as BaseVpnService
-import io.nekohasekai.sagernet.utils.SoundPlayer
 
 class VpnService : BaseVpnService(),
     BaseService.Interface {
@@ -55,9 +54,6 @@ class VpnService : BaseVpnService(),
 
     @Suppress("EXPERIMENTAL_API_USAGE")
     override fun killProcesses() {
-        if (DataStore.soundOnConnect) {
-        SoundPlayer.playDisconnect(this)
-        }
         conn?.close()
         conn = null
         super.killProcesses()
@@ -213,10 +209,6 @@ class VpnService : BaseVpnService(),
         metered = DataStore.meteredNetwork
         if (Build.VERSION.SDK_INT >= 29) builder.setMetered(metered)
         conn = builder.establish() ?: throw NullConnectionException()
-
-        if (DataStore.soundOnConnect) {
-           SoundPlayer.playConnect(this)
-        }
 
         return conn!!.fd
     }

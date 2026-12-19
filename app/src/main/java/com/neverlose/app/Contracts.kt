@@ -133,7 +133,6 @@ data class SettingsScreenCallbacks(
     val onApplyDpi: (Int) -> Unit,
     val onResetDpi: () -> Unit,
     val onSetLanguage: (String) -> Unit,
-    val onSetSoundOnConnect: (Boolean) -> Unit,
     val onSetShowSplashScreen: (Boolean) -> Unit,
     val onSetShowWelcomeAnim: (Boolean) -> Unit,
     val onSetBannerCharacter: (String) -> Unit,

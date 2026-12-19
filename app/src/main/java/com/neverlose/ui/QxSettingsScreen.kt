@@ -908,13 +908,6 @@ private fun QxAppearancePage(
                 )
                 QxDivider(palette)
                 QxSwitchRow(
-                    title = stringResource(R.string.qx_sound_connect),
-                    checked = state.soundOnConnect,
-                    palette = palette,
-                    onCheckedChange = callbacks.onSetSoundOnConnect,
-                )
-                QxDivider(palette)
-                QxSwitchRow(
                     title = stringResource(R.string.qx_show_splash),
                     checked = state.showSplashScreen,
                     palette = palette,

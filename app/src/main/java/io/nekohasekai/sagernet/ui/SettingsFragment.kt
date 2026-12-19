@@ -1,4 +1,4 @@
-﻿package io.nekohasekai.sagernet.ui
+package io.nekohasekai.sagernet.ui
 
 import android.Manifest
 import android.app.Activity
@@ -373,9 +373,6 @@ class SettingsFragment : ToolbarFragment() {
                         LocaleListCompat.forLanguageTags(localeTag)
                     )
                     viewModel.refreshFromDataStore()
-                },
-                onSetSoundOnConnect = { enabled ->
-                    DataStore.soundOnConnect = enabled
                 },
                 onSetShowSplashScreen = { enabled ->
                     DataStore.showSplashScreen = enabled
