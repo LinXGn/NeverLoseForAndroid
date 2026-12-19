@@ -182,9 +182,14 @@ class RouteViewModel : ViewModel() {
     fun setQxRulesEnabled(enabled: Boolean) {
         viewModelScope.launch(Dispatchers.IO) {
             val qxRules = cachedRules.filter { it.name.startsWith(QX_PREFIX) }
-            if (qxRules.isEmpty()) return@launch
-            qxRules.forEach { it.enabled = enabled }
-            SagerDatabase.rulesDao.updateRules(qxRules)
+            val geoRules = cachedRules.filter { r ->
+                r.domains == "geosite:category-ads-all" || r.domains == "geosite:cn" || r.ip == "geoip:cn"
+            }
+            if (qxRules.isEmpty() && geoRules.isEmpty()) return@launch
+            val targets = qxRules + geoRules
+            targets.forEach { it.enabled = enabled }
+            SagerDatabase.rulesDao.updateRules(targets)
+            val geoIds = geoRules.map { it.id }.toSet()
             cachedRules = cachedRules.map { rule ->
                 if (rule.name.startsWith(QX_PREFIX)) {
                     qxRules.firstOrNull { it.id == rule.id } ?: rule
@@ -195,7 +200,7 @@ class RouteViewModel : ViewModel() {
             _uiState.update { state ->
                 state.copy(
                     rules = state.rules.map { item ->
-                        if (item.name.startsWith(QX_PREFIX)) item.copy(enabled = enabled) else item
+                        if (item.name.startsWith(QX_PREFIX) || item.id in geoIds) item.copy(enabled = enabled) else item
                     }
                 )
             }
