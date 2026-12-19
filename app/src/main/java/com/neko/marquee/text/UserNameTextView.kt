@@ -33,10 +33,10 @@ class UserNameTextView : AppCompatTextView {
         var rawName = DataStore.customProfileName
 
         if (rawName.isNullOrEmpty()) {
-            rawName = context.getString(R.string.uwu_banner_title)
+            rawName = context.getString(R.string.nl_banner_title)
         }
 
-        val finalString = context.getString(R.string.uwu_banner_title_custom, rawName)
+        val finalString = context.getString(R.string.nl_banner_title_custom, rawName)
 
         if (text.toString() != finalString) {
             text = finalString

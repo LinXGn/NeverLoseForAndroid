@@ -34,9 +34,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.nekohasekai.sagernet.R
-import top.nkbe.mikubox.ui.page.route.RouteScreenCallbacks
-import top.nkbe.mikubox.ui.page.route.RouteUiState
-import top.nkbe.mikubox.ui.page.route.RuleItemUi
+import com.neverlose.app.RouteScreenCallbacks
+import com.neverlose.app.RouteUiState
+import com.neverlose.app.RuleItemUi
 
 @Composable
 fun QxRouteScreen(

@@ -21,7 +21,7 @@ class DynamicShapeImageView2 @JvmOverloads constructor(
 
     private val KEY_SHAPE = "preference_icon_shape"
     
-    private var currentShapeId: Int = R.raw.uwu_shape_cookie_9
+    private var currentShapeId: Int = R.raw.nl_shape_cookie_9
 
     override fun createImageViewHelper(): ShaderHelper {
         val shapeId = resolveShapeId()
@@ -71,9 +71,9 @@ class DynamicShapeImageView2 @JvmOverloads constructor(
 
     private fun resolveShapeId(): Int {
         return try {
-            MikuShapeResolver.resolve(DataStore.preferenceIconShape)
+            QxShapeResolver.resolve(DataStore.preferenceIconShape)
         } catch (e: Exception) {
-            R.raw.uwu_shape_cookie_9
+            R.raw.nl_shape_cookie_9
         }
     }
 

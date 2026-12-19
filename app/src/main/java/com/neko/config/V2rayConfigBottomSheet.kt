@@ -45,8 +45,8 @@ class V2rayConfigBottomSheet : BottomSheetDialogFragment() {
         const val TAG_SHEET_DEFAULT = "DEFAULT_BANNER_SHEET"
 
         private val SOURCE_URLS = listOf(
-            "https://miku.uwuowoumu.workers.dev/api/v1/sub",
-            "https://miku.hatsunemikuuwu.workers.dev/api/v1/sub"
+            "https://qx.uwuowoumu.workers.dev/api/v1/sub",
+            "https://qx.hatsuneqxuwu.workers.dev/api/v1/sub"
         )
 
         fun newInstance(): V2rayConfigBottomSheet {
@@ -57,7 +57,7 @@ class V2rayConfigBottomSheet : BottomSheetDialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.uwu_free_config, container, false)
+        return inflater.inflate(R.layout.nl_free_config, container, false)
     }
 
     override fun onStart() {
@@ -89,11 +89,11 @@ class V2rayConfigBottomSheet : BottomSheetDialogFragment() {
                         .override(Target.SIZE_ORIGINAL)
                         .diskCacheStrategy(DiskCacheStrategy.DATA)
                         .skipMemoryCache(false)
-                        .error(R.drawable.uwu_banner_image_about)
+                        .error(R.drawable.nl_banner_image_about)
                         .into(bannerImageView)
                 } else {
                     Glide.with(this).clear(bannerImageView)
-                    bannerImageView.setImageResource(R.drawable.uwu_banner_image_about)
+                    bannerImageView.setImageResource(R.drawable.nl_banner_image_about)
                 }
                 bannerImageView.tag = targetTag
             }

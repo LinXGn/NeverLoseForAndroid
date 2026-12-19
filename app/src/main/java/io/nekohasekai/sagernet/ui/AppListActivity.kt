@@ -19,11 +19,11 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import top.nkbe.mikubox.ui.component.setMikuContent
-import top.nkbe.mikubox.ui.page.apps.AppEntryUi
-import top.nkbe.mikubox.ui.page.apps.AppSelectorCallbacks
-import top.nkbe.mikubox.ui.page.apps.AppSelectorScreen
-import top.nkbe.mikubox.ui.page.apps.AppSelectorUiState
+import com.neverlose.ui.setQxContent
+import com.neverlose.legacy.ui.page.apps.AppEntryUi
+import com.neverlose.legacy.ui.page.apps.AppSelectorCallbacks
+import com.neverlose.legacy.ui.page.apps.AppSelectorScreen
+import com.neverlose.legacy.ui.page.apps.AppSelectorUiState
 
 class AppListActivity : ThemedActivity() {
 
@@ -49,7 +49,7 @@ class AppListActivity : ThemedActivity() {
             subtitle = getString(R.string.menu_route),
         )
 
-        setMikuContent {
+        setQxContent {
             AppSelectorScreen(
                 state = uiState,
                 callbacks = AppSelectorCallbacks(

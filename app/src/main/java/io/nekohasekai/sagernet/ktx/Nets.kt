@@ -70,5 +70,5 @@ val USER_AGENT: String by lazy {
     val osVersion = Build.VERSION.RELEASE
     val arch = Build.SUPPORTED_ABIS[0]
 
-    "MikuBox/$appVersion (Android $osVersion, $arch) (Prefer ClashMeta Format)"
+    "QxBox/$appVersion (Android $osVersion, $arch) (Prefer ClashMeta Format)"
 }

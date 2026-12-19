@@ -20,10 +20,10 @@ import io.nekohasekai.sagernet.ktx.showAllowingStateLoss
 import io.nekohasekai.sagernet.ktx.snackbar
 import io.nekohasekai.sagernet.ktx.startFilesForResult
 import io.nekohasekai.sagernet.widget.QRCodeDialog
-import top.nkbe.mikubox.ui.component.mikuComposeView
+import com.neverlose.ui.qxComposeView
 import com.neverlose.ui.QxGroupsScreen
-import top.nkbe.mikubox.ui.page.group.GroupScreenCallbacks
-import top.nkbe.mikubox.ui.page.group.GroupViewModel
+import com.neverlose.app.GroupScreenCallbacks
+import com.neverlose.app.GroupViewModel
 
 class GroupFragment : ToolbarFragment() {
 
@@ -59,7 +59,7 @@ class GroupFragment : ToolbarFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        return mikuComposeView {
+        return qxComposeView {
             val state by viewModel.uiState.collectAsState()
             QxGroupsScreen(
                 state = state,

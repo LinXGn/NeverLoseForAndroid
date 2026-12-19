@@ -14,6 +14,6 @@ class OctagonImageView @JvmOverloads constructor(
 ) : ShaderImageView(context, attrs, defStyle) {
 
     override fun createImageViewHelper(): ShaderHelper {
-        return SvgShader(R.raw.uwu_shape_octagon)
+        return SvgShader(R.raw.nl_shape_octagon)
     }
 }

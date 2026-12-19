@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     
     <moe.matsuri.nb4a.ui.CustomBannerEditTextPreference
-        android:layout="@layout/uwu_banner_profile"
+        android:layout="@layout/nl_banner_profile"
         app:icon="@drawable/ic_social_emoji_symbols"
         app:key="profileName"
         app:title="@string/profile_name"
@@ -13,31 +13,31 @@
     <PreferenceCategory
         app:title="@string/proxy_cat">
         <EditTextPreference
-            android:layout="@layout/uwu_top"
+            android:layout="@layout/nl_top"
             app:icon="@drawable/ic_hardware_router"
             app:key="serverAddress"
             app:title="@string/server_address"
             app:useSimpleSummaryProvider="true" />
         <EditTextPreference
-            android:layout="@layout/uwu_mid"
+            android:layout="@layout/nl_mid"
             app:icon="@drawable/ic_maps_directions_boat"
             app:key="serverPort"
             app:title="@string/server_port"
             app:useSimpleSummaryProvider="true" />
         <EditTextPreference
-            android:layout="@layout/uwu_mid"
+            android:layout="@layout/nl_mid"
             app:icon="@drawable/ic_baseline_person_24"
             app:key="serverUsername"
             app:title="@string/username_opt"
             app:useSimpleSummaryProvider="true" />
         <EditTextPreference
-            android:layout="@layout/uwu_mid"
+            android:layout="@layout/nl_mid"
             app:dialogLayout="@layout/layout_password_dialog"
             app:icon="@drawable/ic_settings_password"
             app:key="serverPassword"
             app:title="@string/password_opt" />
         <com.takisoft.preferencex.SimpleMenuPreference
-            android:layout="@layout/uwu_mid"
+            android:layout="@layout/nl_mid"
             android:layout_height="fill_parent"
             app:defaultValue="https"
             app:entries="@array/naive_proto_entry"
@@ -47,25 +47,25 @@
             app:title="@string/protocol"
             app:useSimpleSummaryProvider="true" />
         <EditTextPreference
-            android:layout="@layout/uwu_mid"
+            android:layout="@layout/nl_mid"
             app:icon="@drawable/ic_baseline_texture_24"
             app:key="serverHeaders"
             app:title="@string/extra_headers"
             app:useSimpleSummaryProvider="true" />
         <EditTextPreference
-            android:layout="@layout/uwu_mid"
+            android:layout="@layout/nl_mid"
             app:icon="@drawable/ic_action_copyright"
             app:key="serverSNI"
             app:title="@string/sni"
             app:useSimpleSummaryProvider="true" />
         <EditTextPreference
-            android:layout="@layout/uwu_mid"
+            android:layout="@layout/nl_mid"
             app:icon="@drawable/ic_baseline_vpn_key_24"
             app:key="serverCertificates"
             app:title="@string/certificates"
             app:useSimpleSummaryProvider="true" />
         <EditTextPreference
-            android:layout="@layout/uwu_bot"
+            android:layout="@layout/nl_bot"
             app:dialogMessage="@string/naive_insecure_concurrency_summary"
             app:icon="@drawable/ic_baseline_warning_24"
             app:key="serverInsecureConcurrency"
@@ -75,8 +75,8 @@
     <PreferenceCategory
         app:title="sing-box server">
         <SwitchPreference
-            android:layout="@layout/uwu_sin_switch"
-            android:widgetLayout="@layout/uwu_switch"
+            android:layout="@layout/nl_sin_switch"
+            android:widgetLayout="@layout/nl_switch"
             android:summaryOn="@string/on"
             android:summaryOff="@string/off"
             app:icon="@drawable/ic_alpha_u_circle_outline"

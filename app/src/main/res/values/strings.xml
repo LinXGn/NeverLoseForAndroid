@@ -752,8 +752,8 @@ Please grant this permission in System Settings."</string>
     <string name="hide_weather_city">Hide city name</string>
     <string name="hide_weather_city_summary">Hide the city location in weather info</string>
     <string name="traffic_title">Traffic</string>
-    <string name="tools_summary">Magic box assistance from Miku.</string>
-    <string name="logcat_summary">Miku diary for today.</string>
+    <string name="tools_summary">Magic box assistance from Never Loser.</string>
+    <string name="logcat_summary">Never Loser diary for today.</string>
     <string name="about_summary">The secret behind this app.</string>
     <string name="st_status_testing">Testing...</string>
     <string name="st_status_waiting">Waiting...</string>
@@ -787,7 +787,7 @@ Please grant this permission in System Settings."</string>
     <string name="update_not_available_message">You are using the latest version (%1$s).</string>
     <string name="action_ok">OK</string>
     <string name="check_update_failed">Failed to check update: %1$s</string>
-    <string name="update_summary">"Let's update MikuBox master!"</string>
+    <string name="update_summary">"Let's update Never Lose For Android master!"</string>
     <string name="create_shortcut_summary">Add shortcut to home screen.</string>
     <string name="move_summary">Move to another group to organize.</string>
     <string name="title_show_welcome_anim">Heart Animation</string>
@@ -868,78 +868,78 @@ Please grant this permission in System Settings."</string>
     <string name="hostchecker_complete">Check Complete</string>
 
     <!-- uwu -->
-    <string name="uwu_miku_ui">"Appearance"</string>
-    <string name="uwu_miku_ui_summary">"Let's dress up Miku to make her even cuter!"</string>
-    <string name="uwu_name_title">App Name</string>
-    <string name="uwu_version_name_title">Version Name</string>
-    <string name="uwu_version_code_title">Version Code</string>
-    <string name="uwu_package_name_title">Package Name</string>
-    <string name="uwu_mikubox_author_title">Author</string>
-    <string name="uwu_author_summary" translatable="false">Nari</string>
-    <string name="uwu_build_date_title">Build Date</string>
-    <string name="uwu_about_miku_title">About Never Loser</string>
-    <string name="uwu_about_miku_summary">Never Lose For Android is a sing-box based network tool for Android. The interface is modeled on Quantumult X. The internal name is Never Loser.</string>
-    <string name="uwu_about_version_title">About app</string>
-    <string name="uwu_about_version_summary">Tap here or arrow icon to know more about the app.</string>
-    <string name="uwu_banner_title">master</string>
-    <string name="uwu_banner_title_custom">Hi, %1$s</string>
-    <string name="uwu_banner_settings_summary">"Welcome to the settings
+    <string name="nl_qx_ui">"Appearance"</string>
+    <string name="nl_qx_ui_summary">"Let's dress up Never Loser to make her even cuter!"</string>
+    <string name="nl_name_title">App Name</string>
+    <string name="nl_version_name_title">Version Name</string>
+    <string name="nl_version_code_title">Version Code</string>
+    <string name="nl_package_name_title">Package Name</string>
+    <string name="nl_qxbox_author_title">Author</string>
+    <string name="nl_author_summary" translatable="false">Nari</string>
+    <string name="nl_build_date_title">Build Date</string>
+    <string name="nl_about_qx_title">About Never Loser</string>
+    <string name="nl_about_qx_summary">Never Lose For Android is a sing-box based network tool for Android. The interface is modeled on Quantumult X. The internal name is Never Loser.</string>
+    <string name="nl_about_version_title">About app</string>
+    <string name="nl_about_version_summary">Tap here or arrow icon to know more about the app.</string>
+    <string name="nl_banner_title">master</string>
+    <string name="nl_banner_title_custom">Hi, %1$s</string>
+    <string name="nl_banner_settings_summary">"Welcome to the settings
 menu, please select
 whichever option
 you need."</string>
-    <string name="uwu_banner_summary">"Let's sing with me!"</string>
-    <string name="uwu_banner_summary_1">Beautiful day.</string>
-    <string name="uwu_banner_summary_2">Have a wonderful day.</string>
-    <string name="uwu_banner_summary_3">"Let's work hard!"</string>
-    <string name="uwu_banner_summary_4">Looking for something?</string>
-    <string name="uwu_banner_summary_5">"Let's focus on today!"</string>
-    <string name="uwu_banner_summary_6">Have a nice day!</string>
-    <string name="uwu_banner_summary_7">Welcome Back.</string>
-    <string name="uwu_banner_summary_8">Open your mind..!</string>
-    <string name="uwu_banner_summary_9">Break.. the limit!</string>
-    <string name="uwu_banner_summary_10">What are U doing?</string>
-    <string name="uwu_general_settings_title">General settings</string>
-    <string name="uwu_maintainer_title">This app is under maintenance</string>
-    <string name="uwu_maintainer_summary">Nari</string>
-    <string name="uwu_splash_title">Never Loser</string>
-    <string name="uwu_splash_summary">Never Lose For Android</string>
-    <string name="uwu_theme_settings_title">Theme settings</string>
-    <string name="uwu_theme_settings_summary">Choose the accent color yourself</string>
-    <string name="uwu_banner_settings_title">Hello there...</string>
-    <string name="uwu_banner_theme_title">Look and feel</string>
-    <string name="uwu_banner_theme_summary">Change the theme and colors of the app</string>
+    <string name="nl_banner_summary">"Let's sing with me!"</string>
+    <string name="nl_banner_summary_1">Beautiful day.</string>
+    <string name="nl_banner_summary_2">Have a wonderful day.</string>
+    <string name="nl_banner_summary_3">"Let's work hard!"</string>
+    <string name="nl_banner_summary_4">Looking for something?</string>
+    <string name="nl_banner_summary_5">"Let's focus on today!"</string>
+    <string name="nl_banner_summary_6">Have a nice day!</string>
+    <string name="nl_banner_summary_7">Welcome Back.</string>
+    <string name="nl_banner_summary_8">Open your mind..!</string>
+    <string name="nl_banner_summary_9">Break.. the limit!</string>
+    <string name="nl_banner_summary_10">What are U doing?</string>
+    <string name="nl_general_settings_title">General settings</string>
+    <string name="nl_maintainer_title">This app is under maintenance</string>
+    <string name="nl_maintainer_summary">Nari</string>
+    <string name="nl_splash_title">Never Loser</string>
+    <string name="nl_splash_summary">Never Lose For Android</string>
+    <string name="nl_theme_settings_title">Theme settings</string>
+    <string name="nl_theme_settings_summary">Choose the accent color yourself</string>
+    <string name="nl_banner_settings_title">Hello there...</string>
+    <string name="nl_banner_theme_title">Look and feel</string>
+    <string name="nl_banner_theme_summary">Change the theme and colors of the app</string>
 
-    <!-- miku-->
-    <string name="uwu_miku_gender_title">Gender </string>
-    <string name="uwu_miku_gender_summary">Female</string>
-    <string name="uwu_miku_birthday_title">Birthday </string>
-    <string name="uwu_miku_birthday_summary">August 31</string>
-    <string name="uwu_miku_age_title">Age </string>
-    <string name="uwu_miku_age_summary">16</string>
-    <string name="uwu_miku_voice_title">Voice </string>
-    <string name="uwu_miku_voice_summary">Saki Fujita</string>
-    <string name="uwu_miku_weight_title">Weight </string>
-    <string name="uwu_miku_weight_summary">42 kg</string>
-    <string name="uwu_miku_height_title">Height </string>
-    <string name="uwu_miku_height_summary">158 cm</string>
+    <!-- qx-->
+    <string name="nl_qx_gender_title">Gender </string>
+    <string name="nl_qx_gender_summary">Female</string>
+    <string name="nl_qx_birthday_title">Birthday </string>
+    <string name="nl_qx_birthday_summary">August 31</string>
+    <string name="nl_qx_age_title">Age </string>
+    <string name="nl_qx_age_summary">16</string>
+    <string name="nl_qx_voice_title">Voice </string>
+    <string name="nl_qx_voice_summary">Saki Fujita</string>
+    <string name="nl_qx_weight_title">Weight </string>
+    <string name="nl_qx_weight_summary">42 kg</string>
+    <string name="nl_qx_height_title">Height </string>
+    <string name="nl_qx_height_summary">158 cm</string>
 
-    <string name="uwu_nekobox">NekoBox</string>
-    <string name="uwu_mikubox">Never Loser</string>
-    <string name="uwu_hatsune">Hatsune</string>
-    <string name="uwu_hsskyboy">NkBe (NPCN)</string>
-    <string name="uwu_big_thanks">Big thanks</string>
+    <string name="nl_nekobox">NekoBox</string>
+    <string name="nl_qxbox">Never Loser</string>
+    <string name="nl_hatsune">Never Loser</string>
+    <string name="nl_hsskyboy">NkBe (NPCN)</string>
+    <string name="nl_big_thanks">Big thanks</string>
 
     <!-- welcome -->
-    <string name="uwu_skip">Skip</string>
-    <string name="uwu_next">Next</string>
-    <string name="uwu_start">Start</string>
-    <string name="uwu_welcome_title">Welcome to</string>
-    <string name="uwu_welcome_summary_1">"Never Loser,
+    <string name="nl_skip">Skip</string>
+    <string name="nl_next">Next</string>
+    <string name="nl_start">Start</string>
+    <string name="nl_welcome_title">Welcome to</string>
+    <string name="nl_welcome_summary_1">"Never Loser,
 A sing-box client for Android."</string>
-    <string name="uwu_welcome_summary_2">Sing-box client for Android with a Quantumult X style interface.</string>
-    <string name="uwu_welcome_summary_3">Made with Heart, Kotlin, Java code and more.</string>
+    <string name="nl_welcome_summary_2">Sing-box client for Android with a Quantumult X style interface.</string>
+    <string name="nl_welcome_summary_3">Made with Heart, Kotlin, Java code and more.</string>
 
-    <!-- MikuRay UI Phase 1 -->
+    <!-- QxRay UI Phase 1 -->
     <string name="blur_bottom_status_title">Liquid Glass Status Card</string>
     <string name="blur_bottom_status_summary">Enable real-time blur and liquid glass effect on the floating bottom status card</string>
     <string name="blur_bottom_blob_anim_title">Liquid Blob Animation</string>
@@ -959,9 +959,9 @@ A sing-box client for Android."</string>
     <string name="blur_bottom_alpha_title">Liquid Glass Opacity (%)</string>
     <string name="banner_settings_character_title">Settings Banner Character</string>
     <string name="home_banner_title">Home &amp; Drawer Banner Theme</string>
-    <string name="home_banner_summary">Customize the Miku banner displayed on Home &amp; Navigation Drawer</string>
+    <string name="home_banner_summary">Customize the Never Loser banner displayed on Home &amp; Navigation Drawer</string>
     <string name="pref_banner_random_title">Randomize Banner on Launch</string>
-    <string name="pref_banner_random_summary">Show a different curated Miku illustration each launch</string>
+    <string name="pref_banner_random_summary">Show a different curated Never Loser illustration each launch</string>
     <string name="banner_theme_home">Classic Home (晴空星語)</string>
     <string name="banner_theme_stage">Stage Live (霓虹盛典)</string>
     <string name="banner_theme_wardrobe">Wardrobe (幻彩衣櫥)</string>
@@ -972,7 +972,7 @@ A sing-box client for Android."</string>
     <string name="banner_theme_miracle">Miracle Voice (奇蹟之音)</string>
     <string name="banner_theme_splash">Splash Voyage (迎賓啟航)</string>
     <string name="banner_theme_lakeside">Lakeside Serenade (湖畔清音)</string>
-    <string name="banner_theme_iconic">Iconic 39 (標誌初音)</string>
+    <string name="banner_theme_iconic">Iconic 39 (標誌Never Loser)</string>
     <string name="banner_theme_random">Random on Launch (每次隨機)</string>
     <string name="sub_kicker">SUBSCRIPTIONS</string>
     <string name="sub_summary_count">%1$d subscriptions</string>
@@ -987,11 +987,11 @@ A sing-box client for Android."</string>
     <string name="sub_synced_day_ago">Synced %1$d d ago</string>
 
     <!-- greeting -->
-    <string name="uwu_greeting_morning">Good morning...</string>
-    <string name="uwu_greeting_afternoon">Good afternoon...</string>
-    <string name="uwu_greeting_evening">Good evening...</string>
-    <string name="uwu_greeting_night">Good night...</string>
-    <string name="uwu_greeting_late_night">"It's time to go to sleep..."</string>
+    <string name="nl_greeting_morning">Good morning...</string>
+    <string name="nl_greeting_afternoon">Good afternoon...</string>
+    <string name="nl_greeting_evening">Good evening...</string>
+    <string name="nl_greeting_night">Good night...</string>
+    <string name="nl_greeting_late_night">"It's time to go to sleep..."</string>
     <string name="action_snell">Snell</string>
     <string name="snell_version">Version</string>
     <string name="snell_psk">PSK</string>

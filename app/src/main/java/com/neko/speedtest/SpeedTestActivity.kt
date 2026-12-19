@@ -23,9 +23,9 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
-import top.nkbe.mikubox.ui.component.setMikuContent
-import top.nkbe.mikubox.ui.page.tools.SpeedTestScreen
-import top.nkbe.mikubox.ui.page.tools.SpeedTestUiState
+import com.neverlose.ui.setQxContent
+import com.neverlose.legacy.ui.page.tools.SpeedTestScreen
+import com.neverlose.legacy.ui.page.tools.SpeedTestUiState
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 import kotlin.math.abs
@@ -51,7 +51,7 @@ class SpeedTestActivity : ThemedActivity() {
 
         uiState = defaultUiState()
 
-        setMikuContent {
+        setQxContent {
             SpeedTestScreen(
                 state = uiState,
                 onStartFull = { startFullSpeedTest() },

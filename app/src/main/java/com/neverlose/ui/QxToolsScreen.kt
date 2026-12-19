@@ -31,8 +31,8 @@ import com.neko.ip.hostchecker.HostChecker
 import com.neko.speedtest.SpeedTestActivity
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.ui.StunActivity
-import top.nkbe.mikubox.ui.page.tools.ToolsCallbacks
-import top.nkbe.mikubox.ui.page.tools.ToolsUiState
+import com.neverlose.app.ToolsCallbacks
+import com.neverlose.app.ToolsUiState
 
 @Composable
 fun QxToolsScreen(

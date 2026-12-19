@@ -20,9 +20,9 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.ui.ThemedActivity
-import top.nkbe.mikubox.ui.component.setMikuContent
-import top.nkbe.mikubox.ui.page.tools.HotspotProxyScreen
-import top.nkbe.mikubox.ui.page.tools.HotspotProxyUiState
+import com.neverlose.ui.setQxContent
+import com.neverlose.legacy.ui.page.tools.HotspotProxyScreen
+import com.neverlose.legacy.ui.page.tools.HotspotProxyUiState
 import java.net.Inet4Address
 import java.net.NetworkInterface
 
@@ -54,7 +54,7 @@ class ProxySettings : ThemedActivity() {
 
         refreshIpDisplay()
 
-        setMikuContent {
+        setQxContent {
             HotspotProxyScreen(
                 state = uiState,
                 onToggleProxy = { toggleProxyState() },

@@ -288,7 +288,7 @@ class SagerNet : Application(),
             }
 
         var appVersionNameForDisplay = {
-            "Miku Infinity ∞"
+            "Qx Infinity ∞"
         }()
     }
 

@@ -6,7 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.neverlose.ui.QxAboutScreen
 import io.nekohasekai.sagernet.R
-import top.nkbe.mikubox.ui.component.mikuComposeView
+import com.neverlose.ui.qxComposeView
 
 class AboutFragment : ToolbarFragment() {
 
@@ -15,7 +15,7 @@ class AboutFragment : ToolbarFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        return mikuComposeView {
+        return qxComposeView {
             QxAboutScreen(
                 onBack = {
                     (activity as? MainActivity)?.displayFragmentWithId(

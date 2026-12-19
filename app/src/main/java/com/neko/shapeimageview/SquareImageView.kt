@@ -14,6 +14,6 @@ class SquareImageView @JvmOverloads constructor(
 ) : ShaderImageView(context, attrs, defStyle) {
 
     override fun createImageViewHelper(): ShaderHelper {
-        return SvgShader(R.raw.uwu_shape_rounded_square)
+        return SvgShader(R.raw.nl_shape_rounded_square)
     }
 }

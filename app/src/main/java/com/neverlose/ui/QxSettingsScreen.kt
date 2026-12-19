@@ -26,9 +26,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.nekohasekai.sagernet.BuildConfig
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.utils.Theme
-import top.nkbe.mikubox.ui.page.settings.SettingsScreenCallbacks
-import top.nkbe.mikubox.ui.page.settings.SettingsUiState
-import top.nkbe.mikubox.ui.page.settings.SettingsViewModel
+import com.neverlose.app.SettingsScreenCallbacks
+import com.neverlose.app.SettingsUiState
+import com.neverlose.app.SettingsViewModel
 
 private sealed interface QxSettingDialog {
     data class Choice(

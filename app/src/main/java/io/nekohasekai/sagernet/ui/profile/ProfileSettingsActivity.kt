@@ -42,7 +42,7 @@ import io.nekohasekai.sagernet.ui.toolbar.ProfileSettingsMenuController
 
 @Suppress("UNCHECKED_CAST")
 abstract class ProfileSettingsActivity<T : AbstractBean>(
-    @LayoutRes resId: Int = R.layout.uwu_collapse_layout,
+    @LayoutRes resId: Int = R.layout.nl_collapse_layout,
 ) : ThemedActivity(resId), OnPreferenceDataStoreChangeListener,
     ProfileSettingsMenuBottomSheet.OnOptionClickListener {
     

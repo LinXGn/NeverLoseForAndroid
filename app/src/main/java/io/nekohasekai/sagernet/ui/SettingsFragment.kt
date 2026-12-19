@@ -1,4 +1,4 @@
-package io.nekohasekai.sagernet.ui
+﻿package io.nekohasekai.sagernet.ui
 
 import android.Manifest
 import android.app.Activity
@@ -38,13 +38,12 @@ import io.nekohasekai.sagernet.ktx.snackbar
 import io.nekohasekai.sagernet.ui.profile.ConfigEditActivity
 import io.nekohasekai.sagernet.utils.DPIController
 import io.nekohasekai.sagernet.utils.Theme
-import top.nkbe.mikubox.ui.component.mikuComposeView
-import top.nkbe.mikubox.ui.page.settings.MikuConfirmDialog
-import top.nkbe.mikubox.ui.page.settings.MikuUpdateDialog
-import top.nkbe.mikubox.ui.page.settings.SettingsScreen
-import top.nkbe.mikubox.ui.page.settings.SettingsScreenCallbacks
-import top.nkbe.mikubox.ui.page.settings.SettingsViewModel
-import top.nkbe.mikubox.ui.page.settings.UpdateCheckDialogState
+import com.neverlose.ui.qxComposeView
+import com.neverlose.app.QxConfirmDialog
+import com.neverlose.app.QxUpdateDialog
+import com.neverlose.app.SettingsScreenCallbacks
+import com.neverlose.app.SettingsViewModel
+import com.neverlose.app.UpdateCheckDialogState
 import java.io.File
 
 class SettingsFragment : ToolbarFragment() {
@@ -114,7 +113,7 @@ class SettingsFragment : ToolbarFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        return mikuComposeView {
+        return qxComposeView {
             val callbacks = SettingsScreenCallbacks(
                 onOpenMenu = {
                     (activity as? NavigationHost)?.showNavigationSheet()
@@ -394,7 +393,7 @@ class SettingsFragment : ToolbarFragment() {
                 onSetRandomizeBannerOnLaunch = { enabled ->
                     DataStore.randomizeBannerOnLaunch = enabled
                     if (!enabled && DataStore.homeBannerTheme == "random") {
-                        DataStore.homeBannerTheme = "uwu_banner_home"
+                        DataStore.homeBannerTheme = "nl_banner_home"
                     }
                 },
                 onSetCustomProfileName = { name ->
@@ -500,7 +499,7 @@ class SettingsFragment : ToolbarFragment() {
             )
 
             pendingUpdateDialog?.let { updateState ->
-                MikuUpdateDialog(
+                QxUpdateDialog(
                     state = updateState,
                     onUpdateNow = { url ->
                         try {
@@ -514,7 +513,7 @@ class SettingsFragment : ToolbarFragment() {
             }
 
             if (showLocationRationaleDialog) {
-                MikuConfirmDialog(
+                QxConfirmDialog(
                     title = getString(R.string.permission_location_title),
                     message = getString(R.string.permission_location_message),
                     confirmText = getString(R.string.permission_grant),

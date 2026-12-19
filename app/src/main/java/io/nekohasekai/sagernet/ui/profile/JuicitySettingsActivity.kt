@@ -57,17 +57,17 @@ class JuicitySettingsActivity : ProfileSettingsActivity<JuicityBean>() {
 
     private fun updateAllCategoryStyles(styleValue: String?, group: PreferenceGroup) {
         val newLayout = when (styleValue) {
-            "style1" -> R.layout.uwu_preference_category_1
-            "style2" -> R.layout.uwu_preference_category_2
-            "style3" -> R.layout.uwu_preference_category_3
-            "style4" -> R.layout.uwu_preference_category_4
-            "style5" -> R.layout.uwu_preference_category_5
-            "style6" -> R.layout.uwu_preference_category_6
-            "style7" -> R.layout.uwu_preference_category_7
-            "style8" -> R.layout.uwu_preference_category_8
-            "style9" -> R.layout.uwu_preference_category_9
-            "style10" -> R.layout.uwu_preference_category_10
-            else -> R.layout.uwu_preference_category_1
+            "style1" -> R.layout.nl_preference_category_1
+            "style2" -> R.layout.nl_preference_category_2
+            "style3" -> R.layout.nl_preference_category_3
+            "style4" -> R.layout.nl_preference_category_4
+            "style5" -> R.layout.nl_preference_category_5
+            "style6" -> R.layout.nl_preference_category_6
+            "style7" -> R.layout.nl_preference_category_7
+            "style8" -> R.layout.nl_preference_category_8
+            "style9" -> R.layout.nl_preference_category_9
+            "style10" -> R.layout.nl_preference_category_10
+            else -> R.layout.nl_preference_category_1
         }
 
         for (i in 0 until group.preferenceCount) {

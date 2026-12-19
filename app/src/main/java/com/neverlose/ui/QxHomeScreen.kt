@@ -38,7 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.bg.BaseService
 import io.nekohasekai.sagernet.database.ProxyEntity
-import top.nkbe.mikubox.ui.viewmodel.ProfilesViewModel
+import com.neverlose.app.ProfilesViewModel
 
 data class QxHomeCallbacks(
     val onToggleConnection: () -> Unit,

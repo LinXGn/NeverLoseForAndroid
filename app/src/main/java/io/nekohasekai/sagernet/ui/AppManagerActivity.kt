@@ -22,12 +22,12 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import moe.matsuri.nb4a.utils.NGUtil
-import top.nkbe.mikubox.ui.component.setMikuContent
-import top.nkbe.mikubox.ui.page.apps.AppEntryUi
-import top.nkbe.mikubox.ui.page.apps.AppProxyMode
-import top.nkbe.mikubox.ui.page.apps.AppSelectorCallbacks
-import top.nkbe.mikubox.ui.page.apps.AppSelectorScreen
-import top.nkbe.mikubox.ui.page.apps.AppSelectorUiState
+import com.neverlose.ui.setQxContent
+import com.neverlose.legacy.ui.page.apps.AppEntryUi
+import com.neverlose.legacy.ui.page.apps.AppProxyMode
+import com.neverlose.legacy.ui.page.apps.AppSelectorCallbacks
+import com.neverlose.legacy.ui.page.apps.AppSelectorScreen
+import com.neverlose.legacy.ui.page.apps.AppSelectorUiState
 
 class AppManagerActivity : ThemedActivity() {
 
@@ -59,7 +59,7 @@ class AppManagerActivity : ThemedActivity() {
             proxyMode = if (DataStore.bypass) AppProxyMode.BYPASS else AppProxyMode.PROXY,
         )
 
-        setMikuContent {
+        setQxContent {
             AppSelectorScreen(
                 state = uiState,
                 callbacks = AppSelectorCallbacks(

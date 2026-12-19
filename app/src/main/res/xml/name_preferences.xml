@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     
     <moe.matsuri.nb4a.ui.CustomBannerEditTextPreference
-        android:layout="@layout/uwu_banner_profile"
+        android:layout="@layout/nl_banner_profile"
         app:icon="@drawable/ic_social_emoji_symbols"
         app:key="profileName"
         app:title="@string/profile_name"

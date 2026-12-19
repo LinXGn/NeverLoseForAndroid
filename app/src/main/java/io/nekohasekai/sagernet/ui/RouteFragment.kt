@@ -11,10 +11,10 @@ import androidx.fragment.app.viewModels
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.ktx.launchCustomTab
 import io.nekohasekai.sagernet.ktx.needReload
-import top.nkbe.mikubox.ui.component.mikuComposeView
+import com.neverlose.ui.qxComposeView
 import com.neverlose.ui.QxRouteScreen
-import top.nkbe.mikubox.ui.page.route.RouteScreenCallbacks
-import top.nkbe.mikubox.ui.page.route.RouteViewModel
+import com.neverlose.app.RouteScreenCallbacks
+import com.neverlose.app.RouteViewModel
 
 class RouteFragment : ToolbarFragment() {
 
@@ -28,7 +28,7 @@ class RouteFragment : ToolbarFragment() {
         viewModel.onNeedReload = {
             if (isAdded) needReload()
         }
-        return mikuComposeView {
+        return qxComposeView {
             val state by viewModel.uiState.collectAsState()
             QxRouteScreen(
                 state = state,

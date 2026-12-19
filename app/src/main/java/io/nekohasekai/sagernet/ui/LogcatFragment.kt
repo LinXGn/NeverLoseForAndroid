@@ -14,9 +14,9 @@ import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
 import io.nekohasekai.sagernet.ktx.snackbar
 import libcore.Libcore
 import moe.matsuri.nb4a.utils.SendLog
-import top.nkbe.mikubox.ui.component.mikuComposeView
+import com.neverlose.ui.qxComposeView
 import com.neverlose.ui.QxLogScreen
-import top.nkbe.mikubox.ui.page.logs.LogcatScreenCallbacks
+import com.neverlose.app.LogcatScreenCallbacks
 
 class LogcatFragment : ToolbarFragment() {
 
@@ -28,7 +28,7 @@ class LogcatFragment : ToolbarFragment() {
         savedInstanceState: Bundle?,
     ): View {
         reloadSession()
-        return mikuComposeView {
+        return qxComposeView {
             QxLogScreen(
                 lines = logLines,
                 callbacks = LogcatScreenCallbacks(

@@ -19,10 +19,10 @@ import io.nekohasekai.sagernet.ktx.startFilesForResult
 import libcore.Libcore
 import moe.matsuri.nb4a.utils.Util
 import org.json.JSONObject
-import top.nkbe.mikubox.ui.component.setMikuContent
-import top.nkbe.mikubox.ui.page.route.AssetItemUi
-import top.nkbe.mikubox.ui.page.route.AssetsScreen
-import top.nkbe.mikubox.ui.page.route.AssetsUiState
+import com.neverlose.ui.setQxContent
+import com.neverlose.legacy.ui.page.route.AssetItemUi
+import com.neverlose.legacy.ui.page.route.AssetsScreen
+import com.neverlose.legacy.ui.page.route.AssetsUiState
 import java.io.File
 import java.io.FileWriter
 import java.text.SimpleDateFormat
@@ -86,7 +86,7 @@ class AssetsActivity : ThemedActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setMikuContent {
+        setQxContent {
             AssetsScreen(
                 state = uiState,
                 onBack = { finish() },

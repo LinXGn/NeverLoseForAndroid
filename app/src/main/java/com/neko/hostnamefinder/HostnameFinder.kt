@@ -16,9 +16,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
-import top.nkbe.mikubox.ui.component.setMikuContent
-import top.nkbe.mikubox.ui.page.tools.HostnameFinderScreen
-import top.nkbe.mikubox.ui.page.tools.HostnameFinderUiState
+import com.neverlose.ui.setQxContent
+import com.neverlose.legacy.ui.page.tools.HostnameFinderScreen
+import com.neverlose.legacy.ui.page.tools.HostnameFinderUiState
 import java.net.HttpURLConnection
 import java.net.InetAddress
 import java.net.URL
@@ -46,7 +46,7 @@ class HostnameFinder : ThemedActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setMikuContent {
+        setQxContent {
             HostnameFinderScreen(
                 state = uiState,
                 onHostChange = { host ->

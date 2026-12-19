@@ -81,7 +81,7 @@
     </style>
 	
 	<style name="Theme.SagerNet.BottomSheetDialog" parent="@style/ThemeOverlay.MaterialComponents.BottomSheetDialog">
-        <item name="android:colorBackground">@drawable/uwu_background_bottom_sheet</item>
+        <item name="android:colorBackground">@drawable/nl_background_bottom_sheet</item>
         <item name="android:backgroundDimAmount">0.5</item>
         <item name="android:windowIsFloating">false</item>
         <item name="android:windowAnimationStyle">@style/Animation.Material3.BottomSheetDialog</item>
@@ -180,7 +180,7 @@
         <item name="itemShapeAppearance">@style/ShapeAppearance.MaterialComponents.MediumComponent</item>
         <item name="bottomSheetDialogTheme">@style/Theme.SagerNet.BottomSheetDialog</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet</item>
-        <item name="popupMenuBackground">@drawable/uwu_bg_popup</item>
+        <item name="popupMenuBackground">@drawable/nl_bg_popup</item>
         <item name="popupMenuStyle">@style/AppTheme.PopupMenu</item>
         <item name="preferenceTheme">@style/AppTheme.Preference</item>
         <item name="primaryOrTextPrimary">?colorPrimary</item>
@@ -281,7 +281,7 @@
         <item name="fabColorBackground">?colorPrimary</item>
         <item name="itemShapeAppearance">@style/ShapeAppearance.MaterialComponents.MediumComponent</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet</item>
-        <item name="popupMenuBackground">@drawable/uwu_bg_popup</item>
+        <item name="popupMenuBackground">@drawable/nl_bg_popup</item>
         <item name="primaryOrTextPrimary">?colorPrimary</item>
         <item name="primaryOrTextSecondary">?colorPrimary</item>
         <item name="selectedColorPrimary">?colorPrimary</item>
@@ -2399,7 +2399,7 @@
     </style>
     
     <style name="AppTheme.EditTextPreference" parent="@style/Preference.DialogPreference.EditTextPreference.Material">
-        <item name="dialogLayout">@layout/uwu_dialog_edittext</item>
+        <item name="dialogLayout">@layout/nl_dialog_edittext</item>
         <item name="iconSpaceReserved">false</item>
     </style>
     
@@ -2416,7 +2416,7 @@
     </style>
     
     <style name="AppTheme.PopupMenu" parent="@style/Widget.MaterialComponents.PopupMenu">
-        <item name="android:popupBackground">@drawable/uwu_bg_popup</item>
+        <item name="android:popupBackground">@drawable/nl_bg_popup</item>
         <item name="android:popupElevation">4.0dip</item>
     </style>
   

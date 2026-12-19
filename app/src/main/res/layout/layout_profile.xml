@@ -21,7 +21,7 @@
         android:id="@+id/selected_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/uwu_selected_view"
+        android:background="@drawable/nl_selected_view"
         android:visibility="invisible" />
 
     <LinearLayout
@@ -41,7 +41,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="vertical"
-            key="uwu_icon_profile_server">
+            key="nl_icon_profile_server">
 
             <FrameLayout
                 android:layout_width="wrap_content"

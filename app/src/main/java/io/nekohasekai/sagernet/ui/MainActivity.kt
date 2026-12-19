@@ -1,7 +1,6 @@
 package io.nekohasekai.sagernet.ui
 
 import android.Manifest.permission.POST_NOTIFICATIONS
-import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
@@ -9,49 +8,26 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.text.SpannableString
-import android.text.Spanned
-import android.graphics.Paint
-import android.graphics.Typeface
-import android.text.TextPaint
-import android.text.style.TypefaceSpan
-import android.view.MenuItem
-import android.view.Gravity
-import android.view.ViewGroup
 import android.os.RemoteException
+import android.view.Gravity
 import android.view.KeyEvent
-import android.view.View
-import android.widget.ImageView
+import android.view.ViewGroup
 import androidx.activity.addCallback
 import androidx.annotation.IdRes
-import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
-import androidx.core.view.GravityCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
-import androidx.drawerlayout.widget.DrawerLayout
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceDataStore
-import com.airbnb.lottie.LottieAnimationView
-import com.bumptech.glide.Glide
-import com.bumptech.glide.load.resource.gif.GifOptions
-import com.bumptech.glide.load.resource.bitmap.DownsampleStrategy
-import com.bumptech.glide.load.DecodeFormat
-import com.bumptech.glide.load.engine.DiskCacheStrategy
-import com.bumptech.glide.request.target.Target
-import com.google.android.material.bottomsheet.BottomSheetBehavior
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.navigation.NavigationView
-import com.google.android.material.shape.CornerFamily
-import com.google.android.material.shape.MaterialShapeDrawable
 import com.google.android.material.snackbar.Snackbar
+import com.neverlose.ui.QxFloatingNav
+import com.neverlose.ui.QxHomeFragment
+import com.neverlose.ui.QxRuntimeState
+import com.neverlose.ui.qxComposeView
 import io.nekohasekai.sagernet.BuildConfig
 import io.nekohasekai.sagernet.GroupType
-import io.nekohasekai.sagernet.Key
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.SagerNet
 import io.nekohasekai.sagernet.aidl.ISagerNetService
@@ -72,30 +48,22 @@ import io.nekohasekai.sagernet.fmt.PluginEntry
 import io.nekohasekai.sagernet.group.GroupInterfaceAdapter
 import io.nekohasekai.sagernet.group.GroupUpdater
 import io.nekohasekai.sagernet.ktx.*
-import io.nekohasekai.sagernet.utils.Theme
 import io.nekohasekai.sagernet.utils.showBlur
-import io.nekohasekai.sagernet.widget.FabStyle
-import moe.matsuri.nb4a.utils.Util
-import io.nekohasekai.sagernet.ui.toolbar.NavMenuController
-import top.nkbe.mikubox.ui.component.MikuInsets
-import top.nkbe.mikubox.ui.component.clearDefaultSheetBackground
-import top.nkbe.mikubox.ui.component.mikuComposeView
-import top.nkbe.mikubox.ui.page.sheets.MikuNavigationSheetContent
-import com.neverlose.ui.QxHomeFragment
-import com.neverlose.ui.QxFloatingNav
-import com.neverlose.ui.QxRuntimeState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
+import moe.matsuri.nb4a.utils.Util
 
+/**
+ * Single activity shell for Never Lose For Android. The old launcher chrome (stats bar,
+ * floating Qx button, quick actions, snowflakes, banners, drawer) is gone; the only
+ * overlays are the QX style pages themselves and the floating capsule navigation.
+ */
 class MainActivity : ThemedActivity(),
     SagerConnection.Callback,
     OnPreferenceDataStoreChangeListener,
-    NavigationHost { 
+    NavigationHost {
 
     lateinit var binding: LayoutMainBinding
-    private lateinit var navMenuController: NavMenuController
-
-    private val TAG_SHEET_DEFAULT = "DEFAULT_BANNER_SHEET"
 
     /** Runtime state for the Quantumult X style home screen (Never Loser). */
     val qxRuntime = MutableStateFlow(QxRuntimeState())
@@ -105,66 +73,21 @@ class MainActivity : ThemedActivity(),
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = LayoutMainBinding.inflate(layoutInflater)
-        updateNavBannerImage()
-        
-        navMenuController = NavMenuController(this)
-
-        binding.fab.initProgress(binding.fabProgress)
-
-        ViewCompat.setOnApplyWindowInsetsListener(binding.bottomDockContainer) { view, insets ->
-            val navInsets = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
-            view.updatePadding(bottom = dp2px(16) + navInsets.bottom)
-            view.post {
-                val visibleDockHeight = if (binding.stats.isShown) view.height else 0
-                MikuInsets.updateBottomDock(visibleDockHeight, navInsets.bottom)
-            }
-            insets
-        }
-        binding.bottomDockContainer.addOnLayoutChangeListener { view, _, top, _, bottom, _, oldTop, _, oldBottom ->
-            if ((bottom - top) != (oldBottom - oldTop)) {
-                val visibleDockHeight = if (binding.stats.isShown) (bottom - top) else 0
-                MikuInsets.updateDockVisibilityHeight(visibleDockHeight)
-            }
-        }
+        setContentView(binding.root)
 
         if (savedInstanceState == null) {
             displayFragmentWithId(R.id.nav_qx_home)
         }
-        
+
         onBackPressedDispatcher.addCallback {
-            if (binding.drawerLayout.isDrawerOpen(GravityCompat.START)) {
-                binding.drawerLayout.closeDrawer(GravityCompat.START)
-            } else if (supportFragmentManager.findFragmentById(R.id.fragment_holder) is QxHomeFragment) {
+            if (supportFragmentManager.findFragmentById(R.id.fragment_holder) is QxHomeFragment) {
                 moveTaskToBack(true)
             } else {
                 displayFragmentWithId(R.id.nav_qx_home, reverseAnim = true)
             }
         }
 
-        binding.fab.setOnClickListener {
-            if (DataStore.serviceState.canStop) {
-                SagerNet.stopService()
-            } else {
-                ensureSelectedProfileThenConnect()
-            }
-        }
-
-        binding.stats.applyMikuStyle(binding.coordinator) {
-            if (DataStore.serviceState.connected) binding.stats.testConnection()
-        }
-
-        setupQuickActions()
-        updateSnowflakesVisibility()
-
-        setContentView(binding.root)
-        
-        setupNavigationView()
         setupQxFloatingNav()
-        
-        updateDrawerLockMode()
-
-        // Never Loser uses its own QX style UI; the Miku welcome animation is disabled.
-        binding.lottieWelcome.visibility = View.GONE
 
         changeState(BaseService.State.Idle)
         connection.connect(this, this)
@@ -195,186 +118,27 @@ class MainActivity : ThemedActivity(),
                 .showBlur()
         }
     }
-    
-    private fun updateDrawerLockMode() {
-        if (::binding.isInitialized) {
-            // Navigation is handled by the QX style screens now; the old drawer stays closed.
-            binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
-        }
-    }
-    
-    fun refreshNavMenu(clashApi: Boolean) {
-        if (::binding.isInitialized) {
-            binding.navView.menu.findItem(R.id.nav_traffic)?.isVisible = clashApi
-        }
-    }
 
     override fun showNavigationSheet() {
-        if (::navMenuController.isInitialized) {
-            navMenuController.showMenu()
-        }
+        displayFragmentWithId(R.id.nav_qx_home, reverseAnim = true)
     }
 
-    private fun setupNavigationView() {
-        val navView = binding.navView
-        
-        refreshNavMenu(DataStore.enableClashAPI)
-        
-        applyFontToNavigation()
-
-        val dimAlpha = if (Build.VERSION.SDK_INT >= 31) {
-            77
-        } else {
-            153
-        }
-        val dimColor = android.graphics.Color.argb(dimAlpha, 0, 0, 0)
-        binding.drawerLayout.setScrimColor(dimColor)
-
-        if (Build.VERSION.SDK_INT >= 31) {
-            binding.drawerLayout.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
-                override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
-                    super.onDrawerSlide(drawerView, slideOffset)
-                    val radius = slideOffset * 30f
-                    try {
-                        if (radius > 1f) {
-                            binding.coordinator.setRenderEffect(
-                                android.graphics.RenderEffect.createBlurEffect(
-                                    radius,
-                                    radius,
-                                    android.graphics.Shader.TileMode.CLAMP
-                                )
-                            )
-                        } else {
-                            binding.coordinator.setRenderEffect(null)
-                        }
-                    } catch (_: Throwable) {
-                    }
-                }
-
-                override fun onDrawerClosed(drawerView: View) {
-                    super.onDrawerClosed(drawerView)
-                    try {
-                        binding.coordinator.setRenderEffect(null)
-                    } catch (_: Throwable) {
-                    }
-                }
-            })
-        }
-
-        navView.setNavigationItemSelectedListener { item ->
-            displayFragmentWithId(item.itemId)
-            binding.drawerLayout.closeDrawer(GravityCompat.START)
-            true
-        }
-    }
-    
-    private fun applyFontToNavigation() {
-        val navView = binding.navView
-        val menu = navView.menu
-        val appFont = DataStore.appFont
-
-        val typeface = getCustomTypeface(this, appFont)
-
-        if (typeface != null) {
-            for (i in 0 until menu.size()) {
-                val menuItem = menu.getItem(i)
-                val subMenu = menuItem.subMenu
-                
-                applyFontToMenuItem(menuItem, typeface)
-
-                if (subMenu != null && subMenu.size() > 0) {
-                    for (j in 0 until subMenu.size()) {
-                        val subMenuItem = subMenu.getItem(j)
-                        applyFontToMenuItem(subMenuItem, typeface)
-                    }
-                }
-            }
-        }
-    }
-    
-    private fun applyFontToMenuItem(menuItem: MenuItem, typeface: Typeface) {
-        val title = menuItem.title.toString()
-        val spannableString = SpannableString(title)
-        
-        spannableString.setSpan(
-            CustomTypefaceSpan(typeface),
-            0,
-            spannableString.length,
-            Spanned.SPAN_INCLUSIVE_INCLUSIVE
-        )
-        menuItem.title = spannableString
-    }
-    
+    /** Kept for NavMenuController compatibility; routes to the home screen. */
     fun showOriginalNavigationSheet() {
-        val dialog = BottomSheetDialog(this)
-        Theme.applyWindowBlur(dialog.window)
-
-        val currentNavId = when (supportFragmentManager.findFragmentById(R.id.fragment_holder)) {
-            is QxHomeFragment -> R.id.nav_qx_home
-            is GroupFragment -> R.id.nav_group
-            is RouteFragment -> R.id.nav_route
-            is SettingsFragment -> R.id.nav_settings
-            is WebviewFragment -> R.id.nav_traffic
-            is ToolsFragment -> R.id.nav_tools
-            is LogcatFragment -> R.id.nav_logcat
-            is AboutFragment -> R.id.nav_about
-            else -> R.id.nav_configuration
-        }
-
-        val composeView = mikuComposeView {
-            MikuNavigationSheetContent(
-                selectedNavId = currentNavId,
-                showTraffic = DataStore.enableClashAPI,
-                onSelectNav = { id ->
-                    displayFragmentWithId(id)
-                    dialog.dismiss()
-                },
-            )
-        }
-        dialog.setContentView(composeView)
-        dialog.setOnShowListener {
-            dialog.clearDefaultSheetBackground()
-            dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
-            dialog.behavior.skipCollapsed = true
-        }
-        dialog.show()
+        showNavigationSheet()
     }
 
-    @SuppressLint("CommitTransaction")
+    @Suppress("CommitTransaction")
     fun displayFragment(fragment: ToolbarFragment, reverseAnim: Boolean = false) {
-        // Every screen is now a QX style Compose page with its own top/bottom chrome.
-        binding.stats.allowShow = false
-        binding.stats.performHide()
-        binding.fab.hide()
-        updateQuickActionsVisibility(isHome = false)
-        MikuInsets.updateDockVisibilityHeight(0)
-
         val transaction = supportFragmentManager.beginTransaction()
-
         if (reverseAnim) {
             transaction.setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_right)
         } else {
             transaction.setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left)
         }
-
         transaction.replace(R.id.fragment_holder, fragment)
             .commitAllowingStateLoss()
-            
-        val id = when(fragment) {
-            is QxHomeFragment -> R.id.nav_qx_home
-            is ConfigurationFragment -> R.id.nav_configuration
-            is GroupFragment -> R.id.nav_group
-            is RouteFragment -> R.id.nav_route
-            is SettingsFragment -> R.id.nav_settings
-            is WebviewFragment -> R.id.nav_traffic
-            is ToolsFragment -> R.id.nav_tools
-            is LogcatFragment -> R.id.nav_logcat
-            is AboutFragment -> R.id.nav_about
-            else -> null
-        }
-        if (id != null) {
-            binding.navView.setCheckedItem(id)
-        }
+
         when (fragment) {
             is QxHomeFragment -> {
                 qxNavSelected.value = 0
@@ -400,7 +164,7 @@ class MainActivity : ThemedActivity(),
         when (id) {
             R.id.nav_qx_home -> displayFragment(QxHomeFragment(), reverseAnim)
             R.id.nav_configuration -> displayFragment(ConfigurationFragment(), reverseAnim)
-            R.id.nav_group -> displayFragment(GroupFragment()) 
+            R.id.nav_group -> displayFragment(GroupFragment())
             R.id.nav_route -> displayFragment(RouteFragment())
             R.id.nav_settings -> displayFragment(SettingsFragment())
             R.id.nav_traffic -> displayFragment(WebviewFragment())
@@ -413,7 +177,7 @@ class MainActivity : ThemedActivity(),
     }
 
     private fun setupQxFloatingNav() {
-        val nav = mikuComposeView {
+        val nav = qxComposeView {
             val visible by qxNavVisible.collectAsState()
             val selected by qxNavSelected.collectAsState()
             if (visible) {
@@ -448,8 +212,7 @@ class MainActivity : ThemedActivity(),
             val activityManager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
             val tasks = activityManager.appTasks
             if (tasks.isNotEmpty()) {
-                val task = tasks[0]
-                task.setExcludeFromRecents(hide)
+                tasks[0].setExcludeFromRecents(hide)
             }
         } catch (e: Exception) {
             Logs.w("Failed to set excludeFromRecents: ${e.message}")
@@ -641,17 +404,11 @@ class MainActivity : ThemedActivity(),
     ) {
         DataStore.serviceState = state
         qxRuntime.update { it.copy(serviceState = state) }
-        binding.fab.changeState(state, DataStore.serviceState, animate)
-        binding.stats.changeState(state)
         if (msg != null) snackbar(getString(R.string.vpn_error, msg)).show()
     }
 
     override fun snackbarInternal(text: CharSequence): Snackbar {
-        return Snackbar.make(binding.coordinator, text, Snackbar.LENGTH_LONG).apply {
-            if (binding.fab.isShown) {
-                anchorView = binding.fab
-            }
-        }
+        return Snackbar.make(binding.coordinator, text, Snackbar.LENGTH_LONG)
     }
 
     override fun stateChanged(state: BaseService.State, profileName: String?, msg: String?) {
@@ -678,7 +435,6 @@ class MainActivity : ThemedActivity(),
     }
 
     override fun cbSpeedUpdate(stats: SpeedDisplayData) {
-        binding.stats.updateSpeed(stats.txRateProxy, stats.rxRateProxy)
         qxRuntime.update {
             it.copy(
                 txRate = stats.txRateProxy + stats.txRateDirect,
@@ -705,105 +461,17 @@ class MainActivity : ThemedActivity(),
         }
     }
 
-    private fun setupQuickActions() {
-        binding.btnQuickMenu.setOnClickListener {
-            navMenuController.showMenu()
-        }
-        binding.btnQuickSubUpdate.setOnClickListener {
-            runOnDefaultDispatcher {
-                val current = DataStore.currentGroup()
-                if (current.type == GroupType.SUBSCRIPTION) {
-                    GroupUpdater.startUpdate(current, true)
-                } else {
-                    io.nekohasekai.sagernet.database.SagerDatabase.groupDao.allGroups()
-                        .filter { it.type == GroupType.SUBSCRIPTION }
-                        .forEach { GroupUpdater.startUpdate(it, true) }
-                }
-            }
-        }
-        binding.btnQuickUrlTest.setOnClickListener {
-            if (DataStore.serviceState.connected) {
-                binding.stats.testConnection()
-            } else {
-                snackbar(R.string.not_connected).show()
-            }
-        }
-        binding.btnQuickSettings.setOnClickListener {
-            displayFragmentWithId(R.id.nav_settings)
-        }
-        updateQuickActionsVisibility(isHome = true)
-    }
-
-    private fun updateQuickActionsVisibility(isHome: Boolean) {
-        binding.layoutQuickActions.visibility =
-            if (isHome && DataStore.showQuickActions) View.VISIBLE else View.GONE
-    }
-
-    private fun updateSnowflakesVisibility() {
-        binding.snowflakesView.visibility = View.GONE
-    }
-
-    private fun updateNavBannerImage() {
-        binding.root.findViewById<com.neko.blur.BlurImageView>(R.id.nav_banner_image)?.let { iv ->
-            val res = top.nkbe.mikubox.ui.theme.MikuBannerManager.getCurrentHomeBannerRes()
-            if (iv.tag == res) return@let
-            iv.tag = res
-            iv.setImageResource(res)
-            // setImageResource drops the blur applied from XML, so re-apply the layout's blur_radius.
-            iv.setBlur(2)
-        }
-    }
-
     override fun onPreferenceDataStoreChanged(store: PreferenceDataStore, key: String) {
-        runOnUiThread {
-            when (key) {
-                "disable_bottom_sheet_home" -> updateDrawerLockMode()
-                "home_banner_theme", "randomize_banner_on_launch" -> updateNavBannerImage()
-                "blur_bottom_status", "blur_bottom_blob_anim", "blur_bottom_radius", "blur_bottom_alpha" -> {
-                    binding.stats.refreshMikuStyle()
-                }
-                "show_fab_timer" -> binding.fab.refreshTimerVisibility()
-                "show_quick_actions" -> {
-                    updateQuickActionsVisibility(isHome = false)
-                }
-                "show_snowflakes" -> updateSnowflakesVisibility()
-                Key.SHOW_BOTTOM_BAR -> {
-                    binding.stats.allowShow = false
-                    binding.stats.performHide()
-                    binding.fab.hide()
-                    updateQuickActionsVisibility(isHome = false)
-                    MikuInsets.updateDockVisibilityHeight(0)
-                }
-                Key.ENABLE_CLASH_API -> refreshNavMenu(DataStore.enableClashAPI)
-                Key.SERVICE_MODE -> onBinderDied()
-                Key.PROXY_APPS, Key.BYPASS_MODE, Key.INDIVIDUAL -> {
-                    if (DataStore.serviceState.canStop) {
-                        snackbar(getString(R.string.need_reload)).setAction(R.string.apply) {
-                            SagerNet.reloadService()
-                        }.show()
-                    }
-                }
-            }
-        }
+        // Only the QX chrome remains; nothing to sync here anymore.
     }
 
     override fun onStart() {
         connection.updateConnectionId(SagerConnection.CONNECTION_ID_MAIN_ACTIVITY_FOREGROUND)
-        if (::binding.isInitialized) {
-            binding.stats.setForegroundActive(true)
-            binding.fab.setForegroundActive(true)
-            binding.snowflakesView.setPaused(false)
-        }
         super.onStart()
     }
 
     override fun onStop() {
         connection.updateConnectionId(SagerConnection.CONNECTION_ID_MAIN_ACTIVITY_BACKGROUND)
-        if (::binding.isInitialized) {
-            binding.stats.setForegroundActive(false)
-            binding.fab.setForegroundActive(false)
-            binding.snowflakesView.setPaused(true)
-        }
         super.onStop()
     }
 
@@ -816,7 +484,6 @@ class MainActivity : ThemedActivity(),
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         if (super.onKeyDown(keyCode, event)) return true
-        
         val fragment =
             supportFragmentManager.findFragmentById(R.id.fragment_holder) as? ToolbarFragment
         return fragment != null && fragment.onKeyDown(keyCode, event)

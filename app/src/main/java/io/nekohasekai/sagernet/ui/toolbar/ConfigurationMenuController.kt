@@ -52,7 +52,7 @@ class ConfigurationMenuController(
                 true
             }
         } else {
-            toolbar.inflateMenu(R.menu.uwu_configuration_menu_sheet)
+            toolbar.inflateMenu(R.menu.nl_configuration_menu_sheet)
             toolbar.setOnMenuItemClickListener(fragment)
         }
         

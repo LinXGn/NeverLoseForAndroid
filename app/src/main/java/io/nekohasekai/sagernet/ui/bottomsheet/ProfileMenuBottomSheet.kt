@@ -8,9 +8,9 @@ import android.view.ViewGroup
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
-import top.nkbe.mikubox.ui.component.clearDefaultSheetBackground
-import top.nkbe.mikubox.ui.component.mikuComposeView
-import top.nkbe.mikubox.ui.page.sheets.ProfileMenuSheetContent
+import com.neverlose.ui.clearQxSheetBackground
+import com.neverlose.ui.qxComposeView
+import com.neverlose.legacy.ui.page.sheets.ProfileMenuSheetContent
 
 class ProfileMenuBottomSheet : BottomSheetDialogFragment() {
 
@@ -33,7 +33,7 @@ class ProfileMenuBottomSheet : BottomSheetDialogFragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?,
-    ): View = mikuComposeView {
+    ): View = qxComposeView {
         ProfileMenuSheetContent(
             onActionClick = { id ->
                 mListener?.onOptionClicked(id)
@@ -45,7 +45,7 @@ class ProfileMenuBottomSheet : BottomSheetDialogFragment() {
     override fun onStart() {
         super.onStart()
         (dialog as? BottomSheetDialog)?.let { sheetDialog ->
-            sheetDialog.clearDefaultSheetBackground()
+            sheetDialog.clearQxSheetBackground()
             sheetDialog.behavior.apply {
                 state = BottomSheetBehavior.STATE_EXPANDED
                 skipCollapsed = true

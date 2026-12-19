@@ -44,8 +44,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.nekohasekai.sagernet.R
-import top.nkbe.mikubox.ui.page.profiles.ProfilesScreenCallbacks
-import top.nkbe.mikubox.ui.viewmodel.ProfilesViewModel
+import com.neverlose.app.ProfilesScreenCallbacks
+import com.neverlose.app.ProfilesViewModel
 
 @Composable
 fun QxNodesScreen(

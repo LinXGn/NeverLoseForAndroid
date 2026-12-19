@@ -2,13 +2,13 @@
 <resources>
     <string name="app_desc">安卓上的小代理工具，用 Kotlin 写的</string>
     <string name="project">小项目</string>
-    <string name="github">源码小窝</string>
+    <string name="github">源码应用</string>
     <string name="telegram">Telegram 更新频道</string>
     <string name="oss_licenses">开源小协议</string>
     <string name="app_version">版本号</string>
     <string name="logcat">导出调试信息</string>
     <string name="menu_configuration">配置</string>
-    <string name="menu_group">分组小窝</string>
+    <string name="menu_group">分组应用</string>
     <string name="menu_about">关于小猫</string>
     <string name="group_default">未分组</string>
     <string name="quick_toggle">切换</string>
@@ -28,7 +28,7 @@
     <string name="group_no_difference">%s: 没有变化</string>
     <string name="group_updated" formatted="false">%s：叼回来 %d 条线路</string>
     <string name="group_show_diff">变化</string>
-    <string name="group_delete_confirm_prompt">真的要删掉这个分组小窝吗？</string>
+    <string name="group_delete_confirm_prompt">真的要删掉这个分组应用吗？</string>
     <string name="group_added">新增:\n%s</string>
     <string name="group_changed">更新:\n%s</string>
     <string name="group_deleted">拍飞：\n%s</string>
@@ -111,7 +111,7 @@
     <string name="connect">连接</string>
     <string name="clipboard_empty">剪切板没有内容</string>
     <!-- menu category -->
-    <string name="settings">小窝</string>
+    <string name="settings">应用</string>
     <string name="edit">改一改</string>
     <string name="share">分你一份</string>
     <string name="add_profile">添加服务器配置</string>
@@ -486,7 +486,7 @@
     <string name="donate_to_original_author">给原作者买猫粮</string>
     <string name="language">话话</string>
     <string name="language_system_default">系统默认呀</string>
-    <string name="clear_cache">打扫小窝</string>
+    <string name="clear_cache">打扫应用</string>
     <string name="clear_cache_confirm">您确定要清除缓存吗？</string>
     <string name="clear_cache_failed">清除缓存失败: %s</string>
     <string name="clear_cache_success">缓存已清除</string>
@@ -643,8 +643,8 @@
     <string name="hide_weather_city">隐藏城市名称</string>
     <string name="hide_weather_city_summary">在天气信息中隐藏城市位置</string>
     <string name="traffic_title">流量</string>
-    <string name="tools_summary">来自 Miku 的魔法盒助手。</string>
-    <string name="logcat_summary">Miku 今天的日记。</string>
+    <string name="tools_summary">来自 Never Loser 的魔法盒助手。</string>
+    <string name="logcat_summary">Never Loser 今天的日记。</string>
     <string name="about_summary">此应用背后的秘密。</string>
     <string name="st_status_testing">嗅嗅中…</string>
     <string name="st_status_waiting">等待中...</string>
@@ -678,7 +678,7 @@
     <string name="update_not_available_message">你使用的是最新版本 (%1$s)。</string>
     <string name="action_ok">好的</string>
     <string name="check_update_failed">检查更新失败：%1$s</string>
-    <string name="update_summary">来更新 MikuBox 吧，主人！</string>
+    <string name="update_summary">来更新 Never Lose For Android 吧，用户！</string>
     <string name="create_shortcut_summary">在主屏幕创建快捷方式</string>
     <string name="move_summary">移至其他分组进行整理</string>
     <string name="title_show_welcome_anim">爱心动画</string>
@@ -754,68 +754,68 @@
     <string name="hostchecker_complete">检查完成</string>
     
     <!-- uwu -->
-    <string name="uwu_miku_ui">Miku 的衣橱</string>
-    <string name="uwu_miku_ui_summary">快来把 Miku 打扮得更漂亮吧！</string>
-	<string name="uwu_name_title">应用名称</string>
-    <string name="uwu_version_name_title">版本名称</string>
-    <string name="uwu_version_code_title">版本代码</string>
-    <string name="uwu_package_name_title">包名</string>
-    <string name="uwu_mikubox_author_title">作者</string>
-    <string name="uwu_build_date_title">构建日期</string>
-    <string name="uwu_big_thanks">特别谢谢</string>
-    <string name="uwu_about_miku_title">关于 Never Loser</string>
-    <string name="uwu_about_miku_summary">Never Lose For Android 是一款基于 sing-box 的 Android 网络工具，界面参考 Quantumult X 设计，内部名称为 Never Loser。</string>
-    <string name="uwu_about_version_title">关于小猫</string>
-    <string name="uwu_about_version_summary">点击此处或箭头图标, 了解应用更多信息.</string>
-    <string name="uwu_banner_settings_title">你好呀~</string>
-    <string name="uwu_banner_settings_summary">"欢迎来小窝\n随便翻翻~"</string>
-    <string name="uwu_banner_summary">"和主人一起唱歌~"</string>
-    <string name="uwu_banner_summary_1">天气真好呀~</string>
-    <string name="uwu_banner_summary_2">今天也要开心呀~</string>
-    <string name="uwu_banner_summary_3">"一起加油~"</string>
-    <string name="uwu_banner_summary_4">主人在找什么呀？</string>
-    <string name="uwu_banner_summary_5">"今天也专注一下~"</string>
-    <string name="uwu_banner_summary_6">祝主人好心情~</string>
-    <string name="uwu_banner_summary_7">欢迎回来~</string>
-    <string name="uwu_banner_summary_8">打开心扉~</string>
-    <string name="uwu_banner_summary_9">突破极限~</string>
-    <string name="uwu_banner_summary_10">主人在做什么呀？</string>
-    <string name="uwu_banner_title">主人</string>
-    <string name="uwu_banner_title_custom">嗨呀，%1$s~</string>
-    <string name="uwu_general_settings_title">通用设置</string>
-    <string name="uwu_maintainer_title">这个小窝由下面的小猫维护~</string>
-    <string name="uwu_maintainer_summary">HatsuneMikuUwU &amp; NkBe</string>
-    <string name="uwu_splash_title">Never Loser</string>
-    <string name="uwu_splash_summary">Never Lose For Android</string>
-    <string name="uwu_theme_settings_title">主题设置</string>
-    <string name="uwu_theme_settings_summary">自定义强调色</string>
-    <string name="uwu_banner_theme_title">界面与外观</string>
-    <string name="uwu_banner_theme_summary">更改应用的主题和颜色</string>
+    <string name="nl_qx_ui">Never Loser 的衣橱</string>
+    <string name="nl_qx_ui_summary">快来把 Never Loser 打扮得更漂亮吧！</string>
+	<string name="nl_name_title">应用名称</string>
+    <string name="nl_version_name_title">版本名称</string>
+    <string name="nl_version_code_title">版本代码</string>
+    <string name="nl_package_name_title">包名</string>
+    <string name="nl_qxbox_author_title">作者</string>
+    <string name="nl_build_date_title">构建日期</string>
+    <string name="nl_big_thanks">特别谢谢</string>
+    <string name="nl_about_qx_title">关于 Never Loser</string>
+    <string name="nl_about_qx_summary">Never Lose For Android 是一款基于 sing-box 的 Android 网络工具，界面参考 Quantumult X 设计，内部名称为 Never Loser。</string>
+    <string name="nl_about_version_title">关于小猫</string>
+    <string name="nl_about_version_summary">点击此处或箭头图标, 了解应用更多信息.</string>
+    <string name="nl_banner_settings_title">你好呀~</string>
+    <string name="nl_banner_settings_summary">"欢迎来应用\n随便翻翻~"</string>
+    <string name="nl_banner_summary">"和用户一起唱歌~"</string>
+    <string name="nl_banner_summary_1">天气真好呀~</string>
+    <string name="nl_banner_summary_2">今天也要开心呀~</string>
+    <string name="nl_banner_summary_3">"一起加油~"</string>
+    <string name="nl_banner_summary_4">用户在找什么呀？</string>
+    <string name="nl_banner_summary_5">"今天也专注一下~"</string>
+    <string name="nl_banner_summary_6">祝用户好心情~</string>
+    <string name="nl_banner_summary_7">欢迎回来~</string>
+    <string name="nl_banner_summary_8">打开心扉~</string>
+    <string name="nl_banner_summary_9">突破极限~</string>
+    <string name="nl_banner_summary_10">用户在做什么呀？</string>
+    <string name="nl_banner_title">用户</string>
+    <string name="nl_banner_title_custom">嗨呀，%1$s~</string>
+    <string name="nl_general_settings_title">通用设置</string>
+    <string name="nl_maintainer_title">这个应用由下面的小猫维护~</string>
+    <string name="nl_maintainer_summary">Never LoserNever LoserUwU &amp; NkBe</string>
+    <string name="nl_splash_title">Never Loser</string>
+    <string name="nl_splash_summary">Never Lose For Android</string>
+    <string name="nl_theme_settings_title">主题设置</string>
+    <string name="nl_theme_settings_summary">自定义强调色</string>
+    <string name="nl_banner_theme_title">界面与外观</string>
+    <string name="nl_banner_theme_summary">更改应用的主题和颜色</string>
     
-    <!-- miku-->
-    <string name="uwu_miku_gender_title">性别</string>
-    <string name="uwu_miku_gender_summary">女性</string>
-    <string name="uwu_miku_birthday_title">生日</string>
-    <string name="uwu_miku_birthday_summary">8 月 31 日</string>
-    <string name="uwu_miku_age_title">年龄</string>
-    <string name="uwu_miku_age_summary">16</string>
-    <string name="uwu_miku_voice_title">声源</string>
-    <string name="uwu_miku_voice_summary">藤田咲</string>
-    <string name="uwu_miku_weight_title">体重</string>
-    <string name="uwu_miku_weight_summary">42 公斤</string>
-    <string name="uwu_miku_height_title">身高</string>
-    <string name="uwu_miku_height_summary">158 厘米</string>
+    <!-- qx-->
+    <string name="nl_qx_gender_title">性别</string>
+    <string name="nl_qx_gender_summary">女性</string>
+    <string name="nl_qx_birthday_title">生日</string>
+    <string name="nl_qx_birthday_summary">8 月 31 日</string>
+    <string name="nl_qx_age_title">年龄</string>
+    <string name="nl_qx_age_summary">16</string>
+    <string name="nl_qx_voice_title">声源</string>
+    <string name="nl_qx_voice_summary">藤田咲</string>
+    <string name="nl_qx_weight_title">体重</string>
+    <string name="nl_qx_weight_summary">42 公斤</string>
+    <string name="nl_qx_height_title">身高</string>
+    <string name="nl_qx_height_summary">158 厘米</string>
 
     <!-- welcome -->
-    <string name="uwu_skip">跳过</string>
-    <string name="uwu_next">继续</string>
-    <string name="uwu_welcome_title">欢迎来到</string>
-    <string name="uwu_welcome_summary_1">"Never Loser,
+    <string name="nl_skip">跳过</string>
+    <string name="nl_next">继续</string>
+    <string name="nl_welcome_title">欢迎来到</string>
+    <string name="nl_welcome_summary_1">"Never Loser,
 一款适用于 Android 的 sing-box 客户端"</string>
-    <string name="uwu_welcome_summary_2">基于 sing-box，采用 Quantumult X 风格界面</string>
-    <string name="uwu_welcome_summary_3">使用 Heart, Kotlin, Java 等语言制作</string>
+    <string name="nl_welcome_summary_2">基于 sing-box，采用 Quantumult X 风格界面</string>
+    <string name="nl_welcome_summary_3">使用 Heart, Kotlin, Java 等语言制作</string>
 
-    <!-- MikuRay UI Phase 1 -->
+    <!-- QxRay UI Phase 1 -->
     <string name="blur_bottom_status_title">液态玻璃状态栏</string>
     <string name="blur_bottom_status_summary">为底部悬浮状态卡片启用实时高斯模糊与液态玻璃效果</string>
     <string name="blur_bottom_blob_anim_title">液态光球动画</string>
@@ -835,9 +835,9 @@
     <string name="blur_bottom_alpha_title">液态玻璃不透明度 (%)</string>
     <string name="banner_settings_character_title">设置页横幅角色图</string>
     <string name="home_banner_title">主页与抽屉横幅主题</string>
-    <string name="home_banner_summary">自定义主页与侧栏抽屉顶部显示的初音未来横幅背景</string>
+    <string name="home_banner_summary">自定义主页与侧栏抽屉顶部显示的Never Loser横幅背景</string>
     <string name="pref_banner_random_title">每次启动随机切换横幅</string>
-    <string name="pref_banner_random_summary">打开应用时随机展示不同的 Miku 精选插画</string>
+    <string name="pref_banner_random_summary">打开应用时随机展示不同的 Never Loser 精选插画</string>
     <string name="banner_theme_home">晴空星语 (Classic Home)</string>
     <string name="banner_theme_stage">霓虹盛典 (Stage Live)</string>
     <string name="banner_theme_wardrobe">幻彩衣橱 (Wardrobe)</string>
@@ -848,29 +848,29 @@
     <string name="banner_theme_miracle">奇迹之音 (Miracle Voice)</string>
     <string name="banner_theme_splash">迎宾启航 (Splash Voyage)</string>
     <string name="banner_theme_lakeside">湖畔清音 (Lakeside Serenade)</string>
-    <string name="banner_theme_iconic">标志初音 (Iconic 39)</string>
+    <string name="banner_theme_iconic">标志Never Loser (Iconic 39)</string>
     <string name="banner_theme_random">每次启动随机切换</string>
     <string-array name="banner_character_entries">
         <item>深海少女 (Deep Sea Girl)</item>
         <item>催眠术 (Mesmerizer)</item>
         <item>兔子洞 (Rabbit Hole)</item>
-        <item>大耳狗联名 (Cinnamiku)</item>
+        <item>大耳狗联名 (Cinnaqx)</item>
         <item>魔法未来 2024 (Magical Mirai)</item>
-        <item>赛车初音 2025 (Racing Miku)</item>
-        <item>雪初音 2025 (Snow Miku)</item>
-        <item>樱花初音 (Sakura Miku)</item>
+        <item>赛车Never Loser 2025 (Racing Never Loser)</item>
+        <item>雪Never Loser 2025 (Snow Never Loser)</item>
+        <item>樱花Never Loser (Sakura Never Loser)</item>
         <item>交响乐 2022 (Symphony)</item>
         <item>樱桃波普 (Cherry Pop)</item>
-        <item>重试初音 (Retry Now)</item>
-        <item>Miku V6</item>
-        <item>Miku Super Pack</item>
-        <item>Miku V4</item>
-        <item>Miku V3</item>
-        <item>Miku V3 English</item>
-        <item>Miku V2</item>
-        <item>Miku V2 Append</item>
-        <item>Miku V2 Chinese</item>
-        <item>经典 MikuBox (Classic)</item>
+        <item>重试Never Loser (Retry Now)</item>
+        <item>Never Loser V6</item>
+        <item>Never Loser Super Pack</item>
+        <item>Never Loser V4</item>
+        <item>Never Loser V3</item>
+        <item>Never Loser V3 English</item>
+        <item>Never Loser V2</item>
+        <item>Never Loser V2 Append</item>
+        <item>Never Loser V2 Chinese</item>
+        <item>经典 Never Lose For Android (Classic)</item>
     </string-array>
     <string name="sub_kicker">SUBSCRIPTIONS</string>
     <string name="sub_summary_count">%1$d 个订阅小本本</string>
@@ -885,11 +885,11 @@
     <string name="sub_synced_day_ago">%1$d 天前同步</string>
 
     <!-- greeting -->
-    <string name="uwu_greeting_morning"> 早安呀~</string>
-    <string name="uwu_greeting_afternoon"> 午安呀~</string>
-    <string name="uwu_greeting_evening"> 暮安…</string>
-    <string name="uwu_greeting_night"> 晚安呀~</string>
-    <string name="uwu_greeting_late_night"> 该睡觉啦…</string>
+    <string name="nl_greeting_morning"> 早安呀~</string>
+    <string name="nl_greeting_afternoon"> 午安呀~</string>
+    <string name="nl_greeting_evening"> 暮安…</string>
+    <string name="nl_greeting_night"> 晚安呀~</string>
+    <string name="nl_greeting_late_night"> 该睡觉啦…</string>
     
 
     <!-- Completed translations -->
@@ -913,11 +913,11 @@
     <string name="mal_close">关闭</string>
     <string name="mal_send_email">发送邮件</string>
     <string name="mal_activity_exception">没有可处理此操作的应用</string>
-    <string name="uwu_nekobox">NekoBox</string>
-    <string name="uwu_mikubox">Never Loser</string>
-    <string name="uwu_hatsune">Hatsune</string>
-    <string name="uwu_hsskyboy">NkBe (NPCN)</string>
-    <string name="uwu_start">出发</string>
+    <string name="nl_nekobox">NekoBox</string>
+    <string name="nl_qxbox">Never Loser</string>
+    <string name="nl_hatsune">Never Loser</string>
+    <string name="nl_hsskyboy">NkBe (NPCN)</string>
+    <string name="nl_start">出发</string>
     <string name="connection_stability">线路守护</string>
     <string name="connection_stability_summary">小猫每分钟嗅一次线路，连不上就自己重连~</string>
     <string name="connection_stability_interval">嗅嗅间隔</string>

@@ -7,9 +7,9 @@ import androidx.compose.runtime.setValue
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.ui.ThemedActivity
 import org.json.JSONObject
-import top.nkbe.mikubox.ui.component.setMikuContent
-import top.nkbe.mikubox.ui.page.tools.HostToIpScreen
-import top.nkbe.mikubox.ui.page.tools.HostToIpUiState
+import com.neverlose.ui.setQxContent
+import com.neverlose.legacy.ui.page.tools.HostToIpScreen
+import com.neverlose.legacy.ui.page.tools.HostToIpUiState
 
 class HostToIP : ThemedActivity() {
 
@@ -55,7 +55,7 @@ class HostToIP : ThemedActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setMikuContent {
+        setQxContent {
             HostToIpScreen(
                 state = uiState,
                 onHostChange = { host ->

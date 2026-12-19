@@ -14,6 +14,6 @@ class SquircleImageView @JvmOverloads constructor(
 ) : ShaderImageView(context, attrs, defStyle) {
 
     override fun createImageViewHelper(): ShaderHelper {
-        return SvgShader(R.raw.uwu_shape_squircle)
+        return SvgShader(R.raw.nl_shape_squircle)
     }
 }

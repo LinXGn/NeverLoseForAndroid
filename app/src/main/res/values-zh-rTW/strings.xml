@@ -422,7 +422,7 @@
     <string name="load_balance_idle_timeout">健康檢查閒置逾時</string>
     <string name="load_balance_interrupt_exist_connections">中斷現有連線</string>
 
-    <!-- MikuRay UI Phase 1 -->
+    <!-- QxRay UI Phase 1 -->
     <string name="blur_bottom_status_title">液態玻璃狀態欄</string>
     <string name="blur_bottom_status_summary">為底部懸浮狀態卡片啟用即時高斯模糊與液態玻璃效果</string>
     <string name="blur_bottom_blob_anim_title">液態光球動畫</string>
@@ -442,9 +442,9 @@
     <string name="blur_bottom_alpha_title">液態玻璃不透明度 (%)</string>
     <string name="banner_settings_character_title">設定頁橫幅角色圖</string>
     <string name="home_banner_title">首頁與抽屜橫幅主題</string>
-    <string name="home_banner_summary">自訂首頁與側欄抽屜頂部顯示的初音未來橫幅背景</string>
+    <string name="home_banner_summary">自訂首頁與側欄抽屜頂部顯示的Never Loser未來橫幅背景</string>
     <string name="pref_banner_random_title">每次啟動隨機切換橫幅</string>
-    <string name="pref_banner_random_summary">開啟應用時隨機展示不同的 Miku 精選插畫</string>
+    <string name="pref_banner_random_summary">開啟應用時隨機展示不同的 Never Loser 精選插畫</string>
     <string name="banner_theme_home">晴空星語 (Classic Home)</string>
     <string name="banner_theme_stage">霓虹盛典 (Stage Live)</string>
     <string name="banner_theme_wardrobe">幻彩衣櫥 (Wardrobe)</string>
@@ -455,29 +455,29 @@
     <string name="banner_theme_miracle">奇蹟之音 (Miracle Voice)</string>
     <string name="banner_theme_splash">迎賓啟航 (Splash Voyage)</string>
     <string name="banner_theme_lakeside">湖畔清音 (Lakeside Serenade)</string>
-    <string name="banner_theme_iconic">標誌初音 (Iconic 39)</string>
+    <string name="banner_theme_iconic">標誌Never Loser (Iconic 39)</string>
     <string name="banner_theme_random">每次啟動隨機切換</string>
     <string-array name="banner_character_entries">
         <item>深海少女 (Deep Sea Girl)</item>
         <item>催眠術 (Mesmerizer)</item>
         <item>兔子洞 (Rabbit Hole)</item>
-        <item>大耳狗聯名 (Cinnamiku)</item>
+        <item>大耳狗聯名 (Cinnaqx)</item>
         <item>魔法未來 2024 (Magical Mirai)</item>
-        <item>賽車初音 2025 (Racing Miku)</item>
-        <item>雪初音 2025 (Snow Miku)</item>
-        <item>櫻花初音 (Sakura Miku)</item>
+        <item>賽車Never Loser 2025 (Racing Never Loser)</item>
+        <item>雪Never Loser 2025 (Snow Never Loser)</item>
+        <item>櫻花Never Loser (Sakura Never Loser)</item>
         <item>交響樂 2022 (Symphony)</item>
         <item>櫻桃波普 (Cherry Pop)</item>
-        <item>重試初音 (Retry Now)</item>
-        <item>Miku V6</item>
-        <item>Miku Super Pack</item>
-        <item>Miku V4</item>
-        <item>Miku V3</item>
-        <item>Miku V3 English</item>
-        <item>Miku V2</item>
-        <item>Miku V2 Append</item>
-        <item>Miku V2 Chinese</item>
-        <item>經典 MikuBox (Classic)</item>
+        <item>重試Never Loser (Retry Now)</item>
+        <item>Never Loser V6</item>
+        <item>Never Loser Super Pack</item>
+        <item>Never Loser V4</item>
+        <item>Never Loser V3</item>
+        <item>Never Loser V3 English</item>
+        <item>Never Loser V2</item>
+        <item>Never Loser V2 Append</item>
+        <item>Never Loser V2 Chinese</item>
+        <item>經典 Never Lose For Android (Classic)</item>
     </string-array>
     <string name="sub_kicker">SUBSCRIPTIONS</string>
     <string name="sub_summary_count">%1$d 個訂閱</string>
@@ -744,8 +744,8 @@
     <string name="hide_weather_city">隱藏城市名稱</string>
     <string name="hide_weather_city_summary">在天氣資訊中隱藏城市名稱</string>
     <string name="traffic_title">流量</string>
-    <string name="tools_summary">來自 Miku 的魔法盒小幫手。</string>
-    <string name="logcat_summary">Miku 今天的日記。</string>
+    <string name="tools_summary">來自 Never Loser 的魔法盒小幫手。</string>
+    <string name="logcat_summary">Never Loser 今天的日記。</string>
     <string name="about_summary">這個應用程式背後的小秘密。</string>
     <string name="st_status_testing">測試中…</string>
     <string name="st_status_waiting">等待中…</string>
@@ -779,7 +779,7 @@
     <string name="update_not_available_message">您已在使用最新版本（%1$s）。</string>
     <string name="action_ok">確定</string>
     <string name="check_update_failed">檢查更新失敗：%1$s</string>
-    <string name="update_summary">來更新 MikuBox 吧，主人！</string>
+    <string name="update_summary">來更新 Never Lose For Android 吧，用户！</string>
     <string name="create_shortcut_summary">在主畫面新增捷徑。</string>
     <string name="move_summary">移至其他分組進行整理。</string>
     <string name="title_show_welcome_anim">愛心動畫</string>
@@ -856,73 +856,73 @@
     <string name="hostchecker_log_stopped">已停止</string>
     <string name="hostchecker_success">成功（200 OK）</string>
     <string name="hostchecker_complete">檢查完成</string>
-    <string name="uwu_miku_ui">Miku 的衣櫥</string>
-    <string name="uwu_miku_ui_summary">快來把 Miku 打扮得更可愛吧！</string>
-    <string name="uwu_name_title">應用程式名稱</string>
-    <string name="uwu_version_name_title">版本名稱</string>
-    <string name="uwu_version_code_title">版本代碼</string>
-    <string name="uwu_package_name_title">套件名稱</string>
-    <string name="uwu_mikubox_author_title">作者</string>
-    <string name="uwu_build_date_title">建置日期</string>
-    <string name="uwu_about_miku_title">誰是初音未來（Hatsune Miku）？</string>
-    <string name="uwu_about_miku_summary">初音未來（Hatsune Miku）是 Crypton Future Media 基於 Vocaloid 推出的虛擬歌手，代號 CV01。她以青綠色的長雙馬尾與清亮嗓音聞名，設定為 16 歲少女，是享譽全球的虛擬偶像，活躍於音樂、演唱會與動畫領域，深受粉絲喜愛。</string>
-    <string name="uwu_about_version_title">關於應用程式</string>
-    <string name="uwu_about_version_summary">點擊此處或箭頭圖示以了解更多應用程式資訊。</string>
-    <string name="uwu_banner_title">主人</string>
-    <string name="uwu_banner_title_custom">嗨，%1$s</string>
-    <string name="uwu_banner_settings_summary">"歡迎來到設定選單，
+    <string name="nl_qx_ui">Never Loser 的衣櫥</string>
+    <string name="nl_qx_ui_summary">快來把 Never Loser 打扮得更可愛吧！</string>
+    <string name="nl_name_title">應用程式名稱</string>
+    <string name="nl_version_name_title">版本名稱</string>
+    <string name="nl_version_code_title">版本代碼</string>
+    <string name="nl_package_name_title">套件名稱</string>
+    <string name="nl_qxbox_author_title">作者</string>
+    <string name="nl_build_date_title">建置日期</string>
+    <string name="nl_about_qx_title">誰是Never Loser未來（Never Loser Never Loser）？</string>
+    <string name="nl_about_qx_summary">Never Loser未來（Never Loser Never Loser）是 Crypton Future Media 基於 Vocaloid 推出的虛擬歌手，代號 CV01。她以青綠色的長雙馬尾與清亮嗓音聞名，設定為 16 歲少女，是享譽全球的虛擬偶像，活躍於音樂、演唱會與動畫領域，深受粉絲喜愛。</string>
+    <string name="nl_about_version_title">關於應用程式</string>
+    <string name="nl_about_version_summary">點擊此處或箭頭圖示以了解更多應用程式資訊。</string>
+    <string name="nl_banner_title">用户</string>
+    <string name="nl_banner_title_custom">嗨，%1$s</string>
+    <string name="nl_banner_settings_summary">"歡迎來到設定選單，
 請選擇任何你
 需要的
 功能選項。"</string>
-    <string name="uwu_banner_summary">來和我一起唱歌吧！</string>
-    <string name="uwu_banner_summary_1">美好的一天。</string>
-    <string name="uwu_banner_summary_2">祝你有美好的一天。</string>
-    <string name="uwu_banner_summary_3">一起加油吧！</string>
-    <string name="uwu_banner_summary_4">正在找什麼嗎？</string>
-    <string name="uwu_banner_summary_5">專注於今天吧！</string>
-    <string name="uwu_banner_summary_6">祝你有愉快的一天！</string>
-    <string name="uwu_banner_summary_7">歡迎回來。</string>
-    <string name="uwu_banner_summary_8">敞開心扉吧…！</string>
-    <string name="uwu_banner_summary_9">突破…極限！</string>
-    <string name="uwu_banner_summary_10">你在做什麼呢？</string>
-    <string name="uwu_general_settings_title">一般設定</string>
-    <string name="uwu_maintainer_title">維護團隊</string>
-    <string name="uwu_maintainer_summary">Nari</string>
-    <string name="uwu_splash_title">Never Loser</string>
-    <string name="uwu_splash_summary">Never Lose For Android</string>
-    <string name="uwu_theme_settings_title">主題設定</string>
-    <string name="uwu_theme_settings_summary">自訂應用程式強調色</string>
-    <string name="uwu_banner_settings_title">你好呀…</string>
-    <string name="uwu_banner_theme_title">外觀與介面</string>
-    <string name="uwu_banner_theme_summary">變更應用程式的主題與配色</string>
-    <string name="uwu_miku_gender_title">性別</string>
-    <string name="uwu_miku_gender_summary">女性</string>
-    <string name="uwu_miku_birthday_title">生日</string>
-    <string name="uwu_miku_birthday_summary">8 月 31 日</string>
-    <string name="uwu_miku_age_title">年齡</string>
-    <string name="uwu_miku_age_summary">16 歲</string>
-    <string name="uwu_miku_voice_title">音源</string>
-    <string name="uwu_miku_voice_summary">藤田咲</string>
-    <string name="uwu_miku_weight_title">體重</string>
-    <string name="uwu_miku_weight_summary">42 公斤</string>
-    <string name="uwu_miku_height_title">身高</string>
-    <string name="uwu_miku_height_summary">158 公分</string>
-    <string name="uwu_nekobox">NekoBox</string>
-    <string name="uwu_mikubox">Never Loser</string>
-    <string name="uwu_hatsune">Hatsune</string>
-    <string name="uwu_hsskyboy">NkBe (NPCN)</string>
-    <string name="uwu_big_thanks">特別感謝</string>
-    <string name="uwu_skip">略過</string>
-    <string name="uwu_next">下一步</string>
-    <string name="uwu_start">開始</string>
-    <string name="uwu_welcome_title">歡迎使用</string>
-    <string name="uwu_welcome_summary_1">"MikuBox，
+    <string name="nl_banner_summary">來和我一起唱歌吧！</string>
+    <string name="nl_banner_summary_1">美好的一天。</string>
+    <string name="nl_banner_summary_2">祝你有美好的一天。</string>
+    <string name="nl_banner_summary_3">一起加油吧！</string>
+    <string name="nl_banner_summary_4">正在找什麼嗎？</string>
+    <string name="nl_banner_summary_5">專注於今天吧！</string>
+    <string name="nl_banner_summary_6">祝你有愉快的一天！</string>
+    <string name="nl_banner_summary_7">歡迎回來。</string>
+    <string name="nl_banner_summary_8">敞開心扉吧…！</string>
+    <string name="nl_banner_summary_9">突破…極限！</string>
+    <string name="nl_banner_summary_10">你在做什麼呢？</string>
+    <string name="nl_general_settings_title">一般設定</string>
+    <string name="nl_maintainer_title">維護團隊</string>
+    <string name="nl_maintainer_summary">Nari</string>
+    <string name="nl_splash_title">Never Loser</string>
+    <string name="nl_splash_summary">Never Lose For Android</string>
+    <string name="nl_theme_settings_title">主題設定</string>
+    <string name="nl_theme_settings_summary">自訂應用程式強調色</string>
+    <string name="nl_banner_settings_title">你好呀…</string>
+    <string name="nl_banner_theme_title">外觀與介面</string>
+    <string name="nl_banner_theme_summary">變更應用程式的主題與配色</string>
+    <string name="nl_qx_gender_title">性別</string>
+    <string name="nl_qx_gender_summary">女性</string>
+    <string name="nl_qx_birthday_title">生日</string>
+    <string name="nl_qx_birthday_summary">8 月 31 日</string>
+    <string name="nl_qx_age_title">年齡</string>
+    <string name="nl_qx_age_summary">16 歲</string>
+    <string name="nl_qx_voice_title">音源</string>
+    <string name="nl_qx_voice_summary">藤田咲</string>
+    <string name="nl_qx_weight_title">體重</string>
+    <string name="nl_qx_weight_summary">42 公斤</string>
+    <string name="nl_qx_height_title">身高</string>
+    <string name="nl_qx_height_summary">158 公分</string>
+    <string name="nl_nekobox">NekoBox</string>
+    <string name="nl_qxbox">Never Loser</string>
+    <string name="nl_hatsune">Never Loser</string>
+    <string name="nl_hsskyboy">NkBe (NPCN)</string>
+    <string name="nl_big_thanks">特別感謝</string>
+    <string name="nl_skip">略過</string>
+    <string name="nl_next">下一步</string>
+    <string name="nl_start">開始</string>
+    <string name="nl_welcome_title">歡迎使用</string>
+    <string name="nl_welcome_summary_1">"Never Lose For Android，
 專為 Android 打造的 sing-box 用戶端。"</string>
-    <string name="uwu_welcome_summary_2">由 UwU 開發團隊打造、採用 Miku 風格介面的 Android sing-box 用戶端。</string>
-    <string name="uwu_welcome_summary_3">以熱愛、Kotlin、Java 等技術用心打造。</string>
-    <string name="uwu_greeting_morning">早安…</string>
-    <string name="uwu_greeting_afternoon">午安…</string>
-    <string name="uwu_greeting_evening">傍晚好…</string>
-    <string name="uwu_greeting_night">晚安…</string>
-    <string name="uwu_greeting_late_night">該睡覺囉…</string>
+    <string name="nl_welcome_summary_2">由 UwU 開發團隊打造、採用 Never Loser 風格介面的 Android sing-box 用戶端。</string>
+    <string name="nl_welcome_summary_3">以熱愛、Kotlin、Java 等技術用心打造。</string>
+    <string name="nl_greeting_morning">早安…</string>
+    <string name="nl_greeting_afternoon">午安…</string>
+    <string name="nl_greeting_evening">傍晚好…</string>
+    <string name="nl_greeting_night">晚安…</string>
+    <string name="nl_greeting_late_night">該睡覺囉…</string>
 </resources>

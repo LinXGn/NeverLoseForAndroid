@@ -69,7 +69,7 @@ data class QxPalette(
 
 @Composable
 fun rememberQxPalette(): QxPalette {
-    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val dark = androidx.compose.foundation.isSystemInDarkTheme()
     return remember(dark) {
         if (dark) {
             QxPalette(

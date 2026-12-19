@@ -13,9 +13,9 @@ import io.nekohasekai.sagernet.ui.ThemedActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import top.nkbe.mikubox.ui.component.setMikuContent
-import top.nkbe.mikubox.ui.page.tools.HostCheckerScreen
-import top.nkbe.mikubox.ui.page.tools.HostCheckerUiState
+import com.neverlose.ui.setQxContent
+import com.neverlose.legacy.ui.page.tools.HostCheckerScreen
+import com.neverlose.legacy.ui.page.tools.HostCheckerUiState
 import java.net.HttpURLConnection
 import java.net.InetSocketAddress
 import java.net.Proxy
@@ -39,7 +39,7 @@ class HostChecker : ThemedActivity() {
             methods = methods,
         )
 
-        setMikuContent {
+        setQxContent {
             HostCheckerScreen(
                 state = uiState,
                 onHostChange = { uiState = uiState.copy(host = it) },

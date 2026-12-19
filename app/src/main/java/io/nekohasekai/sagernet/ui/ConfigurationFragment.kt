@@ -41,10 +41,10 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
-import top.nkbe.mikubox.ui.component.mikuComposeView
+import com.neverlose.ui.qxComposeView
 import com.neverlose.ui.QxNodesScreen
-import top.nkbe.mikubox.ui.page.profiles.ProfilesScreenCallbacks
-import top.nkbe.mikubox.ui.viewmodel.ProfilesViewModel
+import com.neverlose.app.ProfilesScreenCallbacks
+import com.neverlose.app.ProfilesViewModel
 import androidx.preference.PreferenceDataStore
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -198,7 +198,7 @@ class ConfigurationFragment @JvmOverloads constructor(
         savedInstanceState: Bundle?
     ): View? {
         if (!select) {
-            return mikuComposeView {
+            return qxComposeView {
                 QxNodesScreen(
                     viewModel = profilesViewModel,
                     callbacks = ProfilesScreenCallbacks(
@@ -274,7 +274,7 @@ class ConfigurationFragment @JvmOverloads constructor(
         setupBannerHome()
          
         val selectAppBar = view.findViewById<View>(R.id.select_appbar)
-        val mikuAppBar = view.findViewById<View>(R.id.app_bar)
+        val qxAppBar = view.findViewById<View>(R.id.app_bar)
         val bannerHome = view.findViewById<View>(R.id.banner_home)
         val pagerContainer = view.findViewById<View>(R.id.pager_container)
         val btnHome = view.findViewById<View>(R.id.btn_home)
@@ -286,14 +286,14 @@ class ConfigurationFragment @JvmOverloads constructor(
 
         if (!select) {
             selectAppBar?.visibility = View.GONE
-            mikuAppBar?.visibility = View.VISIBLE
+            qxAppBar?.visibility = View.VISIBLE
             menuController = ConfigurationMenuController(
                 toolbar = toolbar,
                 fragmentManager = childFragmentManager,
                 fragment = this
             )
 
-            mikuAppBar?.let { appBarView ->
+            qxAppBar?.let { appBarView ->
                 ViewCompat.setOnApplyWindowInsetsListener(appBarView) { v, insets ->
                     val statusTop = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
                     v.updatePadding(top = statusTop)
@@ -322,7 +322,7 @@ class ConfigurationFragment @JvmOverloads constructor(
             }
         } else {
             selectAppBar?.visibility = View.VISIBLE
-            mikuAppBar?.visibility = View.GONE
+            qxAppBar?.visibility = View.GONE
             bannerHome?.visibility = View.GONE
             btnAddSub?.visibility = View.GONE
             (pagerContainer?.layoutParams as? android.widget.RelativeLayout.LayoutParams)?.apply {
@@ -1934,7 +1934,7 @@ class ConfigurationFragment @JvmOverloads constructor(
         
             Theme.applyWindowBlur(dialog.window)
         
-            val sheetView = LayoutInflater.from(context).inflate(R.layout.uwu_bottom_sheet_share, null)
+            val sheetView = LayoutInflater.from(context).inflate(R.layout.nl_bottom_sheet_share, null)
             dialog.setContentView(sheetView)
             
             dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
@@ -1961,11 +1961,11 @@ class ConfigurationFragment @JvmOverloads constructor(
                             .override(Target.SIZE_ORIGINAL)
                             .diskCacheStrategy(DiskCacheStrategy.DATA)
                             .skipMemoryCache(false)
-                            .error(R.drawable.uwu_banner_image_about)
+                            .error(R.drawable.nl_banner_image_about)
                             .into(bannerImageView)
                     } else {
                         Glide.with(view.context).clear(bannerImageView)
-                        bannerImageView.setImageResource(R.drawable.uwu_banner_image_about)
+                        bannerImageView.setImageResource(R.drawable.nl_banner_image_about)
                     }              
                     bannerImageView.tag = targetTag
                 }
@@ -2096,13 +2096,13 @@ class ConfigurationFragment @JvmOverloads constructor(
                             .override(Target.SIZE_ORIGINAL)
                             .diskCacheStrategy(DiskCacheStrategy.DATA)
                             .skipMemoryCache(false)
-                            .error(R.drawable.uwu_banner_image)
+                            .error(R.drawable.nl_banner_image)
                             .into(bannerImageView)
                     }
                 } else {
                     bannerImageView?.let {
                         Glide.with(this).clear(it)
-                        it.setImageResource(R.drawable.uwu_banner_image)
+                        it.setImageResource(R.drawable.nl_banner_image)
                     }
                 }
                 bannerImageView?.tag = targetTag
@@ -2123,13 +2123,13 @@ class ConfigurationFragment @JvmOverloads constructor(
                             .override(Target.SIZE_ORIGINAL)
                             .diskCacheStrategy(DiskCacheStrategy.DATA)
                             .skipMemoryCache(false)
-                            .error(R.drawable.uwu_banner_home)
+                            .error(R.drawable.nl_banner_home)
                             .into(it) 
                     }
                 } else {
                     bannerBlurImageView?.let {
                         Glide.with(this).clear(it)
-                        it.setImageResource(R.drawable.uwu_banner_home)
+                        it.setImageResource(R.drawable.nl_banner_home)
                     }
                 }
                 bannerBlurImageView?.tag = targetTagBlur

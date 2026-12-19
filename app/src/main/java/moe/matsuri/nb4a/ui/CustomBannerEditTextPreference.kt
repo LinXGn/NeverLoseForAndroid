@@ -26,7 +26,7 @@ class CustomBannerEditTextPreference @JvmOverloads constructor(
     private val TAG_PREFERENCE_DEFAULT = "DEFAULT_BANNER_PREFERENCE"
 
     init {
-        layoutResource = R.layout.uwu_banner_profile
+        layoutResource = R.layout.nl_banner_profile
     }
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
@@ -60,11 +60,11 @@ class CustomBannerEditTextPreference @JvmOverloads constructor(
                             .override(Target.SIZE_ORIGINAL)
                             .diskCacheStrategy(DiskCacheStrategy.DATA)
                             .skipMemoryCache(false)
-                            .error(R.drawable.uwu_banner_image)
+                            .error(R.drawable.nl_banner_image)
                             .into(bannerImageView)
                     } else {
                         Glide.with(context).clear(bannerImageView)
-                        bannerImageView.setImageResource(R.drawable.uwu_banner_image)
+                        bannerImageView.setImageResource(R.drawable.nl_banner_image)
                     }
                     bannerImageView.tag = targetTag
                 }

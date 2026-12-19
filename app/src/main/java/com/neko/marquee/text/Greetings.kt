@@ -147,11 +147,11 @@ class Greetings @JvmOverloads constructor(
     private fun updateDisplay() {
         val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
         @StringRes val greetRes = when (hour) {
-            in 5..10 -> R.string.uwu_greeting_morning
-            in 11..14 -> R.string.uwu_greeting_afternoon
-            in 15..18 -> R.string.uwu_greeting_evening
-            in 19..23 -> R.string.uwu_greeting_night
-            else -> R.string.uwu_greeting_late_night
+            in 5..10 -> R.string.nl_greeting_morning
+            in 11..14 -> R.string.nl_greeting_afternoon
+            in 15..18 -> R.string.nl_greeting_evening
+            in 19..23 -> R.string.nl_greeting_night
+            else -> R.string.nl_greeting_late_night
         }
         
         val greeting = context.getString(greetRes)

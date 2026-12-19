@@ -35,7 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.nekohasekai.sagernet.R
-import top.nkbe.mikubox.ui.page.logs.LogcatScreenCallbacks
+import com.neverlose.app.LogcatScreenCallbacks
 
 @Composable
 fun QxLogScreen(

@@ -27,7 +27,7 @@ import io.nekohasekai.sagernet.ktx.*
 import io.nekohasekai.sagernet.ui.ProfileSelectActivity
 import moe.matsuri.nb4a.Protocols.getProtocolColor
 
-class ChainSettingsActivity : ProfileSettingsActivity<ChainBean>(R.layout.uwu_collapse_layout_chain) {
+class ChainSettingsActivity : ProfileSettingsActivity<ChainBean>(R.layout.nl_collapse_layout_chain) {
 
     override fun createEntity() = ChainBean()
 

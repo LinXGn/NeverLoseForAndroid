@@ -27,7 +27,7 @@ class ProfileBannerImageView @JvmOverloads constructor(
     private val KEY_SHAPE = "profile_banner_shape"
     private val TAG_PROFILE_DEFAULT = "DEFAULT_BANNER_PROFILE"
 
-    private var currentShapeId: Int = R.raw.uwu_shape_cookie_9
+    private var currentShapeId: Int = R.raw.nl_shape_cookie_9
 
     override fun createImageViewHelper(): ShaderHelper {
         val shapeId = resolveShapeId()
@@ -66,9 +66,9 @@ class ProfileBannerImageView @JvmOverloads constructor(
 
     private fun resolveShapeId(): Int {
         return try {
-            MikuShapeResolver.resolve(DataStore.profileBannerShape)
+            QxShapeResolver.resolve(DataStore.profileBannerShape)
         } catch (e: Exception) {
-            R.raw.uwu_shape_cookie_9
+            R.raw.nl_shape_cookie_9
         }
     }
 
@@ -102,7 +102,7 @@ class ProfileBannerImageView @JvmOverloads constructor(
                         .diskCacheStrategy(DiskCacheStrategy.ALL)
                         .skipMemoryCache(false)
                         .dontAnimate()
-                        .error(R.drawable.uwu_banner_profile)
+                        .error(R.drawable.nl_banner_profile)
                         .into(this)
                 } else {
                     loadDefault()
@@ -120,6 +120,6 @@ class ProfileBannerImageView @JvmOverloads constructor(
     }
     private fun loadDefault() {
         Glide.with(this).clear(this)
-        setImageResource(R.drawable.uwu_banner_profile)
+        setImageResource(R.drawable.nl_banner_profile)
     }
 }

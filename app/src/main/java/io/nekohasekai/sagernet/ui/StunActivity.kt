@@ -8,9 +8,9 @@ import io.nekohasekai.sagernet.ktx.onMainDispatcher
 import io.nekohasekai.sagernet.ktx.readableMessage
 import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
 import libcore.Libcore
-import top.nkbe.mikubox.ui.component.setMikuContent
-import top.nkbe.mikubox.ui.page.tools.StunScreen
-import top.nkbe.mikubox.ui.page.tools.StunUiState
+import com.neverlose.ui.setQxContent
+import com.neverlose.legacy.ui.page.tools.StunScreen
+import com.neverlose.legacy.ui.page.tools.StunUiState
 
 class StunActivity : ThemedActivity() {
 
@@ -19,7 +19,7 @@ class StunActivity : ThemedActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setMikuContent {
+        setQxContent {
             StunScreen(
                 state = uiState,
                 onServerChange = { server ->

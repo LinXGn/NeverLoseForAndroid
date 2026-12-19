@@ -18,7 +18,7 @@ public class RandomText extends AppCompatTextView implements Runnable {
         super(context, attrs);
 
         handler = new Handler();
-        runnable = attrs.getAttributeBooleanValue(null, "uwu_runnable", true);
+        runnable = attrs.getAttributeBooleanValue(null, "nl_runnable", true);
 
         // Aktifkan marquee (teks berjalan)
         setSingleLine(true);
@@ -45,8 +45,8 @@ public class RandomText extends AppCompatTextView implements Runnable {
         Context context = getContext();
         String packageName = context.getPackageName();
 
-        // Ambil resource array "uwu_random_text"
-        int id = res.getIdentifier("array/uwu_random_text", "array", packageName);
+        // Ambil resource array "nl_random_text"
+        int id = res.getIdentifier("array/nl_random_text", "array", packageName);
         if (id == 0) {
             return;
         }

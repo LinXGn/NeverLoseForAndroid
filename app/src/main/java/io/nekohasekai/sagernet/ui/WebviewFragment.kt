@@ -5,8 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import io.nekohasekai.sagernet.database.DataStore
-import top.nkbe.mikubox.ui.component.mikuComposeView
-import top.nkbe.mikubox.ui.page.tools.WebviewScreen
+import com.neverlose.ui.qxComposeView
+import com.neverlose.legacy.ui.page.tools.WebviewScreen
 
 // Fragment must preserve a public no-arg constructor for state restoration
 class WebviewFragment : ToolbarFragment() {
@@ -16,7 +16,7 @@ class WebviewFragment : ToolbarFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        return mikuComposeView {
+        return qxComposeView {
             WebviewScreen(
                 initialUrl = DataStore.yacdURL,
                 onOpenMenu = {

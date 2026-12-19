@@ -39,10 +39,10 @@ import io.nekohasekai.sagernet.ktx.tryToShow
 import moe.matsuri.nb4a.utils.Util
 import org.json.JSONArray
 import org.json.JSONObject
-import top.nkbe.mikubox.ui.component.mikuComposeView
-import top.nkbe.mikubox.ui.page.tools.BackupImportCandidate
-import top.nkbe.mikubox.ui.page.tools.ToolsCallbacks
-import top.nkbe.mikubox.ui.page.tools.ToolsUiState
+import com.neverlose.ui.qxComposeView
+import com.neverlose.app.BackupImportCandidate
+import com.neverlose.app.ToolsCallbacks
+import com.neverlose.app.ToolsUiState
 import com.neverlose.ui.QxToolsScreen
 import java.io.File
 import java.text.SimpleDateFormat
@@ -89,7 +89,7 @@ class ToolsFragment : ToolbarFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        return mikuComposeView {
+        return qxComposeView {
             QxToolsScreen(
                 state = uiState,
                 callbacks = ToolsCallbacks(
@@ -173,7 +173,7 @@ class ToolsFragment : ToolbarFragment() {
 
     private fun backupFileName(): String {
         val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
-        return "mikubox_backup_$stamp.json"
+        return "qxbox_backup_$stamp.json"
     }
 
     private fun Parcelable.toBase64Str(): String {

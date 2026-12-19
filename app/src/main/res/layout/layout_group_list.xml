@@ -23,7 +23,7 @@
             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- MikuRay Hero Banner (fades smoothly into colorBg) -->
+    <!-- QxRay Hero Banner (fades smoothly into colorBg) -->
     <FrameLayout
         android:id="@+id/banner_home"
         android:layout_width="match_parent"
@@ -35,7 +35,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="centerCrop"
-            android:src="@drawable/uwu_banner_home" />
+            android:src="@drawable/nl_banner_home" />
 
         <ImageView
             android:id="@+id/img_banner_home"
@@ -48,10 +48,10 @@
             android:id="@+id/header_image_fade"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/uwu_bg_fade_bottom" />
+            android:background="@drawable/nl_bg_fade_bottom" />
     </FrameLayout>
 
-    <!-- MikuRay Floating Header (Expressive Icon Buttons + Greeting/Avatar + Inline Search Pill) -->
+    <!-- QxRay Floating Header (Expressive Icon Buttons + Greeting/Avatar + Inline Search Pill) -->
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/app_bar"
         android:layout_width="match_parent"
@@ -257,7 +257,7 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="70dp"
-            android:background="@drawable/uwu_bg_fade_top" />
+            android:background="@drawable/nl_bg_fade_top" />
 
         <LinearLayout
             android:id="@+id/layout_tab_wrapper"
@@ -293,7 +293,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
                         android:background="@android:color/transparent"
-                        app:tabIndicator="@drawable/uwu_tabs_rounded_indicator"
+                        app:tabIndicator="@drawable/nl_tabs_rounded_indicator"
                         app:tabIndicatorAnimationMode="elastic"
                         app:tabIndicatorColor="?attr/colorPrimary"
                         app:tabIndicatorFullWidth="true"
@@ -331,6 +331,6 @@
         android:layout_width="match_parent"
         android:layout_height="140dp"
         android:layout_alignParentBottom="true"
-        android:background="@drawable/uwu_bg_fade_bottom" />
+        android:background="@drawable/nl_bg_fade_bottom" />
 
 </RelativeLayout>

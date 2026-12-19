@@ -46,8 +46,8 @@ import moe.matsuri.nb4a.proxy.anytls.AnyTLSSettingsActivity
 import moe.matsuri.nb4a.proxy.config.ConfigSettingActivity
 import moe.matsuri.nb4a.proxy.shadowtls.ShadowTLSSettingsActivity
 import moe.matsuri.nb4a.proxy.snell.SnellSettingsActivity
-import top.nkbe.mikubox.ui.component.mikuComposeView
-import top.nkbe.mikubox.ui.viewmodel.ProfilesViewModel
+import com.neverlose.ui.qxComposeView
+import com.neverlose.app.ProfilesViewModel
 import java.util.zip.ZipInputStream
 
 /**
@@ -112,7 +112,7 @@ class QxHomeFragment : ToolbarFragment(), ProfileMenuBottomSheet.OnOptionClickLi
         savedInstanceState: Bundle?,
     ): View {
         val activity = requireActivity() as MainActivity
-        return requireContext().mikuComposeView {
+        return requireContext().qxComposeView {
             val runtime by activity.qxRuntime.collectAsState()
             QxHomeScreen(
                 runtime = runtime,

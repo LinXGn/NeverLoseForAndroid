@@ -43,7 +43,7 @@ class GroupSettingsMenuBottomSheet : BottomSheetDialogFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.uwu_bottom_sheet_apply_and_delete_menu, container, false)
+        return inflater.inflate(R.layout.nl_bottom_sheet_apply_and_delete_menu, container, false)
     }
 
     override fun onStart() {
@@ -76,11 +76,11 @@ class GroupSettingsMenuBottomSheet : BottomSheetDialogFragment() {
                         .override(Target.SIZE_ORIGINAL)
                         .diskCacheStrategy(DiskCacheStrategy.DATA)
                         .skipMemoryCache(false)
-                        .error(R.drawable.uwu_banner_image_about)
+                        .error(R.drawable.nl_banner_image_about)
                         .into(bannerImageView)
                 } else {
                     Glide.with(this).clear(bannerImageView)
-                    bannerImageView.setImageResource(R.drawable.uwu_banner_image_about)
+                    bannerImageView.setImageResource(R.drawable.nl_banner_image_about)
                 }   
                 bannerImageView.tag = targetTag
             }

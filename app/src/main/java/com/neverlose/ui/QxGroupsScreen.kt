@@ -37,9 +37,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.nekohasekai.sagernet.R
-import top.nkbe.mikubox.ui.page.group.GroupItemUi
-import top.nkbe.mikubox.ui.page.group.GroupScreenCallbacks
-import top.nkbe.mikubox.ui.page.group.GroupUiState
+import com.neverlose.app.GroupItemUi
+import com.neverlose.app.GroupScreenCallbacks
+import com.neverlose.app.GroupUiState
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -256,7 +256,7 @@ private fun QxGroupCard(
                     }
                 }
                 Icon(
-                    painter = painterResource(R.drawable.uwu_arrow),
+                    painter = painterResource(R.drawable.nl_arrow),
                     contentDescription = null,
                     tint = palette.tertiaryLabel,
                     modifier = Modifier.size(14.dp),
