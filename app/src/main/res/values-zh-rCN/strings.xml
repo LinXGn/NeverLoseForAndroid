@@ -40,7 +40,7 @@
     <string name="allow_access">允许局域网连进来</string>
     <string name="allow_access_sum">绑到 0.0.0.0，局域网能摸到~</string>
     <string name="cag_dns">DNS 小设置</string>
-    <string name="cag_route">路由小设置</string>
+    <string name="cag_route">路由设置</string>
     <string name="inbound_settings">入站小设置</string>
     <string name="general_settings">通用小配置</string>
     <string name="require_http">启用 HTTP 入站</string>
@@ -408,7 +408,7 @@
     <string name="backup_importing">正导入…</string>
     <string name="action_copy">变分身</string>
     <string name="action_open">打开</string>
-    <string name="please_update" formatted="false">您的 APP (%s) 太旧了喵, %s 再不更新就没的用了喵～</string>
+    <string name="please_update" formatted="false">当前版本 %s 过旧，请更新到 %s。</string>
     <string name="please_update_force" formatted="false">您的 APP (%s) 版本过旧, 已于 %s 停止工作, 请立即升级.</string>
     <string name="connection_test_delete_unavailable">扫掉连不上的线路</string>
     <string name="packet_encoding">包编码</string>
@@ -483,7 +483,7 @@
     <string name="reset_settings">恢复默认啦</string>
     <string name="reset_settings_message">恢复默认设置啦，节点和分组都会留着哦；想彻底清空就去系统设置里清应用数据</string>
     <string name="minimize">最小化</string>
-    <string name="donate_to_original_author">给原作者买猫粮</string>
+    <string name="donate_to_original_author">支持原作者</string>
     <string name="language">话话</string>
     <string name="language_system_default">系统默认呀</string>
     <string name="clear_cache">打扫应用</string>
@@ -771,7 +771,7 @@
     <string name="nl_banner_settings_summary">"欢迎来应用\n随便翻翻~"</string>
     <string name="nl_banner_summary">"和用户一起唱歌~"</string>
     <string name="nl_banner_summary_1">天气真好呀~</string>
-    <string name="nl_banner_summary_2">今天也要开心呀~</string>
+    <string name="nl_banner_summary_2"></string>
     <string name="nl_banner_summary_3">"一起加油~"</string>
     <string name="nl_banner_summary_4">用户在找什么呀？</string>
     <string name="nl_banner_summary_5">"今天也专注一下~"</string>
@@ -781,7 +781,7 @@
     <string name="nl_banner_summary_9">突破极限~</string>
     <string name="nl_banner_summary_10">用户在做什么呀？</string>
     <string name="nl_banner_title">用户</string>
-    <string name="nl_banner_title_custom">嗨呀，%1$s~</string>
+    <string name="nl_banner_title_custom">%1$s</string>
     <string name="nl_general_settings_title">通用设置</string>
     <string name="nl_maintainer_title">这个应用由下面的Never Loser维护~</string>
     <string name="nl_maintainer_summary">Never LoserNever LoserUwU &amp; NkBe</string>

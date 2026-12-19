@@ -1961,11 +1961,11 @@ class ConfigurationFragment @JvmOverloads constructor(
                             .override(Target.SIZE_ORIGINAL)
                             .diskCacheStrategy(DiskCacheStrategy.DATA)
                             .skipMemoryCache(false)
-                            .error(R.drawable.nl_banner_image_about)
+                            .error(R.drawable.neverlose_logo)
                             .into(bannerImageView)
                     } else {
                         Glide.with(view.context).clear(bannerImageView)
-                        bannerImageView.setImageResource(R.drawable.nl_banner_image_about)
+                        bannerImageView.setImageResource(R.drawable.neverlose_logo)
                     }              
                     bannerImageView.tag = targetTag
                 }
@@ -2096,13 +2096,13 @@ class ConfigurationFragment @JvmOverloads constructor(
                             .override(Target.SIZE_ORIGINAL)
                             .diskCacheStrategy(DiskCacheStrategy.DATA)
                             .skipMemoryCache(false)
-                            .error(R.drawable.nl_banner_image)
+                            .error(R.drawable.neverlose_logo)
                             .into(bannerImageView)
                     }
                 } else {
                     bannerImageView?.let {
                         Glide.with(this).clear(it)
-                        it.setImageResource(R.drawable.nl_banner_image)
+                        it.setImageResource(R.drawable.neverlose_logo)
                     }
                 }
                 bannerImageView?.tag = targetTag
@@ -2123,13 +2123,13 @@ class ConfigurationFragment @JvmOverloads constructor(
                             .override(Target.SIZE_ORIGINAL)
                             .diskCacheStrategy(DiskCacheStrategy.DATA)
                             .skipMemoryCache(false)
-                            .error(R.drawable.nl_banner_home)
+                            .error(R.drawable.neverlose_logo)
                             .into(it) 
                     }
                 } else {
                     bannerBlurImageView?.let {
                         Glide.with(this).clear(it)
-                        it.setImageResource(R.drawable.nl_banner_home)
+                        it.setImageResource(R.drawable.neverlose_logo)
                     }
                 }
                 bannerBlurImageView?.tag = targetTagBlur

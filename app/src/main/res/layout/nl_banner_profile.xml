@@ -37,7 +37,7 @@
                 android:id="@+id/img_banner_preference"
                 android:layout_width="fill_parent"
                 android:layout_height="300.0dip"
-                android:src="@drawable/nl_banner_image"
+                android:src="@drawable/neverlose_logo"
                 android:scaleType="centerCrop"
                 android:adjustViewBounds="true" />
             <View
@@ -92,7 +92,7 @@
                         <com.neko.widget.ProfileBannerImageView
                             android:layout_width="80.0dip"
                             android:layout_height="80.0dip"
-                            android:src="@drawable/nl_banner_profile"
+                            android:src="@drawable/neverlose_logo"
                             app:siBorderColor="@android:color/white"
                             app:siBorderWidth="3.0dip" />
                     </LinearLayout>

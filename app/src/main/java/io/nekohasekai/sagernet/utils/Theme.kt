@@ -79,6 +79,7 @@ object Theme {
     }
 
     fun getTheme(theme: Int): Int {
+        return R.style.Theme_SagerNet_Blue
         return when (theme) {
             RED -> R.style.Theme_SagerNet_Red
             PINK -> R.style.Theme_SagerNet

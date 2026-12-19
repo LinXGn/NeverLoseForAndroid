@@ -76,11 +76,11 @@ class GroupSettingsMenuBottomSheet : BottomSheetDialogFragment() {
                         .override(Target.SIZE_ORIGINAL)
                         .diskCacheStrategy(DiskCacheStrategy.DATA)
                         .skipMemoryCache(false)
-                        .error(R.drawable.nl_banner_image_about)
+                        .error(R.drawable.neverlose_logo)
                         .into(bannerImageView)
                 } else {
                     Glide.with(this).clear(bannerImageView)
-                    bannerImageView.setImageResource(R.drawable.nl_banner_image_about)
+                    bannerImageView.setImageResource(R.drawable.neverlose_logo)
                 }   
                 bannerImageView.tag = targetTag
             }

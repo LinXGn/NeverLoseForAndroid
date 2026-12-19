@@ -102,7 +102,7 @@ class ProfileBannerImageView @JvmOverloads constructor(
                         .diskCacheStrategy(DiskCacheStrategy.ALL)
                         .skipMemoryCache(false)
                         .dontAnimate()
-                        .error(R.drawable.nl_banner_profile)
+                        .error(R.drawable.neverlose_logo)
                         .into(this)
                 } else {
                     loadDefault()
@@ -120,6 +120,6 @@ class ProfileBannerImageView @JvmOverloads constructor(
     }
     private fun loadDefault() {
         Glide.with(this).clear(this)
-        setImageResource(R.drawable.nl_banner_profile)
+        setImageResource(R.drawable.neverlose_logo)
     }
 }

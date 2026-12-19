@@ -47,10 +47,23 @@ fun QxRouteScreen(
     val palette = rememberQxPalette()
     var menuFor by remember { mutableStateOf<Long?>(null) }
     var headerMenu by remember { mutableStateOf(false) }
+    var showQxEditor by remember { mutableStateOf(false) }
     val qxRules = remember(state.rules) {
         state.rules.filter { it.name.startsWith("QX · ") }
     }
     val qxEnabledCount = remember(qxRules) { qxRules.count { it.enabled } }
+
+    if (showQxEditor) {
+        QxRuleEditorScreen(
+            initialText = state.qxText,
+            onSave = { text ->
+                callbacks.onSaveQxRules(text)
+                showQxEditor = false
+            },
+            onCancel = { showQxEditor = false },
+        )
+        return
+    }
 
     QxScaffold(
         title = stringResource(R.string.qx_route_title),
@@ -90,6 +103,13 @@ fun QxRouteScreen(
                         },
                     )
                     if (qxRules.isNotEmpty()) {
+                        DropdownMenuItem(
+                            text = { Text("编辑 Quantumult X 规则", color = palette.label) },
+                            onClick = {
+                                headerMenu = false
+                                showQxEditor = true
+                            },
+                        )
                         DropdownMenuItem(
                             text = { Text("清空 Quantumult X 规则", color = palette.red) },
                             onClick = {
@@ -144,7 +164,13 @@ fun QxRouteScreen(
                             "已导入 ${qxRules.size} 条 · 启用 $qxEnabledCount 条"
                         },
                         palette = palette,
-                        onClick = callbacks.onImportQxRules,
+                        onClick = {
+                            if (qxRules.isEmpty()) {
+                                callbacks.onImportQxRules()
+                            } else {
+                                showQxEditor = true
+                            }
+                        },
                         trailing = {
                             if (qxRules.isNotEmpty()) {
                                 QxSwitch(

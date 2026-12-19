@@ -60,11 +60,11 @@ class CustomBannerEditTextPreference @JvmOverloads constructor(
                             .override(Target.SIZE_ORIGINAL)
                             .diskCacheStrategy(DiskCacheStrategy.DATA)
                             .skipMemoryCache(false)
-                            .error(R.drawable.nl_banner_image)
+                            .error(R.drawable.neverlose_logo)
                             .into(bannerImageView)
                     } else {
                         Glide.with(context).clear(bannerImageView)
-                        bannerImageView.setImageResource(R.drawable.nl_banner_image)
+                        bannerImageView.setImageResource(R.drawable.neverlose_logo)
                     }
                     bannerImageView.tag = targetTag
                 }

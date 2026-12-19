@@ -29,6 +29,7 @@ data class RuleItemUi(
 @Immutable
 data class RouteUiState(
     val rules: List<RuleItemUi> = emptyList(),
+    val qxText: String = "",
 )
 
 class RouteViewModel : ViewModel() {
@@ -85,8 +86,24 @@ class RouteViewModel : ViewModel() {
             var rules = ProfileManager.getRules()
             if (importBundledQxIfNeeded()) rules = ProfileManager.getRules()
             val mapped = rules.map { it.toUi() }
+            val qxText = rules.filter { it.name.startsWith(QX_PREFIX) }
+                .joinToString("\n") { it.toQxLine() }
             cachedRules = rules
-            _uiState.update { it.copy(rules = mapped) }
+            _uiState.update { it.copy(rules = mapped, qxText = qxText) }
+        }
+    }
+
+    /** Replaces every QX rule with the edited Quantumult X rule text. */
+    fun replaceQxRules(text: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val parsed = QxFilterParser.parse(text)
+            cachedRules.filter { it.name.startsWith(QX_PREFIX) }
+                .forEach { ProfileManager.deleteRule(it.id) }
+            for (rule in parsed.rules) {
+                rule.userOrder = SagerDatabase.rulesDao.nextOrder() ?: 1L
+                SagerDatabase.rulesDao.createRule(rule)
+            }
+            reload()
         }
     }
 
@@ -216,6 +233,17 @@ class RouteViewModel : ViewModel() {
         outboundLabel = displayOutbound(),
         enabled = enabled,
     )
+
+    private fun RuleEntity.toQxLine(): String {
+        val type = name.removePrefix(QX_PREFIX).substringBefore(" · ").uppercase()
+        val value = name.removePrefix(QX_PREFIX).substringAfter(" · ", "")
+        val policy = when (outbound) {
+            -1L -> "DIRECT"
+            -2L -> "REJECT"
+            else -> "PROXY"
+        }
+        return "$type, $value, $policy"
+    }
 
     companion object {
         const val QX_PREFIX = "QX · "

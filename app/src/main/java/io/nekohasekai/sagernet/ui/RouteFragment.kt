@@ -100,6 +100,7 @@ class RouteFragment : ToolbarFragment() {
                     },
                     onSetQxRulesEnabled = { enabled -> viewModel.setQxRulesEnabled(enabled) },
                     onClearQxRules = { viewModel.clearQxRules() },
+                    onSaveQxRules = { text -> viewModel.replaceQxRules(text) },
                 ),
                 onBack = {
                     (activity as? MainActivity)?.displayFragmentWithId(

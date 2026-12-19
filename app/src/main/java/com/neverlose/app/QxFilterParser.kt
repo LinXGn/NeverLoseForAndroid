@@ -63,6 +63,8 @@ object QxFilterParser {
                 "DOMAIN-SUFFIX", "HOST-SUFFIX" -> domains = "domain:${value.lowercase()}"
                 "DOMAIN-KEYWORD", "HOST-KEYWORD" -> domains = "keyword:${value.lowercase()}"
                 "DOMAIN-REGEX", "HOST-REGEX" -> domains = "regexp:${value.lowercase()}"
+                "HOST-WILDCARD", "DOMAIN-WILDCARD" -> domains =
+                    "regexp:" + value.lowercase().replace(".", "\\.").replace("*", ".*")
                 "IP-CIDR", "IP6-CIDR", "IP-CIDR6", "CIDR" -> ip = value
                 "GEOIP" -> ip = "geoip:${value.lowercase()}"
                 "DST-PORT" -> port = value

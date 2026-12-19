@@ -125,7 +125,7 @@ fun QxScaffold(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(52.dp)
+                .height(56.dp)
                 .padding(horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -144,7 +144,7 @@ fun QxScaffold(
                 text = title,
                 modifier = Modifier.weight(1f),
                 color = palette.label,
-                fontSize = 20.sp,
+                fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -191,8 +191,8 @@ fun QxCard(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(palette.card),
+            .clip(RoundedCornerShape(20.dp))
+            .background(palette.card.copy(alpha = 0.94f)),
         content = content,
     )
 }
@@ -275,7 +275,7 @@ fun QxRow(
         modifier = modifier
             .fillMaxWidth()
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = 14.dp, vertical = 11.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leading != null) {

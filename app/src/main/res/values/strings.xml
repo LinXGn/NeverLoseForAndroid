@@ -592,7 +592,7 @@
     <string name="language_ru_display_name" translatable="false">Русский</string>
     <string name="language_tr_display_name">Türkçe</string>
     <string name="language_ja_display_name">日本語</string>
-    <string name="language_neko_display_name">Neko (喵~)</string>
+    <string name="language_neko_display_name">Neko</string>
     <string name="clear_cache">Clear Cache</string>
     <string name="clear_cache_confirm">Are you sure you want to clear the cache?</string>
     <string name="clear_cache_failed">Failed to clear cache: %s</string>
