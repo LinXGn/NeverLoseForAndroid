@@ -98,6 +98,8 @@ class RouteFragment : ToolbarFragment() {
                             }
                         }
                     },
+                    onSetQxRulesEnabled = { enabled -> viewModel.setQxRulesEnabled(enabled) },
+                    onClearQxRules = { viewModel.clearQxRules() },
                 ),
                 onBack = {
                     (activity as? MainActivity)?.displayFragmentWithId(

@@ -47,6 +47,10 @@ fun QxRouteScreen(
     val palette = rememberQxPalette()
     var menuFor by remember { mutableStateOf<Long?>(null) }
     var headerMenu by remember { mutableStateOf(false) }
+    val qxRules = remember(state.rules) {
+        state.rules.filter { it.name.startsWith("QX · ") }
+    }
+    val qxEnabledCount = remember(qxRules) { qxRules.count { it.enabled } }
 
     QxScaffold(
         title = stringResource(R.string.qx_route_title),
@@ -85,6 +89,15 @@ fun QxRouteScreen(
                             callbacks.onImportQxRules()
                         },
                     )
+                    if (qxRules.isNotEmpty()) {
+                        DropdownMenuItem(
+                            text = { Text("清空 Quantumult X 规则", color = palette.red) },
+                            onClick = {
+                                headerMenu = false
+                                callbacks.onClearQxRules()
+                            },
+                        )
+                    }
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.qx_reset_rules), color = palette.label) },
                         onClick = {
@@ -118,6 +131,31 @@ fun QxRouteScreen(
                         palette = palette,
                         onClick = callbacks.onManageAssets,
                         trailing = { QxChevron(palette) },
+                    )
+                }
+            }
+            item(key = "qx_filter") {
+                QxCard(palette = palette) {
+                    QxRow(
+                        title = "Quantumult X 分流",
+                        subtitle = if (qxRules.isEmpty()) {
+                            "未导入 · 点击从剪贴板导入"
+                        } else {
+                            "已导入 ${qxRules.size} 条 · 启用 $qxEnabledCount 条"
+                        },
+                        palette = palette,
+                        onClick = callbacks.onImportQxRules,
+                        trailing = {
+                            if (qxRules.isNotEmpty()) {
+                                QxSwitch(
+                                    checked = qxEnabledCount == qxRules.size,
+                                    palette = palette,
+                                    onCheckedChange = { callbacks.onSetQxRulesEnabled(it) },
+                                )
+                            } else {
+                                QxChevron(palette)
+                            }
+                        },
                     )
                 }
             }

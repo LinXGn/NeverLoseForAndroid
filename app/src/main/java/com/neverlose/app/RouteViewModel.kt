@@ -132,6 +132,37 @@ class RouteViewModel : ViewModel() {
         }
     }
 
+    fun setQxRulesEnabled(enabled: Boolean) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val qxRules = cachedRules.filter { it.name.startsWith(QX_PREFIX) }
+            if (qxRules.isEmpty()) return@launch
+            qxRules.forEach { it.enabled = enabled }
+            SagerDatabase.rulesDao.updateRules(qxRules)
+            cachedRules = cachedRules.map { rule ->
+                if (rule.name.startsWith(QX_PREFIX)) {
+                    qxRules.firstOrNull { it.id == rule.id } ?: rule
+                } else {
+                    rule
+                }
+            }
+            _uiState.update { state ->
+                state.copy(
+                    rules = state.rules.map { item ->
+                        if (item.name.startsWith(QX_PREFIX)) item.copy(enabled = enabled) else item
+                    }
+                )
+            }
+            notifyReload()
+        }
+    }
+
+    fun clearQxRules() {
+        viewModelScope.launch(Dispatchers.IO) {
+            cachedRules.filter { it.name.startsWith(QX_PREFIX) }
+                .forEach { ProfileManager.deleteRule(it.id) }
+        }
+    }
+
     fun deleteRule(ruleId: Long) {
         viewModelScope.launch(Dispatchers.IO) {
             ProfileManager.deleteRule(ruleId)
@@ -155,4 +186,8 @@ class RouteViewModel : ViewModel() {
         outboundLabel = displayOutbound(),
         enabled = enabled,
     )
+
+    companion object {
+        const val QX_PREFIX = "QX · "
+    }
 }

@@ -1,11 +1,14 @@
 package com.neverlose.ui
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -22,9 +25,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -80,6 +87,13 @@ fun QxFloatingNav(
                     .padding(vertical = 5.dp)
                     .width(tabWidth - 8.dp)
                     .fillMaxHeight()
+                    .shadow(
+                        8.dp,
+                        RoundedCornerShape(26.dp),
+                        clip = false,
+                        ambientColor = palette.accent.copy(alpha = 0.45f),
+                        spotColor = palette.accent.copy(alpha = 0.55f),
+                    )
                     .clip(RoundedCornerShape(26.dp))
                     .background(palette.accent),
             )
@@ -89,6 +103,13 @@ fun QxFloatingNav(
             ) {
                 items.forEachIndexed { index, (iconRes, labelRes) ->
                     val active = index == selectedIndex
+                    val interactionSource = remember { MutableInteractionSource() }
+                    val pressed by interactionSource.collectIsPressedAsState()
+                    val scale by animateFloatAsState(
+                        targetValue = if (pressed) 0.90f else 1f,
+                        animationSpec = spring(dampingRatio = 0.6f, stiffness = 520f),
+                        label = "navPressScale",
+                    )
                     val tint by animateColorAsState(
                         targetValue = if (active) Color.White else palette.secondaryLabel,
                         label = "navTint",
@@ -98,7 +119,14 @@ fun QxFloatingNav(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clickable { onSelect(index) },
+                            .graphicsLayer {
+                                scaleX = scale
+                                scaleY = scale
+                            }
+                            .clickable(
+                                interactionSource = interactionSource,
+                                indication = LocalIndication.current,
+                            ) { onSelect(index) },
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
