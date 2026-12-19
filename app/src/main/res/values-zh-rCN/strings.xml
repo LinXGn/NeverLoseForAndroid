@@ -98,10 +98,10 @@
     <!-- notification category -->
     <string name="service_vpn">VPN 服务</string>
     <string name="service_proxy">代理服务</string>
-    <string name="forward_success">Never Loser开始测试啦</string>
+    <string name="forward_success">连接已建立</string>
     <string name="invalid_server">服务器地址不对呀</string>
     <string name="service_failed">翻车啦：</string>
-    <string name="stop">收爪</string>
+    <string name="stop">停止</string>
     <string name="stopping">Never Loser收爪中…</string>
     <string name="vpn_error">%s</string>
     <string name="vpn_permission_denied">VPN 服务权限请求被拒绝</string>
@@ -412,7 +412,7 @@
     <string name="please_update_force" formatted="false">您的 APP (%s) 版本过旧, 已于 %s 停止工作, 请立即升级.</string>
     <string name="connection_test_delete_unavailable">扫掉连不上的线路</string>
     <string name="packet_encoding">包编码</string>
-    <string name="action_switch">换线路</string>
+    <string name="action_switch">切换线路</string>
     <string name="acquire_wake_lock">别让Never Loser睡着</string>
     <string name="release_wake_lock">释放唤醒锁</string>
     <string name="acquire_wake_lock_summary">让Never Loser保持醒着~</string>
@@ -450,7 +450,7 @@
     <string name="protocol_version">协议版本</string>
     <string name="share_subscription">分享订阅</string>
     <string name="show_group_in_notification">通知里带组名</string>
-    <string name="reset_connections">重新连</string>
+    <string name="reset_connections">重新连接</string>
     <string name="remove_duplicate">拍飞重复的线路</string>
     <string name="tls_camouflage_settings">TLS 伪装设置</string>
     <string name="mtu_help">长按设置项以设置自定义 MTU.</string>

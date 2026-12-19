@@ -100,7 +100,7 @@
     <!-- notification category -->
     <string name="service_vpn">VPN 服務</string>
     <string name="service_proxy">代理服務</string>
-    <string name="forward_success">SagerNet 已啟動。</string>
+    <string name="forward_success">连接已建立</string>
     <string name="invalid_server">伺服器名稱無效</string>
     <string name="stop">停止</string>
     <string name="stopping">正在關閉…</string>
@@ -506,7 +506,7 @@
     <string name="acquire_wake_lock">取得喚醒鎖</string>
     <string name="release_wake_lock">釋放喚醒鎖</string>
     <string name="acquire_wake_lock_summary">保持 CPU 處於喚醒狀態</string>
-    <string name="action_switch">切換</string>
+    <string name="action_switch">切换线路</string>
     <string name="tuic_udp_relay_mode">UDP 中繼模式</string>
     <string name="tuic_congestion_controller">壅塞控制演算法</string>
     <string name="tuic_disable_sni">停用 SNI</string>
@@ -542,7 +542,7 @@
     <string name="protocol_version">協議版本</string>
     <string name="share_subscription">分享訂閱</string>
     <string name="show_group_in_notification">在通知中顯示分組名稱</string>
-    <string name="reset_connections">重設連線</string>
+    <string name="reset_connections">重新连接</string>
     <string name="remove_duplicate">移除重複的伺服器</string>
     <string name="mtu_help">長按此選項可設定自訂 MTU。</string>
     <string name="log_level_help">長按此選項可設定緩衝區大小。</string>

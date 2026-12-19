@@ -53,7 +53,7 @@ class ServiceNotification(
         fun genTitle(ent: ProxyEntity): String {
             val gn = if (DataStore.showGroupInNotification)
                 SagerDatabase.groupDao.getById(ent.groupId)?.displayName() else null
-            return if (gn == null) "${ent.displayName()}喵~" else "[$gn] ${ent.displayName()}喵~"
+            return if (gn == null) ent.displayName() else "[$gn] ${ent.displayName()}"
         }
     }
 

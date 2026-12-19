@@ -185,7 +185,7 @@
     <!-- notification category -->
     <string name="service_vpn">VPN Service</string>
     <string name="service_proxy">Proxy Service</string>
-    <string name="forward_success">Proxy started.</string>
+    <string name="forward_success">Connected</string>
     <string name="invalid_server">Invalid server name</string>
     <string name="service_failed">Failed: </string>
     <string name="core_error_unknown_outbound">Unsupported outbound type: %1$s (check the outbounds in your custom config or subscription)</string>
@@ -545,7 +545,7 @@
     <string name="protocol_version">Protocol Version</string>
     <string name="share_subscription">Share Subscription</string>
     <string name="show_group_in_notification">Show group name in notification</string>
-    <string name="reset_connections">Reset Connections</string>
+    <string name="reset_connections">Reconnect</string>
     <string name="remove_duplicate">Remove duplicate servers</string>
     <string name="mtu_help">Long press the preference to set custom MTU.</string>
     <string name="log_level_help">Long press the preference to set the buffer size.</string>
