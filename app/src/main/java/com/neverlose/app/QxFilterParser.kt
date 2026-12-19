@@ -81,10 +81,14 @@ object QxFilterParser {
                 if (type == "DST-PORT") port = p else sourcePort = p
             }
 
+            val lowerPolicy = policy.lowercase()
             val outbound = when {
-                policy == "DIRECT" -> -1L
-                policy.startsWith("REJECT") -> -2L
-                else -> 0L // PROXY and named QX strategies fall back to the default proxy
+                lowerPolicy.contains("direct") || lowerPolicy.contains("china") ||
+                    lowerPolicy.contains("domestic") || lowerPolicy == "cn" -> -1L
+                lowerPolicy.startsWith("reject") || lowerPolicy.contains("advert") ||
+                    lowerPolicy == "ad" || lowerPolicy.contains("adblock") ||
+                    lowerPolicy.contains("block") -> -2L
+                else -> 0L // PROXY and other named QX strategies fall back to the default proxy
             }
 
             if (!next()) break

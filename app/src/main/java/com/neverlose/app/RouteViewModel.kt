@@ -7,6 +7,7 @@ import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.ProfileManager
 import io.nekohasekai.sagernet.database.RuleEntity
 import io.nekohasekai.sagernet.database.SagerDatabase
+import io.nekohasekai.sagernet.ktx.app
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -81,11 +82,40 @@ class RouteViewModel : ViewModel() {
 
     fun reload() {
         viewModelScope.launch(Dispatchers.IO) {
-            val rules = ProfileManager.getRules()
+            var rules = ProfileManager.getRules()
+            if (importBundledQxIfNeeded()) rules = ProfileManager.getRules()
             val mapped = rules.map { it.toUi() }
             cachedRules = rules
             _uiState.update { it.copy(rules = mapped) }
         }
+    }
+
+    /** Imports the bundled Quantumult X rule sets once (Advertising + ChinaMax samples). */
+    private fun importBundledQxIfNeeded(): Boolean {
+        val ctx = app
+        val prefs = ctx.getSharedPreferences("neverlose_qx_bundled", android.content.Context.MODE_PRIVATE)
+        if (prefs.getBoolean("imported", false)) return false
+        val existing = SagerDatabase.rulesDao.allRules()
+        if (existing.any { it.name.startsWith(QX_PREFIX) }) {
+            prefs.edit().putBoolean("imported", true).apply()
+            return false
+        }
+        val names = runCatching { ctx.assets.list("qx_rules") }.getOrNull()
+            ?.filter { it.endsWith(".list") }.orEmpty()
+        var added = 0
+        for (file in names) {
+            val text = runCatching {
+                ctx.assets.open("qx_rules/$file").bufferedReader().use { it.readText() }
+            }.getOrNull() ?: continue
+            val result = QxFilterParser.parse(text)
+            for (rule in result.rules) {
+                rule.userOrder = SagerDatabase.rulesDao.nextOrder() ?: 1L
+                SagerDatabase.rulesDao.createRule(rule)
+                added++
+            }
+        }
+        if (added > 0) prefs.edit().putBoolean("imported", true).apply()
+        return added > 0
     }
 
     fun toggleRule(ruleId: Long, enabled: Boolean) {
