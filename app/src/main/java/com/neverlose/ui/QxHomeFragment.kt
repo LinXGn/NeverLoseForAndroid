@@ -124,6 +124,7 @@ class QxHomeFragment : ToolbarFragment(), ProfileMenuBottomSheet.OnOptionClickLi
                     onOpenRoute = { activity.displayFragmentWithId(R.id.nav_route) },
                     onOpenLogs = { activity.displayFragmentWithId(R.id.nav_logcat) },
                     onOpenSettings = { activity.displayFragmentWithId(R.id.nav_settings) },
+                    onOpenAtoms = { activity.displayFragmentWithId(R.id.nav_qx_atoms) },
                     onAddProfile = {
                         ProfileMenuBottomSheet().show(
                             childFragmentManager,

@@ -79,6 +79,13 @@ fun QxRouteScreen(
                         },
                     )
                     DropdownMenuItem(
+                        text = { Text(stringResource(R.string.qx_import_qx_rules), color = palette.label) },
+                        onClick = {
+                            headerMenu = false
+                            callbacks.onImportQxRules()
+                        },
+                    )
+                    DropdownMenuItem(
                         text = { Text(stringResource(R.string.qx_reset_rules), color = palette.label) },
                         onClick = {
                             headerMenu = false

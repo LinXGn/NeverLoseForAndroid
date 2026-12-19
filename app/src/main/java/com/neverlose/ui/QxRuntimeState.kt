@@ -11,4 +11,7 @@ data class QxRuntimeState(
     val rxRate: Long = 0L,
     val txTotal: Long = 0L,
     val rxTotal: Long = 0L,
+    /** All-time traffic persisted by [com.neverlose.app.TrafficLedger]. */
+    val grandTx: Long = 0L,
+    val grandRx: Long = 0L,
 )

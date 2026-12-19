@@ -15,6 +15,12 @@ import com.neverlose.ui.qxComposeView
 import com.neverlose.ui.QxRouteScreen
 import com.neverlose.app.RouteScreenCallbacks
 import com.neverlose.app.RouteViewModel
+import com.neverlose.app.QxFilterParser
+import io.nekohasekai.sagernet.SagerNet
+import io.nekohasekai.sagernet.database.ProfileManager
+import io.nekohasekai.sagernet.ktx.onMainDispatcher
+import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
+import io.nekohasekai.sagernet.ktx.snackbar
 
 class RouteFragment : ToolbarFragment() {
 
@@ -64,6 +70,33 @@ class RouteFragment : ToolbarFragment() {
                     },
                     onResetRules = {
                         viewModel.resetRules()
+                    },
+                    onImportQxRules = {
+                        val text = SagerNet.getClipboardText()
+                        if (text.isBlank()) {
+                            snackbar(getString(R.string.qx_clipboard_empty)).show()
+                        } else runOnDefaultDispatcher {
+                            try {
+                                val result = QxFilterParser.parse(text)
+                                var added = 0
+                                for (rule in result.rules) {
+                                    if (rule.id == 0L) {
+                                        ProfileManager.createRule(rule)
+                                        added++
+                                    }
+                                }
+                                onMainDispatcher {
+                                    viewModel.reload()
+                                    snackbar(
+                                        getString(R.string.qx_import_result, added, result.skipped)
+                                    ).show()
+                                }
+                            } catch (e: Exception) {
+                                onMainDispatcher {
+                                    snackbar(e.message ?: "import failed").show()
+                                }
+                            }
+                        }
                     },
                 ),
                 onBack = {

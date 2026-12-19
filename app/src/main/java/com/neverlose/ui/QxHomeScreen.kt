@@ -1,6 +1,7 @@
 package com.neverlose.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -48,6 +51,7 @@ data class QxHomeCallbacks(
     val onOpenLogs: () -> Unit,
     val onOpenSettings: () -> Unit,
     val onAddProfile: () -> Unit,
+    val onOpenAtoms: () -> Unit,
     val onSelectProfile: (ProxyEntity) -> Unit,
 )
 
@@ -65,7 +69,7 @@ fun QxHomeScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(palette.background)
+            .background(Brush.verticalGradient(listOf(palette.background, palette.card)))
             .statusBarsPadding(),
     ) {
         LazyColumn(
@@ -81,7 +85,11 @@ fun QxHomeScreen(
                     groupName = selectedGroup?.name.orEmpty(),
                     palette = palette,
                     onToggleConnection = callbacks.onToggleConnection,
+                    onOpenAtoms = callbacks.onOpenAtoms,
                 )
+            }
+            item(key = "traffic") {
+                QxTrafficBar(runtime = runtime, palette = palette)
             }
             item(key = "modules") {
                 QxModuleCards(palette = palette, callbacks = callbacks)
@@ -226,6 +234,7 @@ private fun QxTopBar(
     groupName: String,
     palette: QxPalette,
     onToggleConnection: () -> Unit,
+    onOpenAtoms: () -> Unit,
 ) {
     Row(
         modifier = Modifier
@@ -270,10 +279,66 @@ private fun QxTopBar(
             )
         }
         Spacer(Modifier.width(8.dp))
+        IconButton(onClick = onOpenAtoms) {
+            Icon(
+                painter = painterResource(R.drawable.ic_baseline_grid_3x3_24),
+                contentDescription = stringResource(R.string.qx_atoms_title),
+                tint = palette.label,
+            )
+        }
         QxSwitch(
             checked = runtime.serviceState.canStop,
             palette = palette,
             onCheckedChange = { onToggleConnection() },
+        )
+    }
+}
+
+@Composable
+private fun QxTrafficBar(runtime: QxRuntimeState, palette: QxPalette) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .background(palette.card.copy(alpha = 0.86f))
+            .border(1.dp, Color.White.copy(alpha = 0.5f), RoundedCornerShape(18.dp))
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "↑ " + qxFormatSpeed(runtime.txRate),
+                color = palette.accent,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Spacer(Modifier.width(14.dp))
+            Text(
+                text = "↓ " + qxFormatSpeed(runtime.rxRate),
+                color = palette.green,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(
+            text = stringResource(
+                R.string.qx_session_traffic,
+                qxFormatBytes(runtime.txTotal),
+                qxFormatBytes(runtime.rxTotal),
+            ),
+            color = palette.secondaryLabel,
+            fontSize = 11.sp,
+        )
+        Spacer(Modifier.height(2.dp))
+        Text(
+            text = stringResource(
+                R.string.qx_total_traffic,
+                qxFormatBytes(runtime.grandTx),
+                qxFormatBytes(runtime.grandRx),
+            ),
+            color = palette.secondaryLabel,
+            fontSize = 11.sp,
         )
     }
 }

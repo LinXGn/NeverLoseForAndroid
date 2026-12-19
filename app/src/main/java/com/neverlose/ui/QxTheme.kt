@@ -39,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -118,7 +119,7 @@ fun QxScaffold(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(palette.background)
+            .background(Brush.verticalGradient(listOf(palette.background, palette.card)))
             .statusBarsPadding(),
     ) {
         Row(

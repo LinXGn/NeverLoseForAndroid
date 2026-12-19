@@ -42,6 +42,7 @@ data class RouteScreenCallbacks(
     val onMoveRule: (Long, Int) -> Unit,
     val onDeleteRule: (Long) -> Unit,
     val onResetRules: () -> Unit,
+    val onImportQxRules: () -> Unit = {},
 )
 
 data class LogcatScreenCallbacks(

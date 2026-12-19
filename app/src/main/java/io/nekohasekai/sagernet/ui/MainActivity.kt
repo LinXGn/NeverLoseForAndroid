@@ -5,6 +5,7 @@ import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -17,15 +18,23 @@ import androidx.annotation.IdRes
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
 import androidx.preference.PreferenceDataStore
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.neverlose.ui.QxFloatingNav
 import com.neverlose.ui.QxHomeFragment
+import com.neverlose.ui.QxAtomsFragment
 import com.neverlose.ui.QxRuntimeState
 import com.neverlose.ui.qxComposeView
+import com.neverlose.app.TrafficLedger
 import io.nekohasekai.sagernet.BuildConfig
 import io.nekohasekai.sagernet.GroupType
 import io.nekohasekai.sagernet.R
@@ -72,8 +81,23 @@ class MainActivity : ThemedActivity(),
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        val night = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = !night
+            isAppearanceLightNavigationBars = !night
+        }
+        @Suppress("DEPRECATION")
+        window.statusBarColor = android.graphics.Color.TRANSPARENT
+        @Suppress("DEPRECATION")
+        window.navigationBarColor = android.graphics.Color.TRANSPARENT
+        if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
         binding = LayoutMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        val (grandTx, grandRx) = TrafficLedger.totals(this)
+        qxRuntime.update { it.copy(grandTx = grandTx, grandRx = grandRx) }
 
         if (savedInstanceState == null) {
             displayFragmentWithId(R.id.nav_qx_home)
@@ -131,11 +155,7 @@ class MainActivity : ThemedActivity(),
     @Suppress("CommitTransaction")
     fun displayFragment(fragment: ToolbarFragment, reverseAnim: Boolean = false) {
         val transaction = supportFragmentManager.beginTransaction()
-        if (reverseAnim) {
-            transaction.setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_right)
-        } else {
-            transaction.setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left)
-        }
+        transaction.setCustomAnimations(R.anim.nl_fade_in, R.anim.nl_fade_out)
         transaction.replace(R.id.fragment_holder, fragment)
             .commitAllowingStateLoss()
 
@@ -171,6 +191,7 @@ class MainActivity : ThemedActivity(),
             R.id.nav_tools -> displayFragment(ToolsFragment())
             R.id.nav_logcat -> displayFragment(LogcatFragment())
             R.id.nav_about -> displayFragment(AboutFragment())
+            R.id.nav_qx_atoms -> displayFragment(QxAtomsFragment())
             else -> return false
         }
         return true
@@ -180,7 +201,11 @@ class MainActivity : ThemedActivity(),
         val nav = qxComposeView {
             val visible by qxNavVisible.collectAsState()
             val selected by qxNavSelected.collectAsState()
-            if (visible) {
+            AnimatedVisibility(
+                visible = visible,
+                enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
+                exit = slideOutVertically(targetOffsetY = { it }) + fadeOut(),
+            ) {
                 QxFloatingNav(selectedIndex = selected) { index ->
                     when (index) {
                         0 -> displayFragmentWithId(R.id.nav_qx_home)
@@ -435,12 +460,15 @@ class MainActivity : ThemedActivity(),
     }
 
     override fun cbSpeedUpdate(stats: SpeedDisplayData) {
+        val (grandTx, grandRx) = TrafficLedger.update(this, stats.txTotal, stats.rxTotal)
         qxRuntime.update {
             it.copy(
                 txRate = stats.txRateProxy + stats.txRateDirect,
                 rxRate = stats.rxRateProxy + stats.rxRateDirect,
                 txTotal = stats.txTotal,
                 rxTotal = stats.rxTotal,
+                grandTx = grandTx,
+                grandRx = grandRx,
             )
         }
     }
