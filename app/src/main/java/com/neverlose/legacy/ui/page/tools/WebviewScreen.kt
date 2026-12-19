@@ -1,29 +1,19 @@
 package com.neverlose.legacy.ui.page.tools
 
 import android.annotation.SuppressLint
-import android.webkit.WebResourceError
-import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -35,22 +25,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import com.neverlose.ui.QxIconButton
+import com.neverlose.ui.QxScaffold
+import com.neverlose.ui.rememberQxPalette
 import io.nekohasekai.sagernet.BuildConfig
 import io.nekohasekai.sagernet.R
-import moe.matsuri.nb4a.utils.WebViewUtil
-import com.neverlose.legacy.ui.component.LocalQxBottomDockDp
-import com.neverlose.legacy.ui.component.QxHeroGlassIconButton
-import com.neverlose.legacy.ui.component.QxHeroGlassPill
-import com.neverlose.legacy.ui.component.QxSettingIconBadge
-import com.neverlose.legacy.ui.component.QxSoftCard
-import com.neverlose.legacy.ui.component.QxSoftPanelHero
-import com.neverlose.legacy.ui.theme.qxContrastColor
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -59,6 +44,7 @@ fun WebviewScreen(
     onOpenMenu: () -> Unit,
     onUpdateUrl: (String) -> Unit,
 ) {
+    val palette = rememberQxPalette()
     val context = LocalContext.current
     var currentUrl by rememberSaveable { mutableStateOf(initialUrl) }
     var isClosed by rememberSaveable { mutableStateOf(false) }
@@ -69,139 +55,88 @@ fun WebviewScreen(
         WebView(context).apply {
             settings.domStorageEnabled = true
             settings.javaScriptEnabled = true
-            webViewClient = object : WebViewClient() {
-                override fun onReceivedError(
-                    view: WebView?,
-                    request: WebResourceRequest?,
-                    error: WebResourceError?,
-                ) {
-                    WebViewUtil.onReceivedError(view, request, error)
-                }
-            }
+            webViewClient = WebViewClient()
             loadUrl(currentUrl)
         }
     }
 
     DisposableEffect(webView) {
         onDispose {
-            runCatching {
-                webView.onPause()
-                webView.removeAllViews()
-                webView.destroy()
-            }
+            webView.onPause()
+            webView.removeAllViews()
+            webView.destroy()
         }
     }
 
-    val bottomDockDp = LocalQxBottomDockDp.current
-    val primary = MaterialTheme.colorScheme.primary
-    val onPrimaryContrast = remember(primary) { qxContrastColor(primary) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
-    ) {
-        QxSoftPanelHero(
-            kicker = stringResource(R.string.app_name),
-            title = stringResource(R.string.menu_dashboard),
-            subtitle = currentUrl,
-            onOpenMenu = onOpenMenu,
-            actions = { heroPalette ->
-                QxHeroGlassIconButton(
-                    iconRes = R.drawable.ic_edit_color,
-                    contentDescription = stringResource(R.string.set_panel_url),
-                    heroPalette = heroPalette,
-                    onClick = { showUrlDialog = true },
-                )
-                QxHeroGlassIconButton(
-                    iconRes = R.drawable.ic_baseline_refresh_24,
-                    contentDescription = stringResource(R.string.update),
-                    heroPalette = heroPalette,
-                    onClick = {
+    QxScaffold(
+        title = "流量面板",
+        palette = palette,
+        onBack = onOpenMenu,
+        actions = {
+            QxIconButton(
+                icon = R.drawable.ic_baseline_refresh_24,
+                contentDescription = "刷新",
+                tint = palette.accent,
+                onClick = { if (!isClosed) webView.reload() },
+            )
+            QxIconButton(
+                icon = R.drawable.ic_search_black_24,
+                contentDescription = "修改地址",
+                tint = palette.accent,
+                onClick = { showUrlDialog = true },
+            )
+            QxIconButton(
+                icon = R.drawable.ic_clear_black_24,
+                contentDescription = if (isClosed) "打开" else "关闭",
+                tint = palette.accent,
+                onClick = {
+                    if (isClosed) {
                         isClosed = false
-                        webView.reload()
-                    },
-                )
-                QxHeroGlassIconButton(
-                    iconRes = R.drawable.ic_navigation_close,
-                    contentDescription = stringResource(R.string.mal_close),
-                    heroPalette = heroPalette,
-                    onClick = {
-                        if (!isClosed) {
-                            isClosed = true
-                            webView.onPause()
-                            webView.loadUrl("about:blank")
-                        }
-                    },
-                )
-            },
-            pills = { heroPalette ->
-                QxHeroGlassPill(
-                    text = if (isClosed) stringResource(R.string.mal_close) else "WebUI",
-                    heroPalette = heroPalette,
-                )
-            },
-        )
-
-        Surface(
+                        webView.onResume()
+                        webView.loadUrl(currentUrl)
+                    } else {
+                        isClosed = true
+                        webView.onPause()
+                        webView.loadUrl("about:blank")
+                    }
+                },
+            )
+        },
+    ) {
+        Column(
             modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .offset(y = (-20).dp),
-            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-            color = MaterialTheme.colorScheme.background,
+                .fillMaxSize()
+                .background(palette.background),
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .navigationBarsPadding()
-                    .padding(bottom = bottomDockDp)
-                    .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)),
-            ) {
-                if (isClosed) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(24.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        QxSoftCard(shape = RoundedCornerShape(24.dp)) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(20.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                QxSettingIconBadge(iconRes = R.drawable.ic_baseline_refresh_24)
-                                Text(
-                                    text = stringResource(R.string.menu_dashboard),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                                Button(
-                                    onClick = {
-                                        isClosed = false
-                                        webView.onResume()
-                                        webView.loadUrl(currentUrl)
-                                    },
-                                    shape = CircleShape,
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = primary,
-                                        contentColor = onPrimaryContrast,
-                                    ),
-                                ) {
-                                    Text(stringResource(R.string.start), fontWeight = FontWeight.Bold)
-                                }
-                            }
+            if (isClosed) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(24.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = "流量面板已关闭",
+                            color = palette.label,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        Button(onClick = {
+                            isClosed = false
+                            webView.onResume()
+                            webView.loadUrl(currentUrl)
+                        }) {
+                            Text("重新打开")
                         }
                     }
-                } else {
-                    AndroidView(
-                        factory = { webView },
-                        modifier = Modifier.fillMaxSize(),
-                    )
                 }
+            } else {
+                AndroidView(
+                    factory = { webView },
+                    modifier = Modifier.fillMaxSize(),
+                )
             }
         }
     }
@@ -210,48 +145,40 @@ fun WebviewScreen(
         var draft by remember(showUrlDialog) { mutableStateOf(currentUrl) }
         AlertDialog(
             onDismissRequest = { showUrlDialog = false },
-            title = {
-                Text(
-                    text = stringResource(R.string.set_panel_url),
-                    fontWeight = FontWeight.Bold,
+            containerColor = palette.card,
+            title = { Text("面板地址", color = palette.label, fontWeight = FontWeight.SemiBold) },
+            text = {
+                OutlinedTextField(
+                    value = draft,
+                    onValueChange = { draft = it },
+                    singleLine = true,
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = palette.label,
+                        unfocusedTextColor = palette.label,
+                        cursorColor = palette.accent,
+                        focusedBorderColor = palette.accent,
+                        unfocusedBorderColor = palette.separator,
+                    ),
                 )
             },
-            text = {
-                Column {
-                    Spacer(Modifier.height(4.dp))
-                    OutlinedTextField(
-                        value = draft,
-                        onValueChange = { draft = it },
-                        singleLine = true,
-                        shape = RoundedCornerShape(16.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            },
             confirmButton = {
-                Button(
-                    onClick = {
-                        val trimmed = draft.trim()
-                        if (trimmed.isNotEmpty()) {
-                            currentUrl = trimmed
-                            isClosed = false
-                            onUpdateUrl(trimmed)
-                            webView.onResume()
-                            webView.loadUrl(trimmed)
-                        }
-                        showUrlDialog = false
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = primary,
-                        contentColor = onPrimaryContrast,
-                    ),
-                ) {
-                    Text(stringResource(android.R.string.ok), fontWeight = FontWeight.Bold)
+                TextButton(onClick = {
+                    val trimmed = draft.trim()
+                    if (trimmed.isNotEmpty()) {
+                        currentUrl = trimmed
+                        isClosed = false
+                        onUpdateUrl(trimmed)
+                        webView.onResume()
+                        webView.loadUrl(trimmed)
+                    }
+                    showUrlDialog = false
+                }) {
+                    Text("确定", color = palette.accent)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showUrlDialog = false }) {
-                    Text(stringResource(android.R.string.cancel))
+                    Text("取消", color = palette.secondaryLabel)
                 }
             },
         )
