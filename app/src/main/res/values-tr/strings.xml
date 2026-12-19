@@ -838,7 +838,7 @@ seçeneği seç."</string>
     <string name="nl_nekobox">NekoBox</string>
     <string name="nl_qxbox">Never Loser</string>
     <string name="nl_hatsune">Never Loser</string>
-    <string name="nl_hsskyboy">NkBe (NPCN)</string>
+    <string name="nl_hsskyboy">Never Lose (NPCN)</string>
     <string name="nl_big_thanks">Çok teşekkürler</string>
 
     <string name="nl_skip">Atla</string>
@@ -847,7 +847,7 @@ seçeneği seç."</string>
     <string name="nl_welcome_title">Hoş geldiniz</string>
     <string name="nl_welcome_summary_1">"Never Lose For Android,
 Android için bir sing-box istemcisi."</string>
-    <string name="nl_welcome_summary_2">Android için sing-box istemcisi, UwU geliştirmesinden bir Never Loser UI stili ile.</string>
+    <string name="nl_welcome_summary_2">Android için sing-box istemcisi, Never Lose geliştirmesinden bir Never Loser UI stili ile.</string>
     <string name="nl_welcome_summary_3">Kalp, Kotlin, Java kodu ve daha fazlasıyla yapıldı.</string>
 
     <string name="nl_greeting_morning">Günaydın...</string>

@@ -753,7 +753,7 @@
     <string name="hostchecker_success">成功 (200 OK)</string>
     <string name="hostchecker_complete">检查完成</string>
     
-    <!-- uwu -->
+    <!-- neverlose -->
     <string name="nl_qx_ui">Never Loser 的衣橱</string>
     <string name="nl_qx_ui_summary">快来把 Never Loser 打扮得更漂亮吧！</string>
 	<string name="nl_name_title">应用名称</string>
@@ -784,7 +784,7 @@
     <string name="nl_banner_title_custom">%1$s</string>
     <string name="nl_general_settings_title">通用设置</string>
     <string name="nl_maintainer_title">这个应用由下面的Never Loser维护~</string>
-    <string name="nl_maintainer_summary">Never LoserNever LoserUwU &amp; NkBe</string>
+    <string name="nl_maintainer_summary">Never Loser</string>
     <string name="nl_splash_title">Never Loser</string>
     <string name="nl_splash_summary">Never Lose For Android</string>
     <string name="nl_theme_settings_title">主题设置</string>
@@ -916,7 +916,7 @@
     <string name="nl_nekobox">NekoBox</string>
     <string name="nl_qxbox">Never Loser</string>
     <string name="nl_hatsune">Never Loser</string>
-    <string name="nl_hsskyboy">NkBe (NPCN)</string>
+    <string name="nl_hsskyboy">Never Lose (NPCN)</string>
     <string name="nl_start">开始测试</string>
     <string name="connection_stability">线路守护</string>
     <string name="connection_stability_summary">Never Loser每分钟嗅一次线路，连不上就自己重连~</string>

@@ -867,7 +867,7 @@ Please grant this permission in System Settings."</string>
     <string name="hostchecker_success">Success (200 OK)</string>
     <string name="hostchecker_complete">Check Complete</string>
 
-    <!-- uwu -->
+    <!-- neverlose -->
     <string name="nl_qx_ui">"Appearance"</string>
     <string name="nl_qx_ui_summary">"Let's dress up Never Loser to make her even cuter!"</string>
     <string name="nl_name_title">App Name</string>
@@ -926,7 +926,7 @@ you need."</string>
     <string name="nl_nekobox">NekoBox</string>
     <string name="nl_qxbox">Never Loser</string>
     <string name="nl_hatsune">Never Loser</string>
-    <string name="nl_hsskyboy">NkBe (NPCN)</string>
+    <string name="nl_hsskyboy">Never Lose (NPCN)</string>
     <string name="nl_big_thanks">Big thanks</string>
 
     <!-- welcome -->

@@ -240,7 +240,7 @@
     <string name="no_proxies_found_in_clipboard">クリップボード内にプロキシが見つかりませんでした</string>
     <string name="deduplication">重複排除</string>
     <string name="donate">寄付</string>
-    <string name="donate_info">ネコは可愛いですが、ミクにもお小遣いをください</string>
+    <string name="donate_info">ネコは可愛いですが、Never Loserにもお小遣いをください</string>
     <string name="ignore_battery_optimizations">電池の最適化を無視</string>
     <string name="ignore_battery_optimizations_sum">一部の制限を解除します</string>
     <string name="plugin">プラグイン</string>
@@ -668,8 +668,8 @@
     <string name="hide_weather_city">都市名を隠す</string>
     <string name="hide_weather_city_summary">天気情報で都市の位置を隠す</string>
     <string name="traffic_title">トラフィック</string>
-    <string name="tools_summary">ミクからのマジックボックス・アシスタンス。</string>
-    <string name="logcat_summary">今日のミクの日記。</string>
+    <string name="tools_summary">Never Loserからのマジックボックス・アシスタンス。</string>
+    <string name="logcat_summary">今日のNever Loserの日記。</string>
     <string name="about_summary">このアプリの秘密。</string>
     <string name="st_status_testing">テスト中...</string>
     <string name="st_status_waiting">待機中...</string>
@@ -778,16 +778,16 @@
     <string name="hostchecker_success">成功 (200 OK)</string>
     <string name="hostchecker_complete">チェック完了</string>
 
-    <string name="nl_qx_ui">"ミクのクローゼット"</string>
-    <string name="nl_qx_ui_summary">"ミクをもっと可愛く着せ替えよう！"</string>
+    <string name="nl_qx_ui">"Never Loserのクローゼット"</string>
+    <string name="nl_qx_ui_summary">"Never Loserをもっと可愛く着せ替えよう！"</string>
     <string name="nl_name_title">アプリ名</string>
     <string name="nl_version_name_title">バージョン名</string>
     <string name="nl_version_code_title">バージョンコード</string>
     <string name="nl_package_name_title">パッケージ名</string>
     <string name="nl_qxbox_author_title">作者</string>
     <string name="nl_build_date_title">ビルド日時</string>
-    <string name="nl_about_qx_title">Never Loserミクとは？</string>
-    <string name="nl_about_qx_summary">Never Loserミクは、クリプトン・フューチャー・メディアが発売したバーチャル・シンガーで、コードネームはCV01です。ターコイズブルーの長いツインテールと透明感のある歌声が特徴で、16歳の少女であり世界的に有名なバーチャルアイドルです。音楽、コンサート、アニメなどで活躍しており、ファンから深く愛されています。</string>
+    <string name="nl_about_qx_title">Never LoserNever Loserとは？</string>
+    <string name="nl_about_qx_summary">Never LoserNever Loserは、クリプトン・フューチャー・メディアが発売したバーチャル・シンガーで、コードネームはCV01です。ターコイズブルーの長いツインテールと透明感のある歌声が特徴で、16歳の少女であり世界的に有名なバーチャルアイドルです。音楽、コンサート、アニメなどで活躍しており、ファンから深く愛されています。</string>
     <string name="nl_about_version_title">アプリについて</string>
     <string name="nl_about_version_summary">アプリの詳細を知るには、ここか矢印アイコンをタップしてね。</string>
     <string name="nl_banner_title">マスター</string>
@@ -831,7 +831,7 @@
     <string name="nl_nekobox">NekoBox</string>
     <string name="nl_qxbox">Never Loser</string>
     <string name="nl_hatsune">Never Loser</string>
-    <string name="nl_hsskyboy">NkBe (NPCN)</string>
+    <string name="nl_hsskyboy">Never Lose (NPCN)</string>
     <string name="nl_big_thanks">本当にありがとう</string>
 
     <string name="nl_skip">スキップ</string>
@@ -840,7 +840,7 @@
     <string name="nl_welcome_title">ようこそ</string>
     <string name="nl_welcome_summary_1">"Never Lose For Androidへ、
 Android用のsing-boxクライアントです。"</string>
-    <string name="nl_welcome_summary_2">UwU DevelopmentによるミクUIスタイルのAndroid用sing-boxクライアント。</string>
+    <string name="nl_welcome_summary_2">Never LoseによるNever LoserUIスタイルのAndroid用sing-boxクライアント。</string>
     <string name="nl_welcome_summary_3">心を込めて、KotlinとJavaコードなどで作られました。</string>
 
     <string name="nl_greeting_morning">おはようございます…</string>
