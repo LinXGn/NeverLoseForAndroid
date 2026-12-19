@@ -60,9 +60,9 @@ import com.neverlose.legacy.ui.theme.rememberQxHeroPalette
 @Composable
 fun QxSoftCard(
     modifier: Modifier = Modifier,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
-    borderColor: Color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
-    cornerRadius: Dp = 22.dp,
+    containerColor: Color = MaterialTheme.colorScheme.surface,
+    borderColor: Color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
+    cornerRadius: Dp = 20.dp,
     shape: Shape = RoundedCornerShape(cornerRadius),
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
