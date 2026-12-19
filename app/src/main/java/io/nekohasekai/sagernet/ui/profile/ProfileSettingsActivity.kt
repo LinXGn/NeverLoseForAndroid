@@ -34,6 +34,8 @@ import io.nekohasekai.sagernet.database.preference.OnPreferenceDataStoreChangeLi
 import io.nekohasekai.sagernet.fmt.AbstractBean
 import io.nekohasekai.sagernet.ktx.*
 import io.nekohasekai.sagernet.ui.ThemedActivity
+import com.neverlose.ui.QxPreferenceHost
+import com.neverlose.ui.setQxContent
 import io.nekohasekai.sagernet.widget.ListListener
 import kotlinx.parcelize.Parcelize
 import kotlin.properties.Delegates
@@ -92,21 +94,15 @@ abstract class ProfileSettingsActivity<T : AbstractBean>(
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        val toolbar = findViewById<Toolbar>(R.id.toolbar)
-        val collapsingToolbar = findViewById<CollapsingToolbarLayout>(R.id.collapsing_toolbar)
-        collapsingToolbar.title = getString(R.string.profile_config)
-
-        toolbar.setNavigationIcon(R.drawable.ic_navigation_close)
-        toolbar.setNavigationOnClickListener {
-            finish()
+        setQxContent {
+            QxPreferenceHost(
+                title = getString(R.string.profile_config),
+                onBack = { onBackPressed() },
+                onSave = { runOnDefaultDispatcher { saveAndExit() } },
+                onDelete = { confirmDelete() },
+                fragmentManager = supportFragmentManager,
+            ) { MyPreferenceFragmentCompat() }
         }
-
-        menuController = ProfileSettingsMenuController(
-            toolbar = toolbar,
-            fragmentManager = supportFragmentManager,
-            listener = this
-        )
 
         if (savedInstanceState == null) {
             val editingId = intent.getLongExtra(EXTRA_PROFILE_ID, 0L)
@@ -118,24 +114,35 @@ abstract class ProfileSettingsActivity<T : AbstractBean>(
                     createEntity().applyDefaultValues().init()
                 } else {
                     if (proxyEntity == null) {
-                        onMainDispatcher {
-                            finish()
-                        }
+                        onMainDispatcher { finish() }
                         return@runOnDefaultDispatcher
                     }
                     DataStore.editingGroup = proxyEntity!!.groupId
                     (proxyEntity!!.requireBean() as T).init()
                 }
-
-                onMainDispatcher {
-                    supportFragmentManager.beginTransaction()
-                        .replace(R.id.settings, MyPreferenceFragmentCompat())
-                        .commit()
-                }
             }
         }
     }
-    
+
+    private fun confirmDelete() {
+        if (DataStore.editingId == 0L) {
+            finish()
+            return
+        }
+        val id = DataStore.editingId
+        MaterialAlertDialogBuilder(this)
+            .setTitle("删除配置")
+            .setMessage("确定删除这个配置？")
+            .setPositiveButton("删除") { _, _ ->
+                runOnDefaultDispatcher {
+                    ProfileManager.deleteProfile(DataStore.editingGroup, id)
+                    onMainDispatcher { finish() }
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
     override fun onResume() {
         super.onResume()
         if (::menuController.isInitialized) {
@@ -161,10 +168,11 @@ abstract class ProfileSettingsActivity<T : AbstractBean>(
         finish()
     }
 
-    val child by lazy { supportFragmentManager.findFragmentById(R.id.settings) as MyPreferenceFragmentCompat }
-
     override fun onOptionClicked(viewId: Int) {
-        child.handleOptionClick(viewId)
+        when (viewId) {
+            R.id.action_apply -> runOnDefaultDispatcher { saveAndExit() }
+            R.id.action_delete -> confirmDelete()
+        }
     }
 
     override fun onBackPressed() {

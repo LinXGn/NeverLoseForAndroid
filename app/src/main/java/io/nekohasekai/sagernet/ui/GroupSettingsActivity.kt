@@ -1,5 +1,8 @@
 package io.nekohasekai.sagernet.ui
 
+import com.neverlose.ui.QxPreferenceHost
+import com.neverlose.ui.setQxContent
+
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.DialogInterface
@@ -230,22 +233,15 @@ class GroupSettingsActivity(
     @SuppressLint("CommitTransaction")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        val toolbar = findViewById<Toolbar>(R.id.toolbar)
-        val collapsingToolbar = findViewById<CollapsingToolbarLayout>(R.id.collapsing_toolbar)
-        collapsingToolbar.title = getString(R.string.group_settings)
-
-        toolbar.setNavigationIcon(R.drawable.ic_navigation_close)
-        toolbar.setNavigationOnClickListener {
-            finish()
+        setQxContent {
+            QxPreferenceHost(
+                title = getString(R.string.group_settings),
+                onBack = { onBackPressed() },
+                onSave = { runOnDefaultDispatcher { saveAndExit() } },
+                onDelete = { confirmDelete() },
+                fragmentManager = supportFragmentManager,
+            ) { MyPreferenceFragmentCompat() }
         }
-
-        menuController = GroupSettingsMenuController(
-            toolbar = toolbar,
-            fragmentManager = supportFragmentManager,
-            listener = this
-        )
-
         if (savedInstanceState == null) {
             val editingId = intent.getLongExtra(EXTRA_GROUP_ID, 0L)
             DataStore.editingId = editingId
@@ -255,24 +251,36 @@ class GroupSettingsActivity(
                 } else {
                     val entity = SagerDatabase.groupDao.getById(editingId)
                     if (entity == null) {
-                        onMainDispatcher {
-                            finish()
-                        }
+                        onMainDispatcher { finish() }
                         return@runOnDefaultDispatcher
                     }
                     entity.init()
                 }
-
                 onMainDispatcher {
-                    supportFragmentManager.beginTransaction()
-                        .replace(R.id.settings, MyPreferenceFragmentCompat())
-                        .commit()
-
                     DataStore.dirty = false
                     DataStore.profileCacheStore.registerChangeListener(this@GroupSettingsActivity)
                 }
             }
         }
+    }
+
+    private fun confirmDelete() {
+        if (DataStore.editingId == 0L) {
+            finish()
+            return
+        }
+        val id = DataStore.editingId
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle("删除分组")
+            .setMessage("确定删除这个分组？")
+            .setPositiveButton("删除") { _, _ ->
+                runOnDefaultDispatcher {
+                    io.nekohasekai.sagernet.database.GroupManager.deleteGroup(id)
+                    onMainDispatcher { finish() }
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     override fun onResume() {
@@ -306,10 +314,11 @@ class GroupSettingsActivity(
 
     }
 
-    val child by lazy { supportFragmentManager.findFragmentById(R.id.settings) as MyPreferenceFragmentCompat }
-
     override fun onOptionClicked(viewId: Int) {
-        child.handleOptionClick(viewId)
+        when (viewId) {
+            R.id.action_apply -> runOnDefaultDispatcher { saveAndExit() }
+            R.id.action_delete -> confirmDelete()
+        }
     }
 
     override fun onBackPressed() {
