@@ -1,54 +1,33 @@
 package com.neverlose.legacy.ui.page.route
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.background
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.neverlose.ui.QxCard
+import com.neverlose.ui.QxIconButton
+import com.neverlose.ui.QxScaffold
+import com.neverlose.ui.QxRow
+import com.neverlose.ui.rememberQxPalette
 import io.nekohasekai.sagernet.R
-import com.neverlose.legacy.ui.component.QxHeroGlassIconButton
-import com.neverlose.legacy.ui.component.QxHeroGlassPill
-import com.neverlose.legacy.ui.component.QxSettingIconBadge
-import com.neverlose.legacy.ui.component.QxSoftCard
-import com.neverlose.legacy.ui.component.QxSoftPanelHero
-import com.neverlose.legacy.ui.theme.qxContrastColor
 
 @Immutable
 data class AssetItemUi(
@@ -76,218 +55,122 @@ fun AssetsScreen(
     onDismissStatus: () -> Unit,
     onDismissError: () -> Unit,
 ) {
-    var confirmDeleteName by remember { mutableStateOf<String?>(null) }
-    val primary = MaterialTheme.colorScheme.primary
-    val onPrimaryContrast = remember(primary) { qxContrastColor(primary) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
+    val palette = rememberQxPalette()
+    QxScaffold(
+        title = "规则资源",
+        palette = palette,
+        onBack = onBack,
+        actions = {
+            QxIconButton(
+                icon = R.drawable.ic_av_playlist_add,
+                contentDescription = "导入资源",
+                tint = palette.accent,
+                onClick = onImportFile,
+            )
+            QxIconButton(
+                icon = R.drawable.ic_baseline_refresh_24,
+                contentDescription = "刷新",
+                tint = palette.accent,
+                onClick = onRefresh,
+            )
+        },
     ) {
-        QxSoftPanelHero(
-            kicker = stringResource(R.string.menu_route),
-            title = stringResource(R.string.route_assets),
-            subtitle = stringResource(R.string.route_manage_assets),
-            navigationIconRes = R.drawable.baseline_arrow_back_24,
-            onOpenMenu = onBack,
-            actions = { heroPalette ->
-                QxHeroGlassIconButton(
-                    iconRes = R.drawable.ic_baseline_refresh_24,
-                    contentDescription = stringResource(R.string.update),
-                    heroPalette = heroPalette,
-                    onClick = onRefresh,
-                )
-                QxHeroGlassIconButton(
-                    iconRes = R.drawable.ic_file_file_upload,
-                    contentDescription = stringResource(R.string.action_import_file),
-                    heroPalette = heroPalette,
-                    onClick = onImportFile,
-                )
-            },
-            pills = { heroPalette ->
-                QxHeroGlassPill(
-                    text = "${state.assets.size}",
-                    heroPalette = heroPalette,
-                )
-            },
-        )
-
-        Surface(
+        LazyColumn(
             modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .offset(y = (-20).dp),
-            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-            color = MaterialTheme.colorScheme.background,
+                .fillMaxSize()
+                .navigationBarsPadding(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .navigationBarsPadding(),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                state.statusMessage?.let { msg ->
-                    item(key = "status_banner") {
-                        QxSoftCard(
+            state.statusMessage?.let { message ->
+                item(key = "status") {
+                    QxCard(palette = palette) {
+                        QxRow(
+                            title = message,
+                            palette = palette,
                             onClick = onDismissStatus,
-                            shape = RoundedCornerShape(18.dp),
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 14.dp, vertical = 12.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                            ) {
-                                Text(
-                                    text = msg,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.weight(1f),
-                                )
-                                Text(
-                                    text = stringResource(android.R.string.ok),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary,
-                                )
-                            }
-                        }
+                        )
                     }
                 }
-
+            }
+            state.errorMessage?.let { message ->
+                item(key = "error") {
+                    QxCard(palette = palette) {
+                        QxRow(
+                            title = message,
+                            palette = palette,
+                            onClick = onDismissError,
+                        )
+                    }
+                }
+            }
+            if (state.assets.isEmpty()) {
+                item(key = "empty") {
+                    QxCard(palette = palette) {
+                        Text(
+                            text = "暂无规则资源",
+                            color = palette.secondaryLabel,
+                            fontSize = 13.sp,
+                            modifier = Modifier.padding(20.dp),
+                        )
+                    }
+                }
+            } else {
                 items(state.assets, key = { it.fileName }) { asset ->
-                    QxSoftCard(shape = RoundedCornerShape(22.dp)) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                    QxCard(palette = palette) {
+                        Row(
+                            modifier = Modifier.padding(start = 14.dp, end = 6.dp, top = 8.dp, bottom = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                            androidx.compose.foundation.layout.Column(
+                                modifier = Modifier.weight(1f),
                             ) {
-                                QxSettingIconBadge(iconRes = R.drawable.ic_baseline_rule_folder_24)
-
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = asset.fileName,
-                                        style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                    Spacer(Modifier.height(2.dp))
-                                    Text(
-                                        text = stringResource(R.string.route_asset_status, asset.localVersion),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                }
-
-                                if (asset.isBuiltIn) {
-                                    Surface(
-                                        modifier = Modifier
-                                            .clip(CircleShape)
-                                            .clickable(enabled = !asset.isUpdating) {
-                                                onUpdateAsset(asset.fileName)
-                                            },
-                                        shape = CircleShape,
-                                        color = MaterialTheme.colorScheme.primary,
-                                        contentColor = onPrimaryContrast,
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.update),
-                                            style = MaterialTheme.typography.labelMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
-                                        )
-                                    }
-                                } else {
-                                    Box(
+                                Text(
+                                    text = asset.fileName,
+                                    color = palette.label,
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 1,
+                                )
+                                Text(
+                                    text = (if (asset.isBuiltIn) "内置" else "自定义") +
+                                        " · 版本 " + asset.localVersion.ifBlank { "—" },
+                                    color = palette.secondaryLabel,
+                                    fontSize = 12.sp,
+                                )
+                            }
+                            if (asset.isUpdating) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(20.dp),
+                                    strokeWidth = 2.dp,
+                                    color = palette.accent,
+                                )
+                            } else {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_baseline_update_24),
+                                    contentDescription = "更新",
+                                    tint = palette.accent,
+                                    modifier = Modifier
+                                        .size(36.dp)
+                                        .clickable { onUpdateAsset(asset.fileName) }
+                                        .padding(8.dp),
+                                )
+                                if (!asset.isBuiltIn) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_action_delete),
+                                        contentDescription = "删除",
+                                        tint = palette.red,
                                         modifier = Modifier
                                             .size(36.dp)
-                                            .clip(CircleShape)
-                                            .background(MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.55f))
-                                            .clickable { confirmDeleteName = asset.fileName },
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        Icon(
-                                            painter = painterResource(R.drawable.ic_action_delete),
-                                            contentDescription = stringResource(R.string.delete),
-                                            tint = MaterialTheme.colorScheme.error,
-                                            modifier = Modifier.size(18.dp),
-                                        )
-                                    }
+                                            .clickable { onDeleteAsset(asset.fileName) }
+                                            .padding(8.dp),
+                                    )
                                 }
-                            }
-
-                            if (asset.isUpdating) {
-                                Spacer(Modifier.height(10.dp))
-                                LinearProgressIndicator(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(5.dp)
-                                        .clip(CircleShape),
-                                )
                             }
                         }
                     }
                 }
             }
         }
-    }
-
-    confirmDeleteName?.let { fileName ->
-        AlertDialog(
-            onDismissRequest = { confirmDeleteName = null },
-            title = { Text(fileName, fontWeight = FontWeight.Bold) },
-            text = { Text(stringResource(R.string.delete_route_prompt)) },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        confirmDeleteName = null
-                        onDeleteAsset(fileName)
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = qxContrastColor(MaterialTheme.colorScheme.error),
-                    ),
-                ) {
-                    Text(stringResource(R.string.delete), fontWeight = FontWeight.Bold)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { confirmDeleteName = null }) {
-                    Text(stringResource(R.string.no))
-                }
-            },
-        )
-    }
-
-    state.errorMessage?.let { error ->
-        AlertDialog(
-            onDismissRequest = onDismissError,
-            title = { Text(stringResource(R.string.error_title), fontWeight = FontWeight.Bold) },
-            text = { Text(error) },
-            confirmButton = {
-                Button(
-                    onClick = onDismissError,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = primary,
-                        contentColor = onPrimaryContrast,
-                    ),
-                ) {
-                    Text(stringResource(android.R.string.ok), fontWeight = FontWeight.Bold)
-                }
-            },
-        )
     }
 }
