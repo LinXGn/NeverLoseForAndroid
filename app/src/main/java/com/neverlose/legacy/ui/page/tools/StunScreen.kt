@@ -1,46 +1,36 @@
 package com.neverlose.legacy.ui.page.tools
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.neverlose.ui.QxCard
+import com.neverlose.ui.QxScaffold
+import com.neverlose.ui.QxSectionLabel
+import com.neverlose.ui.rememberQxPalette
 import io.nekohasekai.sagernet.R
-import com.neverlose.legacy.ui.component.QxHeroGlassPill
-import com.neverlose.legacy.ui.component.QxSettingIconBadge
-import com.neverlose.legacy.ui.component.QxSoftCard
-import com.neverlose.legacy.ui.component.QxSoftPanelHero
-import com.neverlose.legacy.ui.theme.qxContrastColor
 
 @Immutable
 data class StunUiState(
@@ -58,172 +48,99 @@ fun StunScreen(
     onDismissError: () -> Unit,
     onBack: () -> Unit,
 ) {
-    val primary = MaterialTheme.colorScheme.primary
-    val onPrimaryContrast = remember(primary) { qxContrastColor(primary) }
+    val palette = rememberQxPalette()
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
+    QxScaffold(
+        title = stringResource(R.string.stun_test),
+        palette = palette,
+        onBack = onBack,
     ) {
-        QxSoftPanelHero(
-            kicker = stringResource(R.string.tools_network),
-            title = stringResource(R.string.stun_test),
-            subtitle = stringResource(R.string.stun_test_summary),
-            navigationIconRes = R.drawable.baseline_arrow_back_24,
-            onOpenMenu = onBack,
-            pills = { heroPalette ->
-                QxHeroGlassPill(
-                    text = "RFC 5780",
-                    heroPalette = heroPalette,
-                )
-            },
-        )
-
-        Surface(
+        Column(
             modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .offset(y = (-20).dp),
-            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-            color = MaterialTheme.colorScheme.background,
+                .fillMaxSize()
+                .navigationBarsPadding()
+                .padding(horizontal = 16.dp),
         ) {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .navigationBarsPadding(),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                item {
-                    QxSoftCard(shape = RoundedCornerShape(24.dp)) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                QxSettingIconBadge(iconRes = R.drawable.ic_baseline_nat_24)
-                                Text(
-                                    text = stringResource(R.string.nat_stun_server_hint),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                )
-                            }
-
-                            OutlinedTextField(
-                                value = state.server,
-                                onValueChange = onServerChange,
-                                singleLine = true,
-                                enabled = !state.isTesting,
-                                label = { Text(stringResource(R.string.nat_stun_server_hint)) },
-                                shape = RoundedCornerShape(16.dp),
-                                modifier = Modifier.fillMaxWidth(),
+            QxSectionLabel(
+                text = "STUN 服务器",
+                palette = palette,
+                modifier = Modifier.padding(start = 2.dp, top = 4.dp),
+            )
+            QxCard(palette = palette) {
+                Column(modifier = Modifier.padding(14.dp)) {
+                    OutlinedTextField(
+                        value = state.server,
+                        onValueChange = onServerChange,
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        label = { Text("STUN 服务器地址") },
+                        shape = RoundedCornerShape(14.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = palette.label,
+                            unfocusedTextColor = palette.label,
+                            focusedContainerColor = palette.background,
+                            unfocusedContainerColor = palette.background,
+                            focusedBorderColor = palette.accent,
+                            unfocusedBorderColor = palette.separator,
+                            cursorColor = palette.accent,
+                        ),
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Button(
+                        onClick = onStartTest,
+                        enabled = !state.isTesting && state.server.isNotBlank(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(46.dp),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = palette.accent,
+                            contentColor = Color.White,
+                        ),
+                    ) {
+                        if (state.isTesting) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                strokeWidth = 2.dp,
+                                color = Color.White,
                             )
-
-                            Button(
-                                onClick = onStartTest,
-                                enabled = !state.isTesting && state.server.isNotBlank(),
-                                shape = CircleShape,
-                                modifier = Modifier.fillMaxWidth(),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = primary,
-                                    contentColor = onPrimaryContrast,
-                                ),
-                            ) {
-                                if (state.isTesting) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(18.dp),
-                                        strokeWidth = 2.dp,
-                                        color = onPrimaryContrast,
-                                    )
-                                    Spacer(Modifier.width(8.dp))
-                                    Text(
-                                        text = stringResource(R.string.stun_attest_loading),
-                                        fontWeight = FontWeight.Bold,
-                                    )
-                                } else {
-                                    Text(
-                                        text = stringResource(R.string.start),
-                                        fontWeight = FontWeight.Bold,
-                                    )
-                                }
-                            }
+                            Spacer(Modifier.width(8.dp))
+                            Text("测试中…")
+                        } else {
+                            Text("开始测试")
                         }
                     }
                 }
-
-                item {
-                    QxSoftCard(shape = RoundedCornerShape(24.dp)) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Text(
-                                text = stringResource(R.string.nat_result_hint),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            if (state.result.isBlank()) {
-                                Text(
-                                    text = if (state.isTesting) {
-                                        stringResource(R.string.stun_attest_loading)
-                                    } else {
-                                        "—"
-                                    },
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            } else {
-                                SelectionContainer {
-                                    Text(
-                                        text = state.result,
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            fontFamily = FontFamily.Monospace,
-                                        ),
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                    )
-                                }
-                            }
-                        }
-                    }
+            }
+            Spacer(Modifier.height(12.dp))
+            QxCard(palette = palette) {
+                Column(modifier = Modifier.padding(14.dp)) {
+                    Text(
+                        text = "测试结果",
+                        color = palette.label,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = state.result.ifBlank { "—" },
+                        color = if (state.result.isBlank()) palette.secondaryLabel else palette.label,
+                        fontSize = 14.sp,
+                    )
                 }
             }
         }
     }
 
-    state.errorMessage?.let { error ->
+    state.errorMessage?.let { message ->
         AlertDialog(
             onDismissRequest = onDismissError,
-            title = {
-                Text(
-                    text = stringResource(R.string.error_title),
-                    fontWeight = FontWeight.Bold,
-                )
-            },
-            text = {
-                Text(
-                    text = error,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            },
+            containerColor = palette.card,
+            title = { Text("出错了", color = palette.label, fontWeight = FontWeight.SemiBold) },
+            text = { Text(message, color = palette.secondaryLabel) },
             confirmButton = {
-                Button(
-                    onClick = onDismissError,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = primary,
-                        contentColor = onPrimaryContrast,
-                    ),
-                ) {
-                    Text(stringResource(android.R.string.ok), fontWeight = FontWeight.Bold)
+                TextButton(onClick = onDismissError) {
+                    Text("确定", color = palette.accent)
                 }
             },
         )
