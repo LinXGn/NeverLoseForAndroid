@@ -9,7 +9,7 @@
     <string name="logcat">导出调试信息</string>
     <string name="menu_configuration">配置</string>
     <string name="menu_group">分组应用</string>
-    <string name="menu_about">关于小猫</string>
+    <string name="menu_about">关于Never Loser</string>
     <string name="group_default">未分组</string>
     <string name="quick_toggle">切换</string>
     <!-- group -->
@@ -49,7 +49,7 @@
     <string name="ws_browser_forwarding_sum">转发相应的 WebSockets 到浏览器.</string>
     <string name="speed_interval">通知报速间隔</string>
     <string name="traffic">%1$s↑ %2$s↓</string>
-    <string name="speed_detail">小猫: %1$s↑ %2$s↓\n直连: %3$s↑ %4$s↓</string>
+    <string name="speed_detail">Never Loser: %1$s↑ %2$s↓\n直连: %3$s↑ %4$s↓</string>
     <string name="speed">%s/s</string>
     <string name="connection_test_testing">嗅嗅中…</string>
     <string name="connection_test_available">通啦！HTTPS 握手 %dms</string>
@@ -82,7 +82,7 @@
     <string name="metered_summary">让系统以为这个 VPN 要花流量钱~</string>
     <string name="menu_route">路由</string>
     <string name="proxied_apps">走代理的小应用</string>
-    <string name="proxied_apps_summary">挑哪些应用走小猫的线路</string>
+    <string name="proxied_apps_summary">挑哪些应用走Never Loser的线路</string>
     <string name="on">打开</string>
     <string name="off">关掉</string>
     <string name="search_apps">嗅嗅找找…</string>
@@ -92,17 +92,17 @@
     <string name="bypass_apps">绕过</string>
     <string name="show_system_apps">显示系统应用</string>
     <string name="auto_connect">自动连上</string>
-    <string name="auto_connect_summary">开机或更新后小猫会自己连上~</string>
+    <string name="auto_connect_summary">开机或更新后Never Loser会自己连上~</string>
     <string name="direct_boot_aware">允许在解锁前启动</string>
     <string name="direct_boot_aware_summary">您正在使用的服务器可能会受到更少的保护</string>
     <!-- notification category -->
     <string name="service_vpn">VPN 服务</string>
     <string name="service_proxy">代理服务</string>
-    <string name="forward_success">小猫出发啦</string>
+    <string name="forward_success">Never Loser开始测试啦</string>
     <string name="invalid_server">服务器地址不对呀</string>
     <string name="service_failed">翻车啦：</string>
     <string name="stop">收爪</string>
-    <string name="stopping">小猫收爪中…</string>
+    <string name="stopping">Never Loser收爪中…</string>
     <string name="vpn_error">%s</string>
     <string name="vpn_permission_denied">VPN 服务权限请求被拒绝</string>
     <string name="reboot_required">无法启动 VPN 服务, 您可能需要重启您的设备.</string>
@@ -140,7 +140,7 @@
    </plurals>
     <string name="undo">还原</string>
     <!-- status -->
-    <string name="connecting">小猫在连线路…</string>
+    <string name="connecting">Never Loser在连线路…</string>
     <string name="vpn_connected">连上啦，点这里嗅嗅</string>
     <string name="not_connected">还没连呀</string>
     <!-- subscriptions -->
@@ -215,7 +215,7 @@
     <string name="need_reload">重载代理服务以应用修改</string>
     <string name="theme">主题颜色</string>
     <string name="donate">捐款</string>
-    <string name="donate_info">小猫很可爱，请给小猫钱</string>
+    <string name="donate_info">Never Loser很可爱，请给Never Loser钱</string>
     <string name="extra_headers">附加标头</string>
     <string name="username">用户名</string>
     <string name="key_opt">密码 (可选)</string>
@@ -227,8 +227,8 @@
     <string name="connection_test_available_http">通啦！HTTP 握手 %dms</string>
     <string name="certificates">证书 (链)</string>
     <string name="bypass_lan_in_core">内核里绕过 LAN</string>
-    <string name="ignore_battery_optimizations">别限制小猫</string>
-    <string name="ignore_battery_optimizations_sum">移除一些限制，让小猫跑得顺</string>
+    <string name="ignore_battery_optimizations">别限制Never Loser</string>
+    <string name="ignore_battery_optimizations_sum">移除一些限制，让Never Loser跑得顺</string>
     <string name="document">文档</string>
     <string name="early_data_header_name">前置数据标头</string>
     <string name="config_settings">配置设置</string>
@@ -385,10 +385,10 @@
     <string name="app_statistics_disabled">应用流量统计已禁用</string>
     <string name="pcap_notice">Pcap 文件将被保存到 %s</string>
     <string name="profile_traffic_statistics">记流量</string>
-    <string name="stun_test_summary">用 STUN 看看客户端的 NAT 是什么脾气</string>
-    <string name="stun_test">NAT 小侦探</string>
-    <string name="start">出发</string>
-    <string name="stun_attest_loading">这可能需要几分钟的时间…</string>
+    <string name="stun_test_summary">探测当前网络的 NAT 类型</string>
+    <string name="stun_test">STUN 测试</string>
+    <string name="start">开始测试</string>
+    <string name="stun_attest_loading">测试可能需要一点时间…</string>
     <string name="route_play_store">%s Play 商店规则</string>
     <string name="route_opt_block_analysis">挡跟踪器</string>
     <string name="naive_insecure_concurrency">不安全并发</string>
@@ -402,7 +402,7 @@
     <string name="backup_not_file">不是一个备份文件, 预期 .json, 但 %s</string>
     <string name="backup_rules">路由规则</string>
     <string name="nat_result_hint">NAT 测试结果</string>
-    <string name="nat_stun_server_hint">Stun 服务器</string>
+    <string name="nat_stun_server_hint">STUN 服务器</string>
     <string name="invalid_backup_file">无效的备份文件</string>
     <string name="backup_import_summary">导入将覆盖现有的数据.</string>
     <string name="backup_importing">正导入…</string>
@@ -413,9 +413,9 @@
     <string name="connection_test_delete_unavailable">扫掉连不上的线路</string>
     <string name="packet_encoding">包编码</string>
     <string name="action_switch">换线路</string>
-    <string name="acquire_wake_lock">别让小猫睡着</string>
+    <string name="acquire_wake_lock">别让Never Loser睡着</string>
     <string name="release_wake_lock">释放唤醒锁</string>
-    <string name="acquire_wake_lock_summary">让小猫保持醒着~</string>
+    <string name="acquire_wake_lock_summary">让Never Loser保持醒着~</string>
     <string name="move">移动</string>
     <string name="subscription_expire">过期: %s</string>
     <string name="update_all_subscription">更新所有订阅</string>
@@ -582,8 +582,8 @@
      <string name="show_weather_condition_summary">显示前缀文本和天气状况描述</string>
      <string name="profile_name_custom_title">标题名称</string>
      <string name="profile_name_custom_dialog">修改显示名称</string>
-     <string name="hostname_finder">主机名寻宝</string>
-    <string name="hostname_finder_summary">在同一台服务器上找找还有哪些网站</string>
+     <string name="hostname_finder">主机名探测</string>
+    <string name="hostname_finder_summary">查找同一服务器上的其他站点</string>
     <string name="hf_error_input_host">请输入主机</string>
     <string name="hf_loading">加载中...</string>
     <string name="hf_result_loading">结果：请稍候...</string>
@@ -599,7 +599,7 @@
     <string name="hf_result_found_domains">结果：找到 %1$d 个域名</string>
     <string name="hf_error_generic">错误：%1$s</string>
     <string name="hf_source">选择来源</string>
-    <string name="host_to_ip">主机变 IP</string>
+    <string name="host_to_ip">域名解析</string>
     <string name="hip_error_empty">请输入主机名</string>
     <string name="hip_resolving">解析中...</string>
     <string name="hip_error_generic">错误：%1$s</string>
@@ -658,7 +658,7 @@
    <string name="st_test_jitter">点击此处仅测试 Jitter</string>
     <string name="protocol_select">选择协议</string>
     <string name="generate">生成</string>
-    <string name="speedtest">测测有多快</string>
+    <string name="speedtest">网速测试</string>
     <string name="freeconfig">免费配置</string>
     <string name="config_count">数量</string>
     <string name="config_hostname">主机名</string>
@@ -706,9 +706,9 @@
     <string name="quick_enable">开启</string>
     <string name="quick_disable">先躲起来</string>
     
-    <string name="hotspot_proxy_title">热点分享</string>
-    <string name="hotspot_proxy_summay">把小猫的线路通过热点分给别的设备用</string>
-    <string name="service_not_connected">小猫还没连上服务</string>
+    <string name="hotspot_proxy_title">热点共享</string>
+    <string name="hotspot_proxy_summay">把Never Loser的线路通过热点分给别的设备用</string>
+    <string name="service_not_connected">Never Loser还没连上服务</string>
     <string name="proxy_started">代理已启动</string>
     <string name="proxy_start_failed">无法启动代理</string>
     <string name="proxy_stopped">代理已停止</string>
@@ -734,7 +734,7 @@
     <string name="guide_step_6">6. 点击保存，即可完成。</string>
     <string name="guide_conclusion">现在您可以利用主机在其他设备上使用 VPN 连接了。</string>
     
-    <string name="hostchecker_title">主机小体检</string>
+    <string name="hostchecker_title">主机体检</string>
     <string name="hostchecker_summay">在这儿给主机名做个体检</string>
     <string name="hostchecker_url">请填写 URL</string>
     <string name="hostchecker_proxy">若需检查请填写代理，或选择直连以检查 URL</string>
@@ -765,7 +765,7 @@
     <string name="nl_big_thanks">特别谢谢</string>
     <string name="nl_about_qx_title">关于 Never Loser</string>
     <string name="nl_about_qx_summary">Never Lose For Android 是一款基于 sing-box 的 Android 网络工具，界面参考 Quantumult X 设计，内部名称为 Never Loser。</string>
-    <string name="nl_about_version_title">关于小猫</string>
+    <string name="nl_about_version_title">关于Never Loser</string>
     <string name="nl_about_version_summary">点击此处或箭头图标, 了解应用更多信息.</string>
     <string name="nl_banner_settings_title">你好呀~</string>
     <string name="nl_banner_settings_summary">"欢迎来应用\n随便翻翻~"</string>
@@ -783,7 +783,7 @@
     <string name="nl_banner_title">用户</string>
     <string name="nl_banner_title_custom">嗨呀，%1$s~</string>
     <string name="nl_general_settings_title">通用设置</string>
-    <string name="nl_maintainer_title">这个应用由下面的小猫维护~</string>
+    <string name="nl_maintainer_title">这个应用由下面的Never Loser维护~</string>
     <string name="nl_maintainer_summary">Never LoserNever LoserUwU &amp; NkBe</string>
     <string name="nl_splash_title">Never Loser</string>
     <string name="nl_splash_summary">Never Lose For Android</string>
@@ -917,12 +917,12 @@
     <string name="nl_qxbox">Never Loser</string>
     <string name="nl_hatsune">Never Loser</string>
     <string name="nl_hsskyboy">NkBe (NPCN)</string>
-    <string name="nl_start">出发</string>
+    <string name="nl_start">开始测试</string>
     <string name="connection_stability">线路守护</string>
-    <string name="connection_stability_summary">小猫每分钟嗅一次线路，连不上就自己重连~</string>
+    <string name="connection_stability_summary">Never Loser每分钟嗅一次线路，连不上就自己重连~</string>
     <string name="connection_stability_interval">嗅嗅间隔</string>
     <string name="core_error_unknown_outbound">这个出站类型内核不认呀：%1$s</string>
-    <string name="core_error_empty_detour">DNS 出口指到空 direct 上啦，小猫启动不了</string>
+    <string name="core_error_empty_detour">DNS 出口指到空 direct 上啦，Never Loser启动不了</string>
     <string name="action_snell">Snell</string>
     <string name="snell_version">版本</string>
     <string name="snell_psk">PSK</string>

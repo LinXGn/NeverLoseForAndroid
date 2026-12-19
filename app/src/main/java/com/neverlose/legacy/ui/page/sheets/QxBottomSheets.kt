@@ -100,10 +100,6 @@ private fun QxCompactSheetBanner(
     subtitle: String,
 ) {
     val palette = rememberQxHeroPalette()
-    val charRes = remember {
-        BannerSettingsCharacterImageView.resolveDrawable(DataStore.bannerSettingsCharacter)
-    }
-
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -115,16 +111,16 @@ private fun QxCompactSheetBanner(
             )
             .padding(horizontal = 18.dp, vertical = 14.dp),
     ) {
-        Image(
-            painter = painterResource(id = charRes),
-            contentDescription = null,
-            contentScale = ContentScale.Fit,
+        Text(
+            text = "∞",
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Black,
+            color = palette.onHeroMuted,
             modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .size(64.dp)
-                .alpha(0.9f),
+                .align(Alignment.CenterEnd)
+                .padding(end = 4.dp),
         )
-        Column(modifier = Modifier.padding(end = 68.dp)) {
+        Column(modifier = Modifier.padding(end = 40.dp)) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,

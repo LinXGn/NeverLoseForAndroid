@@ -305,24 +305,13 @@ fun QxSoftPanelHero(
             .padding(bottom = 40.dp),
     ) {
         Text(
-            text = "♪",
-            fontSize = 108.sp,
+            text = "∞",
+            fontSize = 150.sp,
             fontWeight = FontWeight.Black,
             color = palette.watermarkTint,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(end = 94.dp, bottom = 6.dp),
-        )
-
-        Image(
-            painter = painterResource(id = characterRes),
-            contentDescription = null,
-            contentScale = ContentScale.Fit,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = 6.dp, bottom = 8.dp)
-                .size(width = 118.dp, height = 132.dp)
-                .alpha(0.93f),
+                .padding(end = 20.dp, bottom = 2.dp),
         )
 
         Column(
@@ -355,7 +344,7 @@ fun QxSoftPanelHero(
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = palette.onHeroMuted,
-                    modifier = Modifier.padding(end = 112.dp),
+                    modifier = Modifier.padding(end = 16.dp),
                 )
                 Spacer(Modifier.height(2.dp))
             }
@@ -367,7 +356,7 @@ fun QxSoftPanelHero(
                 color = palette.onHero,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(end = 112.dp),
+                modifier = Modifier.padding(end = 16.dp),
             )
 
             if (!subtitle.isNullOrBlank()) {
@@ -378,14 +367,14 @@ fun QxSoftPanelHero(
                     color = palette.onHeroMuted,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(end = 112.dp),
+                    modifier = Modifier.padding(end = 16.dp),
                 )
             }
 
             Spacer(Modifier.height(10.dp))
 
             Row(
-                modifier = Modifier.padding(end = 104.dp),
+                modifier = Modifier.padding(end = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
