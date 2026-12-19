@@ -1,11 +1,11 @@
 # Never Lose For Android
 
-> 内部名称：**Never Loser**
+> 内部名称：**Never Lose**
 
 基于 sing-box 的 Android 网络客户端。项目从本机 `MikuBoxForAndroid`（NekoBox for Android / sing-box 定制分支）派生：代理内核、订阅、分组、路由、工具等功能沿用 MikuBox 的实现，界面整体按 Quantumult X 的布局与视觉风格重写。
 
 - 桌面显示名称：**Never Lose For Android**
-- 应用内 / 内部名称：**Never Loser**（启动页、首页标题、关于页）
+- 应用内 / 内部名称：**Never Lose**（启动页、首页标题、关于页）
 - 包名：`com.neverlose.android`（debug 为 `com.neverlose.android.debug`）
 - 版本：`1.0.0`（versionCode 5）
 - 根工程名：`NeverLose`
@@ -16,7 +16,7 @@
 
 | 页面 | 文件 | 说明 |
 |---|---|---|
-| 启动页 | `SplashActivity` + `res/layout/qx_activity_splash.xml` | 白底，居中的 Never Loser 图标（`neverlose_logo.jpg`）、Never Loser 标题、Never Lose For Android 副标题、底部版本号 |
+| 启动页 | `SplashActivity` + `res/layout/qx_activity_splash.xml` | 白底，居中的 Never Lose 图标（`neverlose_logo.jpg`）、Never Lose 标题、Never Lose For Android 副标题、底部版本号 |
 | 首页 | `QxHomeScreen.kt` | 顶部当前节点信息 + 代理总开关；彩色模块卡片（节点 / 分流规则 / 策略组 / 日志）；PROXY 节点卡片与节点列表；底部改用统一悬浮胶囊导航栏 |
 | 节点 | `QxNodesScreen.kt` | 分组切换、搜索、节点列表（延迟、选中态）、节点操作菜单（编辑 / 分享二维码 / 复制链接 / 删除） |
 | 策略组 | `QxGroupsScreen.kt` | 订阅/本地分组列表、流量配额进度、到期天数、更新时间、更新进度、分组操作菜单 |
@@ -24,7 +24,7 @@
 | 日志 | `QxLogScreen.kt` | 级别过滤（ALL / WARN / ERROR）、搜索、刷新、发送、清空 |
 | 网络工具 | `QxToolsScreen.kt` | 6 个工具入口、备份 / 分享备份 / 恢复 / 重置设置 |
 | 设置 | `QxSettingsScreen.kt` | 通用、网络、DNS、规则、外观、其他、关于 子页；复用 MikuBox 的 `SettingsViewModel` 和 `SettingsScreenCallbacks`；服务模式、深色模式使用胶囊分段选择器 |
-| 关于 | `QxAboutScreen.kt` | 图标、Never Loser 名称、版本、包名、构建日期、内核、许可 |
+| 关于 | `QxAboutScreen.kt` | 图标、Never Lose 名称、版本、包名、构建日期、内核、许可 |
 
 同步清理：
 

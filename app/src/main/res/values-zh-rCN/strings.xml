@@ -9,7 +9,7 @@
     <string name="logcat">导出调试信息</string>
     <string name="menu_configuration">配置</string>
     <string name="menu_group">分组应用</string>
-    <string name="menu_about">关于Never Loser</string>
+    <string name="menu_about">关于Never Lose</string>
     <string name="group_default">未分组</string>
     <string name="quick_toggle">切换</string>
     <!-- group -->
@@ -49,7 +49,7 @@
     <string name="ws_browser_forwarding_sum">转发相应的 WebSockets 到浏览器.</string>
     <string name="speed_interval">通知报速间隔</string>
     <string name="traffic">%1$s↑ %2$s↓</string>
-    <string name="speed_detail">Never Loser: %1$s↑ %2$s↓\n直连: %3$s↑ %4$s↓</string>
+    <string name="speed_detail">Never Lose: %1$s↑ %2$s↓\n直连: %3$s↑ %4$s↓</string>
     <string name="speed">%s/s</string>
     <string name="connection_test_testing">嗅嗅中…</string>
     <string name="connection_test_available">通啦！HTTPS 握手 %dms</string>
@@ -82,7 +82,7 @@
     <string name="metered_summary">让系统以为这个 VPN 要花流量钱~</string>
     <string name="menu_route">路由</string>
     <string name="proxied_apps">走代理的小应用</string>
-    <string name="proxied_apps_summary">挑哪些应用走Never Loser的线路</string>
+    <string name="proxied_apps_summary">挑哪些应用走Never Lose的线路</string>
     <string name="on">打开</string>
     <string name="off">关掉</string>
     <string name="search_apps">嗅嗅找找…</string>
@@ -92,7 +92,7 @@
     <string name="bypass_apps">绕过</string>
     <string name="show_system_apps">显示系统应用</string>
     <string name="auto_connect">自动连上</string>
-    <string name="auto_connect_summary">开机或更新后Never Loser会自己连上~</string>
+    <string name="auto_connect_summary">开机或更新后Never Lose会自己连上~</string>
     <string name="direct_boot_aware">允许在解锁前启动</string>
     <string name="direct_boot_aware_summary">您正在使用的服务器可能会受到更少的保护</string>
     <!-- notification category -->
@@ -102,7 +102,7 @@
     <string name="invalid_server">服务器地址不对呀</string>
     <string name="service_failed">翻车啦：</string>
     <string name="stop">停止</string>
-    <string name="stopping">Never Loser收爪中…</string>
+    <string name="stopping">Never Lose收爪中…</string>
     <string name="vpn_error">%s</string>
     <string name="vpn_permission_denied">VPN 服务权限请求被拒绝</string>
     <string name="reboot_required">无法启动 VPN 服务, 您可能需要重启您的设备.</string>
@@ -140,7 +140,7 @@
    </plurals>
     <string name="undo">还原</string>
     <!-- status -->
-    <string name="connecting">Never Loser在连线路…</string>
+    <string name="connecting">Never Lose在连线路…</string>
     <string name="vpn_connected">连上啦，点这里嗅嗅</string>
     <string name="not_connected">还没连呀</string>
     <!-- subscriptions -->
@@ -215,7 +215,7 @@
     <string name="need_reload">重载代理服务以应用修改</string>
     <string name="theme">主题颜色</string>
     <string name="donate">捐款</string>
-    <string name="donate_info">Never Loser很可爱，请给Never Loser钱</string>
+    <string name="donate_info">Never Lose很可爱，请给Never Lose钱</string>
     <string name="extra_headers">附加标头</string>
     <string name="username">用户名</string>
     <string name="key_opt">密码 (可选)</string>
@@ -227,8 +227,8 @@
     <string name="connection_test_available_http">通啦！HTTP 握手 %dms</string>
     <string name="certificates">证书 (链)</string>
     <string name="bypass_lan_in_core">内核里绕过 LAN</string>
-    <string name="ignore_battery_optimizations">别限制Never Loser</string>
-    <string name="ignore_battery_optimizations_sum">移除一些限制，让Never Loser跑得顺</string>
+    <string name="ignore_battery_optimizations">别限制Never Lose</string>
+    <string name="ignore_battery_optimizations_sum">移除一些限制，让Never Lose跑得顺</string>
     <string name="document">文档</string>
     <string name="early_data_header_name">前置数据标头</string>
     <string name="config_settings">配置设置</string>
@@ -413,9 +413,9 @@
     <string name="connection_test_delete_unavailable">扫掉连不上的线路</string>
     <string name="packet_encoding">包编码</string>
     <string name="action_switch">切换线路</string>
-    <string name="acquire_wake_lock">别让Never Loser睡着</string>
+    <string name="acquire_wake_lock">别让Never Lose睡着</string>
     <string name="release_wake_lock">释放唤醒锁</string>
-    <string name="acquire_wake_lock_summary">让Never Loser保持醒着~</string>
+    <string name="acquire_wake_lock_summary">让Never Lose保持醒着~</string>
     <string name="move">移动</string>
     <string name="subscription_expire">过期: %s</string>
     <string name="update_all_subscription">更新所有订阅</string>
@@ -643,8 +643,8 @@
     <string name="hide_weather_city">隐藏城市名称</string>
     <string name="hide_weather_city_summary">在天气信息中隐藏城市位置</string>
     <string name="traffic_title">流量</string>
-    <string name="tools_summary">来自 Never Loser 的魔法盒助手。</string>
-    <string name="logcat_summary">Never Loser 今天的日记。</string>
+    <string name="tools_summary">来自 Never Lose 的魔法盒助手。</string>
+    <string name="logcat_summary">Never Lose 今天的日记。</string>
     <string name="about_summary">此应用背后的秘密。</string>
     <string name="st_status_testing">嗅嗅中…</string>
     <string name="st_status_waiting">等待中...</string>
@@ -707,8 +707,8 @@
     <string name="quick_disable">先躲起来</string>
     
     <string name="hotspot_proxy_title">热点共享</string>
-    <string name="hotspot_proxy_summay">把Never Loser的线路通过热点分给别的设备用</string>
-    <string name="service_not_connected">Never Loser还没连上服务</string>
+    <string name="hotspot_proxy_summay">把Never Lose的线路通过热点分给别的设备用</string>
+    <string name="service_not_connected">Never Lose还没连上服务</string>
     <string name="proxy_started">代理已启动</string>
     <string name="proxy_start_failed">无法启动代理</string>
     <string name="proxy_stopped">代理已停止</string>
@@ -754,8 +754,8 @@
     <string name="hostchecker_complete">检查完成</string>
     
     <!-- neverlose -->
-    <string name="nl_qx_ui">Never Loser 的衣橱</string>
-    <string name="nl_qx_ui_summary">快来把 Never Loser 打扮得更漂亮吧！</string>
+    <string name="nl_qx_ui">Never Lose 的衣橱</string>
+    <string name="nl_qx_ui_summary">快来把 Never Lose 打扮得更漂亮吧！</string>
 	<string name="nl_name_title">应用名称</string>
     <string name="nl_version_name_title">版本名称</string>
     <string name="nl_version_code_title">版本代码</string>
@@ -763,9 +763,9 @@
     <string name="nl_qxbox_author_title">作者</string>
     <string name="nl_build_date_title">构建日期</string>
     <string name="nl_big_thanks">特别谢谢</string>
-    <string name="nl_about_qx_title">关于 Never Loser</string>
-    <string name="nl_about_qx_summary">Never Lose For Android 是一款基于 sing-box 的 Android 网络工具，界面参考 Quantumult X 设计，内部名称为 Never Loser。</string>
-    <string name="nl_about_version_title">关于Never Loser</string>
+    <string name="nl_about_qx_title">关于 Never Lose</string>
+    <string name="nl_about_qx_summary">Never Lose For Android 是一款基于 sing-box 的 Android 网络工具，界面参考 Quantumult X 设计，内部名称为 Never Lose。</string>
+    <string name="nl_about_version_title">关于Never Lose</string>
     <string name="nl_about_version_summary">点击此处或箭头图标, 了解应用更多信息.</string>
     <string name="nl_banner_settings_title">你好呀~</string>
     <string name="nl_banner_settings_summary">"欢迎来应用\n随便翻翻~"</string>
@@ -783,9 +783,9 @@
     <string name="nl_banner_title">用户</string>
     <string name="nl_banner_title_custom">%1$s</string>
     <string name="nl_general_settings_title">通用设置</string>
-    <string name="nl_maintainer_title">这个应用由下面的Never Loser维护~</string>
-    <string name="nl_maintainer_summary">Never Loser</string>
-    <string name="nl_splash_title">Never Loser</string>
+    <string name="nl_maintainer_title">这个应用由下面的Never Lose维护~</string>
+    <string name="nl_maintainer_summary">Never Lose</string>
+    <string name="nl_splash_title">Never Lose</string>
     <string name="nl_splash_summary">Never Lose For Android</string>
     <string name="nl_theme_settings_title">主题设置</string>
     <string name="nl_theme_settings_summary">自定义强调色</string>
@@ -810,7 +810,7 @@
     <string name="nl_skip">跳过</string>
     <string name="nl_next">继续</string>
     <string name="nl_welcome_title">欢迎来到</string>
-    <string name="nl_welcome_summary_1">"Never Loser,
+    <string name="nl_welcome_summary_1">"Never Lose,
 一款适用于 Android 的 sing-box 客户端"</string>
     <string name="nl_welcome_summary_2">基于 sing-box，采用 Quantumult X 风格界面</string>
     <string name="nl_welcome_summary_3">使用 Heart, Kotlin, Java 等语言制作</string>
@@ -835,9 +835,9 @@
     <string name="blur_bottom_alpha_title">液态玻璃不透明度 (%)</string>
     <string name="banner_settings_character_title">设置页横幅角色图</string>
     <string name="home_banner_title">主页与抽屉横幅主题</string>
-    <string name="home_banner_summary">自定义主页与侧栏抽屉顶部显示的Never Loser横幅背景</string>
+    <string name="home_banner_summary">自定义主页与侧栏抽屉顶部显示的Never Lose横幅背景</string>
     <string name="pref_banner_random_title">每次启动随机切换横幅</string>
-    <string name="pref_banner_random_summary">打开应用时随机展示不同的 Never Loser 精选插画</string>
+    <string name="pref_banner_random_summary">打开应用时随机展示不同的 Never Lose 精选插画</string>
     <string name="banner_theme_home">晴空星语 (Classic Home)</string>
     <string name="banner_theme_stage">霓虹盛典 (Stage Live)</string>
     <string name="banner_theme_wardrobe">幻彩衣橱 (Wardrobe)</string>
@@ -848,7 +848,7 @@
     <string name="banner_theme_miracle">奇迹之音 (Miracle Voice)</string>
     <string name="banner_theme_splash">迎宾启航 (Splash Voyage)</string>
     <string name="banner_theme_lakeside">湖畔清音 (Lakeside Serenade)</string>
-    <string name="banner_theme_iconic">标志Never Loser (Iconic 39)</string>
+    <string name="banner_theme_iconic">标志Never Lose (Iconic 39)</string>
     <string name="banner_theme_random">每次启动随机切换</string>
     <string-array name="banner_character_entries">
         <item>深海少女 (Deep Sea Girl)</item>
@@ -856,20 +856,20 @@
         <item>兔子洞 (Rabbit Hole)</item>
         <item>大耳狗联名 (Cinnaqx)</item>
         <item>魔法未来 2024 (Magical Mirai)</item>
-        <item>赛车Never Loser 2025 (Racing Never Loser)</item>
-        <item>雪Never Loser 2025 (Snow Never Loser)</item>
-        <item>樱花Never Loser (Sakura Never Loser)</item>
+        <item>赛车Never Lose 2025 (Racing Never Lose)</item>
+        <item>雪Never Lose 2025 (Snow Never Lose)</item>
+        <item>樱花Never Lose (Sakura Never Lose)</item>
         <item>交响乐 2022 (Symphony)</item>
         <item>樱桃波普 (Cherry Pop)</item>
-        <item>重试Never Loser (Retry Now)</item>
-        <item>Never Loser V6</item>
-        <item>Never Loser Super Pack</item>
-        <item>Never Loser V4</item>
-        <item>Never Loser V3</item>
-        <item>Never Loser V3 English</item>
-        <item>Never Loser V2</item>
-        <item>Never Loser V2 Append</item>
-        <item>Never Loser V2 Chinese</item>
+        <item>重试Never Lose (Retry Now)</item>
+        <item>Never Lose V6</item>
+        <item>Never Lose Super Pack</item>
+        <item>Never Lose V4</item>
+        <item>Never Lose V3</item>
+        <item>Never Lose V3 English</item>
+        <item>Never Lose V2</item>
+        <item>Never Lose V2 Append</item>
+        <item>Never Lose V2 Chinese</item>
         <item>经典 Never Lose For Android (Classic)</item>
     </string-array>
     <string name="sub_kicker">SUBSCRIPTIONS</string>
@@ -914,15 +914,15 @@
     <string name="mal_send_email">发送邮件</string>
     <string name="mal_activity_exception">没有可处理此操作的应用</string>
     <string name="nl_nekobox">NekoBox</string>
-    <string name="nl_qxbox">Never Loser</string>
-    <string name="nl_hatsune">Never Loser</string>
+    <string name="nl_qxbox">Never Lose</string>
+    <string name="nl_hatsune">Never Lose</string>
     <string name="nl_hsskyboy">Never Lose (NPCN)</string>
     <string name="nl_start">开始测试</string>
     <string name="connection_stability">线路守护</string>
-    <string name="connection_stability_summary">Never Loser每分钟嗅一次线路，连不上就自己重连~</string>
+    <string name="connection_stability_summary">Never Lose每分钟嗅一次线路，连不上就自己重连~</string>
     <string name="connection_stability_interval">嗅嗅间隔</string>
     <string name="core_error_unknown_outbound">这个出站类型内核不认呀：%1$s</string>
-    <string name="core_error_empty_detour">DNS 出口指到空 direct 上啦，Never Loser启动不了</string>
+    <string name="core_error_empty_detour">DNS 出口指到空 direct 上啦，Never Lose启动不了</string>
     <string name="action_snell">Snell</string>
     <string name="snell_version">版本</string>
     <string name="snell_psk">PSK</string>
@@ -933,8 +933,8 @@
     <string name="snell_obfs_host">混淆主机</string>
     <string name="snell_mode">模式</string>
     <string name="snell_options">选项</string>
-    <!-- Never Loser / Quantumult X 风格首页 -->
-    <string name="qx_internal_name">Never Loser</string>
+    <!-- Never Lose / Quantumult X 风格首页 -->
+    <string name="qx_internal_name">Never Lose</string>
     <string name="qx_home_subtitle">Never Lose For Android</string>
     <string name="qx_status_connected">已连接</string>
     <string name="qx_status_connecting">连接中…</string>
@@ -999,8 +999,8 @@
     <string name="qx_used_traffic">已用 %1$s / %2$s</string>
     <string name="qx_updated_at">更新于 %1$s</string>
     <string name="qx_main_dns">DNS</string>
-    <string name="qx_about_desc">Never Lose For Android 是一款基于 sing-box 的网络工具，界面按 Quantumult X 的布局重新设计。内部名称：Never Loser。</string>
-    <string name="qx_version_format">Never Loser %1$s</string>
+    <string name="qx_about_desc">Never Lose For Android 是一款基于 sing-box 的网络工具，界面按 Quantumult X 的布局重新设计。内部名称：Never Lose。</string>
+    <string name="qx_version_format">Never Lose %1$s</string>
     <string name="qx_license">开源许可</string>
     <string name="qx_source">源代码</string>
     <string name="qx_unknown">未知</string>

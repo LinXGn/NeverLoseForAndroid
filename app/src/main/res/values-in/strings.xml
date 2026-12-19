@@ -647,8 +647,8 @@ Tolong kasih izinnya di Settingan Sistem."</string>
      <string name="hide_weather_city">Sembunyiin nama kota</string>
      <string name="hide_weather_city_summary">Gak usah nampilin nama kota di info cuaca</string>
      <string name="traffic_title">Trafik</string>
-     <string name="tools_summary">Bantuan kotak ajaib dari Never Loser.</string>
-     <string name="logcat_summary">Catatan harian Never Loser hari ini.</string>
+     <string name="tools_summary">Bantuan kotak ajaib dari Never Lose.</string>
+     <string name="logcat_summary">Catatan harian Never Lose hari ini.</string>
      <string name="about_summary">Rahasia di balik aplikasi ini.</string>
      <string name="st_status_testing">Lagi ngetes...</string>
      <string name="st_status_waiting">Bentar ya...</string>
@@ -757,16 +757,16 @@ Tolong kasih izinnya di Settingan Sistem."</string>
     <string name="hostchecker_success">Sukses (200 OK)</string>
     <string name="hostchecker_complete">Cek Selesai</string>
     
-    <string name="nl_qx_ui">Lemari Baju Never Loser</string>
-    <string name="nl_qx_ui_summary">Yuk, makeover Never Loser biar makin glowing!</string>
+    <string name="nl_qx_ui">Lemari Baju Never Lose</string>
+    <string name="nl_qx_ui_summary">Yuk, makeover Never Lose biar makin glowing!</string>
     <string name="nl_name_title">Nama App</string>
     <string name="nl_version_name_title">Nama Versi</string>
     <string name="nl_version_code_title">Kode Versi</string>
     <string name="nl_package_name_title">Nama Paket</string>
     <string name="nl_qxbox_author_title">Pembuat</string>
     <string name="nl_build_date_title">Tanggal Build</string>
-    <string name="nl_about_qx_title">Siapa itu Never Loser Never Loser?</string>
-    <string name="nl_about_qx_summary">Never Loser Never Loser itu penyanyi virtual berbasis Vocaloid yang dirilis sama Crypton Future Media, kode namanya CV01. Dikenal gara-gara rambut twintail panjang warna biru kehijauan sama suaranya yang jernih, dia itu cewek 16 tahun dan idola virtual yang terkenal sedunia. Dia aktif di musik, konser, dan anime, plus disayang banget sama fans-fansnya.</string>
+    <string name="nl_about_qx_title">Siapa itu Never Lose Never Lose?</string>
+    <string name="nl_about_qx_summary">Never Lose Never Lose itu penyanyi virtual berbasis Vocaloid yang dirilis sama Crypton Future Media, kode namanya CV01. Dikenal gara-gara rambut twintail panjang warna biru kehijauan sama suaranya yang jernih, dia itu cewek 16 tahun dan idola virtual yang terkenal sedunia. Dia aktif di musik, konser, dan anime, plus disayang banget sama fans-fansnya.</string>
     <string name="nl_about_version_title">Tentang Aplikasi</string>
     <string name="nl_about_version_summary">Klik di sini atau ikon panah buat cari tau lebih lanjut tentang aplikasi ini.</string>
     <string name="nl_banner_title">sayang</string>
@@ -790,7 +790,7 @@ yang kamu butuhin."</string>
     <string name="nl_general_settings_title">Settingan Umum</string>
     <string name="nl_maintainer_title">Aplikasi ini dalam pemeliharaan</string>
     <string name="nl_maintainer_summary">Tim Developer Nari</string>
-    <string name="nl_splash_title">Never Loser</string>
+    <string name="nl_splash_title">Never Lose</string>
     <string name="nl_splash_summary">Never Lose For Android</string>
     <string name="nl_theme_settings_title">Settingan Tema</string>
     <string name="nl_theme_settings_summary">Pilih warna aksenmu sendiri</string>
@@ -814,7 +814,7 @@ yang kamu butuhin."</string>
     <string name="nl_welcome_title">Met dateng di</string>
     <string name="nl_welcome_summary_1">"Never Lose For Android,
 klien sing-box buat Android."</string>
-    <string name="nl_welcome_summary_2">Klien Sing-box buat Android dengan gaya UI Never Loser dari tim developer Never Lose.</string>
+    <string name="nl_welcome_summary_2">Klien Sing-box buat Android dengan gaya UI Never Lose dari tim developer Never Lose.</string>
     <string name="nl_welcome_summary_3">Dibuat dengan Cinta, Gradle, Kotlin, kode Java, dan lainnya.</string>
     <string name="nl_greeting_morning">Met Pagi...</string>
     <string name="nl_greeting_afternoon">Met Siang...</string>
@@ -840,8 +840,8 @@ klien sing-box buat Android."</string>
     <string name="mal_send_email">Kirim email</string>
     <string name="mal_activity_exception">Tidak ada aplikasi untuk menangani tindakan ini</string>
     <string name="nl_nekobox">NekoBox</string>
-    <string name="nl_qxbox">Never Loser</string>
-    <string name="nl_hatsune">Never Loser</string>
+    <string name="nl_qxbox">Never Lose</string>
+    <string name="nl_hatsune">Never Lose</string>
     <string name="nl_hsskyboy">Never Lose (NPCN)</string>
     <string name="nl_big_thanks">Terima kasih banyak</string>
     <string name="blur_bottom_status_title">Kartu Status Kaca Cair</string>

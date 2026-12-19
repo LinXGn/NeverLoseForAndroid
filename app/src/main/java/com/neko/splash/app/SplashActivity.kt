@@ -15,7 +15,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Never Loser launch screen: the Never Loser mark on white, app name, and version.
+ * Never Lose launch screen: the Never Lose mark on white, app name, and version.
  * Always light regardless of the in-app theme, matching the icon artwork.
  */
 class SplashActivity : ThemedActivity() {

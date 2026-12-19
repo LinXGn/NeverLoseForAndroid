@@ -197,7 +197,7 @@ fun QxBoxTheme(
     val context = LocalContext.current
 
     val colorScheme = remember(darkTheme, trueBlack) {
-        // Never Loser palette overrides the old Qx accent for every screen and dialog.
+        // Never Lose palette overrides the old Qx accent for every screen and dialog.
         val base = if (darkTheme) DefaultQxDarkColors else DefaultQxLightColors
 
         val contrastGuarded = base.copy(

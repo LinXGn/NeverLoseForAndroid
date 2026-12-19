@@ -51,7 +51,7 @@ import androidx.compose.ui.unit.sp
 import io.nekohasekai.sagernet.R
 import java.util.Locale
 
-/** iOS / Quantumult X style palette, shared by every Never Loser screen. */
+/** iOS / Quantumult X style palette, shared by every Never Lose screen. */
 data class QxPalette(
     val background: Color,
     val card: Color,

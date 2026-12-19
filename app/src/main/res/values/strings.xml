@@ -752,8 +752,8 @@ Please grant this permission in System Settings."</string>
     <string name="hide_weather_city">Hide city name</string>
     <string name="hide_weather_city_summary">Hide the city location in weather info</string>
     <string name="traffic_title">Traffic</string>
-    <string name="tools_summary">Magic box assistance from Never Loser.</string>
-    <string name="logcat_summary">Never Loser diary for today.</string>
+    <string name="tools_summary">Magic box assistance from Never Lose.</string>
+    <string name="logcat_summary">Never Lose diary for today.</string>
     <string name="about_summary">The secret behind this app.</string>
     <string name="st_status_testing">Testing...</string>
     <string name="st_status_waiting">Waiting...</string>
@@ -869,7 +869,7 @@ Please grant this permission in System Settings."</string>
 
     <!-- neverlose -->
     <string name="nl_qx_ui">"Appearance"</string>
-    <string name="nl_qx_ui_summary">"Let's dress up Never Loser to make her even cuter!"</string>
+    <string name="nl_qx_ui_summary">"Let's dress up Never Lose to make her even cuter!"</string>
     <string name="nl_name_title">App Name</string>
     <string name="nl_version_name_title">Version Name</string>
     <string name="nl_version_code_title">Version Code</string>
@@ -877,8 +877,8 @@ Please grant this permission in System Settings."</string>
     <string name="nl_qxbox_author_title">Author</string>
     <string name="nl_author_summary" translatable="false">Nari</string>
     <string name="nl_build_date_title">Build Date</string>
-    <string name="nl_about_qx_title">About Never Loser</string>
-    <string name="nl_about_qx_summary">Never Lose For Android is a sing-box based network tool for Android. The interface is modeled on Quantumult X. The internal name is Never Loser.</string>
+    <string name="nl_about_qx_title">About Never Lose</string>
+    <string name="nl_about_qx_summary">Never Lose For Android is a sing-box based network tool for Android. The interface is modeled on Quantumult X. The internal name is Never Lose.</string>
     <string name="nl_about_version_title">About app</string>
     <string name="nl_about_version_summary">Tap here or arrow icon to know more about the app.</string>
     <string name="nl_banner_title">master</string>
@@ -901,7 +901,7 @@ you need."</string>
     <string name="nl_general_settings_title">General settings</string>
     <string name="nl_maintainer_title">This app is under maintenance</string>
     <string name="nl_maintainer_summary">Nari</string>
-    <string name="nl_splash_title">Never Loser</string>
+    <string name="nl_splash_title">Never Lose</string>
     <string name="nl_splash_summary">Never Lose For Android</string>
     <string name="nl_theme_settings_title">Theme settings</string>
     <string name="nl_theme_settings_summary">Choose the accent color yourself</string>
@@ -924,8 +924,8 @@ you need."</string>
     <string name="nl_qx_height_summary">158 cm</string>
 
     <string name="nl_nekobox">NekoBox</string>
-    <string name="nl_qxbox">Never Loser</string>
-    <string name="nl_hatsune">Never Loser</string>
+    <string name="nl_qxbox">Never Lose</string>
+    <string name="nl_hatsune">Never Lose</string>
     <string name="nl_hsskyboy">Never Lose (NPCN)</string>
     <string name="nl_big_thanks">Big thanks</string>
 
@@ -934,7 +934,7 @@ you need."</string>
     <string name="nl_next">Next</string>
     <string name="nl_start">Start</string>
     <string name="nl_welcome_title">Welcome to</string>
-    <string name="nl_welcome_summary_1">"Never Loser,
+    <string name="nl_welcome_summary_1">"Never Lose,
 A sing-box client for Android."</string>
     <string name="nl_welcome_summary_2">Sing-box client for Android with a Quantumult X style interface.</string>
     <string name="nl_welcome_summary_3">Made with Heart, Kotlin, Java code and more.</string>
@@ -959,9 +959,9 @@ A sing-box client for Android."</string>
     <string name="blur_bottom_alpha_title">Liquid Glass Opacity (%)</string>
     <string name="banner_settings_character_title">Settings Banner Character</string>
     <string name="home_banner_title">Home &amp; Drawer Banner Theme</string>
-    <string name="home_banner_summary">Customize the Never Loser banner displayed on Home &amp; Navigation Drawer</string>
+    <string name="home_banner_summary">Customize the Never Lose banner displayed on Home &amp; Navigation Drawer</string>
     <string name="pref_banner_random_title">Randomize Banner on Launch</string>
-    <string name="pref_banner_random_summary">Show a different curated Never Loser illustration each launch</string>
+    <string name="pref_banner_random_summary">Show a different curated Never Lose illustration each launch</string>
     <string name="banner_theme_home">Classic Home (晴空星語)</string>
     <string name="banner_theme_stage">Stage Live (霓虹盛典)</string>
     <string name="banner_theme_wardrobe">Wardrobe (幻彩衣櫥)</string>
@@ -972,7 +972,7 @@ A sing-box client for Android."</string>
     <string name="banner_theme_miracle">Miracle Voice (奇蹟之音)</string>
     <string name="banner_theme_splash">Splash Voyage (迎賓啟航)</string>
     <string name="banner_theme_lakeside">Lakeside Serenade (湖畔清音)</string>
-    <string name="banner_theme_iconic">Iconic 39 (標誌Never Loser)</string>
+    <string name="banner_theme_iconic">Iconic 39 (標誌Never Lose)</string>
     <string name="banner_theme_random">Random on Launch (每次隨機)</string>
     <string name="sub_kicker">SUBSCRIPTIONS</string>
     <string name="sub_summary_count">%1$d subscriptions</string>
@@ -1002,8 +1002,8 @@ A sing-box client for Android."</string>
     <string name="snell_obfs_host">Obfs Host</string>
     <string name="snell_mode">Mode</string>
     <string name="snell_options">Options</string>
-    <!-- Never Loser / Quantumult X style home -->
-    <string name="qx_internal_name">Never Loser</string>
+    <!-- Never Lose / Quantumult X style home -->
+    <string name="qx_internal_name">Never Lose</string>
     <string name="qx_home_subtitle">Never Lose For Android</string>
     <string name="qx_status_connected">Connected</string>
     <string name="qx_status_connecting">Connecting...</string>
@@ -1068,8 +1068,8 @@ A sing-box client for Android."</string>
     <string name="qx_used_traffic">Used %1$s / %2$s</string>
     <string name="qx_updated_at">Updated %1$s</string>
     <string name="qx_main_dns">DNS</string>
-    <string name="qx_about_desc">Never Lose For Android is a sing-box based network tool. The interface follows the Quantumult X layout. Internal name: Never Loser.</string>
-    <string name="qx_version_format">Never Loser %1$s</string>
+    <string name="qx_about_desc">Never Lose For Android is a sing-box based network tool. The interface follows the Quantumult X layout. Internal name: Never Lose.</string>
+    <string name="qx_version_format">Never Lose %1$s</string>
     <string name="qx_license">License</string>
     <string name="qx_source">Source code</string>
     <string name="qx_unknown">Unknown</string>

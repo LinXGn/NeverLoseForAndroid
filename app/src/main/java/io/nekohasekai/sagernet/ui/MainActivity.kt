@@ -74,7 +74,7 @@ class MainActivity : ThemedActivity(),
 
     lateinit var binding: LayoutMainBinding
 
-    /** Runtime state for the Quantumult X style home screen (Never Loser). */
+    /** Runtime state for the Quantumult X style home screen (Never Lose). */
     val qxRuntime = MutableStateFlow(QxRuntimeState())
     private val qxNavVisible = MutableStateFlow(false)
     private val qxNavSelected = MutableStateFlow(0)

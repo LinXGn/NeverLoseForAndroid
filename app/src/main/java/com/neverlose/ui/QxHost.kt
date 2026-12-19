@@ -16,7 +16,7 @@ import androidx.core.view.WindowCompat
 import androidx.fragment.app.Fragment
 import com.google.android.material.bottomsheet.BottomSheetDialog
 
-/** Applies the Never Loser Material3 color scheme to a composable subtree. */
+/** Applies the Never Lose Material3 color scheme to a composable subtree. */
 @Composable
 fun NeverLoseTheme(content: @Composable () -> Unit) {
     val palette = rememberQxPalette()
