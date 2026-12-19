@@ -11,6 +11,13 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.neverlose.ui.QxRouteSettingsScreen
+import com.neverlose.ui.RouteFormCallbacks
+import com.neverlose.ui.RouteFormState
+import com.neverlose.ui.setQxContent
 import androidx.core.view.ViewCompat
 import androidx.preference.EditTextPreference
 import androidx.preference.Preference
@@ -41,6 +48,7 @@ import io.nekohasekai.sagernet.widget.OutboundPreference
 import kotlinx.parcelize.Parcelize
 import moe.matsuri.nb4a.ui.EditConfigPreference
 import io.nekohasekai.sagernet.ui.bottomsheet.RouteSettingsMenuBottomSheet
+import io.nekohasekai.sagernet.ui.profile.ConfigEditActivity
 import io.nekohasekai.sagernet.ui.toolbar.RouteSettingsMenuController
 
 @Suppress("UNCHECKED_CAST")
@@ -51,6 +59,7 @@ class RouteSettingsActivity(
     RouteSettingsMenuBottomSheet.OnOptionClickListener {
 
     private lateinit var menuController: RouteSettingsMenuController
+    private var form by mutableStateOf(RouteFormState())
 
     fun init(packageName: String?) {
         RuleEntity().apply {
@@ -126,6 +135,7 @@ class RouteSettingsActivity(
 
     override fun onResume() {
         super.onResume()
+        form = syncForm()
 
         if (::editConfigPreference.isInitialized) {
             editConfigPreference.notifyChanged()
@@ -158,7 +168,7 @@ class RouteSettingsActivity(
     val selectAppList = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
-        apps.postUpdate()
+        form = syncForm()
     }
 
     lateinit var outbound: OutboundPreference
@@ -232,49 +242,99 @@ class RouteSettingsActivity(
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        val toolbar = findViewById<Toolbar>(R.id.toolbar)
-        val collapsingToolbar = findViewById<CollapsingToolbarLayout>(R.id.collapsing_toolbar)
-        collapsingToolbar.title = getString(R.string.cag_route)
-
-        toolbar.setNavigationIcon(R.drawable.ic_navigation_close)
-        toolbar.setNavigationOnClickListener {
-            finish()
+        setQxContent {
+            QxRouteSettingsScreen(
+                form = form,
+                callbacks = RouteFormCallbacks(
+                    onBack = { onBackPressed() },
+                    onNameChange = { form = form.copy(name = it); DataStore.routeName = it },
+                    onDomainChange = { form = form.copy(domain = it); DataStore.routeDomain = it },
+                    onIpChange = { form = form.copy(ip = it); DataStore.routeIP = it },
+                    onPortChange = { form = form.copy(port = it); DataStore.routePort = it },
+                    onSourcePortChange = { form = form.copy(sourcePort = it); DataStore.routeSourcePort = it },
+                    onNetworkChange = { form = form.copy(network = it); DataStore.routeNetwork = it },
+                    onSourceChange = { form = form.copy(source = it); DataStore.routeSource = it },
+                    onProtocolChange = { form = form.copy(protocol = it); DataStore.routeProtocol = it },
+                    onOpenConfig = { startActivity(Intent(this@RouteSettingsActivity, ConfigEditActivity::class.java)) },
+                    onOpenApps = { selectAppList.launch(Intent(this@RouteSettingsActivity, AppListActivity::class.java)) },
+                    onSelectOutbound = { value ->
+                        form = form.copy(outbound = value)
+                        if (value == 3) {
+                            selectProfileForAdd.launch(Intent(this@RouteSettingsActivity, ProfileSelectActivity::class.java))
+                        } else {
+                            DataStore.routeOutbound = value
+                        }
+                    },
+                    onSave = { runOnDefaultDispatcher { saveAndExit() } },
+                    onDelete = { confirmDelete() },
+                ),
+            )
         }
-
-        menuController = RouteSettingsMenuController(
-            toolbar = toolbar,
-            fragmentManager = supportFragmentManager,
-            listener = this
-        )
 
         if (savedInstanceState == null) {
             val editingId = intent.getLongExtra(EXTRA_ROUTE_ID, 0L)
             DataStore.editingId = editingId
             runOnDefaultDispatcher {
                 if (editingId == 0L) {
+                    onMainDispatcher { form = syncForm() }
                     init(intent.getStringExtra(EXTRA_PACKAGE_NAME))
                 } else {
                     val ruleEntity = SagerDatabase.rulesDao.getById(editingId)
                     if (ruleEntity == null) {
-                        onMainDispatcher {
-                            finish()
-                        }
+                        onMainDispatcher { finish() }
                         return@runOnDefaultDispatcher
                     }
                     ruleEntity.init()
+                    onMainDispatcher { form = syncForm() }
                 }
-
                 onMainDispatcher {
-                    supportFragmentManager.beginTransaction()
-                        .replace(R.id.settings, MyPreferenceFragmentCompat())
-                        .commit()
-
+                    form = syncForm()
                     DataStore.dirty = false
                     DataStore.profileCacheStore.registerChangeListener(this@RouteSettingsActivity)
                 }
             }
         }
+    }
+
+    private fun syncForm(): RouteFormState {
+        val appsCount = DataStore.routePackages.split("\n").count { it.isNotBlank() }
+        val configLines = DataStore.serverConfig.split("\n").count { it.isNotBlank() }
+        val nodeName = if (DataStore.routeOutboundRule != 0L) {
+            SagerDatabase.proxyDao.getById(DataStore.routeOutboundRule)?.displayName() ?: ""
+        } else ""
+        return RouteFormState(
+            name = DataStore.routeName,
+            configSummary = if (configLines == 0) "未设置" else "$configLines 行",
+            appsSummary = if (appsCount == 0) "未设置" else "$appsCount 个应用",
+            domain = DataStore.routeDomain,
+            ip = DataStore.routeIP,
+            port = DataStore.routePort,
+            sourcePort = DataStore.routeSourcePort,
+            network = DataStore.routeNetwork,
+            source = DataStore.routeSource,
+            protocol = DataStore.routeProtocol,
+            outbound = DataStore.routeOutbound,
+            nodeName = nodeName,
+        )
+    }
+
+    private fun confirmDelete() {
+        if (DataStore.editingId == 0L) {
+            finish()
+            return
+        }
+        MaterialAlertDialogBuilder(this@RouteSettingsActivity)
+            .setTitle("删除路由")
+            .setMessage("确定删除这条路由规则？")
+            .setPositiveButton("删除") { _, _ ->
+                val id = DataStore.editingId
+                runOnDefaultDispatcher {
+                    ProfileManager.deleteRule(id)
+                    onMainDispatcher { finish() }
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     suspend fun saveAndExit() {
@@ -308,10 +368,11 @@ class RouteSettingsActivity(
 
     }
 
-    val child by lazy { supportFragmentManager.findFragmentById(R.id.settings) as MyPreferenceFragmentCompat }
-
     override fun onOptionClicked(viewId: Int) {
-        child.handleOptionClick(viewId)
+        when (viewId) {
+            R.id.action_apply -> runOnDefaultDispatcher { saveAndExit() }
+            R.id.action_delete -> confirmDelete()
+        }
     }
 
     override fun onBackPressed() {
