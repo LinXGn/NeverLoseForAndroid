@@ -1,50 +1,27 @@
 package com.neverlose.legacy.ui.page.tools
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import io.nekohasekai.sagernet.R
-import com.neverlose.legacy.ui.component.QxHeroGlassPill
-import com.neverlose.legacy.ui.component.QxSegmentedTabs
-import com.neverlose.legacy.ui.component.QxSettingIconBadge
-import com.neverlose.legacy.ui.component.QxSoftCard
-import com.neverlose.legacy.ui.component.QxSoftPanelHero
-import com.neverlose.legacy.ui.theme.qxContrastColor
+import androidx.compose.ui.unit.sp
+import com.neverlose.ui.QxCard
+import com.neverlose.ui.rememberQxPalette
 
 @Immutable
 data class HostCheckerUiState(
@@ -68,202 +45,82 @@ fun HostCheckerScreen(
     onClearLogs: () -> Unit,
     onBack: () -> Unit,
 ) {
-    val primary = MaterialTheme.colorScheme.primary
-    val onPrimaryContrast = remember(primary) { qxContrastColor(primary) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
-    ) {
-        QxSoftPanelHero(
-            kicker = stringResource(R.string.tools_network),
-            title = stringResource(R.string.hostchecker_title),
-            subtitle = stringResource(R.string.hostchecker_summay),
-            navigationIconRes = R.drawable.baseline_arrow_back_24,
-            onOpenMenu = onBack,
-            pills = { heroPalette ->
-                QxHeroGlassPill(
-                    text = state.selectedMethod,
-                    heroPalette = heroPalette,
-                )
-                QxHeroGlassPill(
-                    text = stringResource(
-                        if (state.isDirect) R.string.hostchecker_mode_direct else R.string.hostchecker_mode_proxy
-                    ),
-                    heroPalette = heroPalette,
-                )
-            },
-        )
-
-        Surface(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .offset(y = (-20).dp),
-            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-            color = MaterialTheme.colorScheme.background,
-        ) {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .navigationBarsPadding(),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+    val palette = rememberQxPalette()
+    QxToolFrame(title = "主机体检", palette = palette, onBack = onBack) {
+        QxCard(palette = palette) {
+            Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                item {
-                    QxSoftCard(shape = RoundedCornerShape(24.dp)) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                QxSettingIconBadge(iconRes = R.drawable.ic_baseline_security_24)
-                                Text(
-                                    text = stringResource(R.string.hostchecker_mode),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                            }
-
-                            QxSegmentedTabs(
-                                tabs = listOf(
-                                    stringResource(R.string.hostchecker_mode_direct),
-                                    stringResource(R.string.hostchecker_mode_proxy),
-                                ),
-                                selectedIndex = if (state.isDirect) 0 else 1,
-                                onSelectTab = { idx -> onSelectDirect(idx == 0) },
-                            )
-
-                            OutlinedTextField(
-                                value = state.host,
-                                onValueChange = onHostChange,
-                                singleLine = true,
-                                enabled = !state.isChecking,
-                                label = { Text(stringResource(R.string.hostchecker_hint_url)) },
-                                shape = RoundedCornerShape(16.dp),
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-
-                            if (!state.isDirect) {
-                                OutlinedTextField(
-                                    value = state.proxy,
-                                    onValueChange = onProxyChange,
-                                    singleLine = true,
-                                    enabled = !state.isChecking,
-                                    label = { Text(stringResource(R.string.hostchecker_hint_ip)) },
-                                    shape = RoundedCornerShape(16.dp),
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                            }
-
-                            Text(
-                                text = stringResource(R.string.hostchecker_method),
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .horizontalScroll(rememberScrollState()),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                state.methods.forEach { method ->
-                                    FilterChip(
-                                        selected = method == state.selectedMethod,
-                                        onClick = { onSelectMethod(method) },
-                                        label = { Text(method, fontWeight = FontWeight.SemiBold) },
-                                        colors = FilterChipDefaults.filterChipColors(
-                                            selectedContainerColor = primary,
-                                            selectedLabelColor = onPrimaryContrast,
-                                        ),
-                                    )
-                                }
-                            }
-
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            ) {
-                                Button(
-                                    onClick = onCheck,
-                                    enabled = !state.isChecking,
-                                    modifier = Modifier.weight(1f),
-                                    shape = CircleShape,
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = primary,
-                                        contentColor = onPrimaryContrast,
-                                    ),
-                                ) {
-                                    if (state.isChecking) {
-                                        CircularProgressIndicator(
-                                            modifier = Modifier.size(18.dp),
-                                            strokeWidth = 2.dp,
-                                            color = onPrimaryContrast,
-                                        )
-                                        Spacer(Modifier.width(8.dp))
-                                    }
-                                    Text(
-                                        text = stringResource(R.string.hostchecker_check),
-                                        fontWeight = FontWeight.Bold,
-                                    )
-                                }
-
-                                OutlinedButton(
-                                    onClick = onClearLogs,
-                                    enabled = state.logs.isNotEmpty() && !state.isChecking,
-                                    shape = CircleShape,
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.clear_profiles),
-                                        fontWeight = FontWeight.SemiBold,
-                                    )
-                                }
+                QxToolField("主机", state.host, palette, onHostChange)
+                QxToolField("代理（可选）", state.proxy, palette, onProxyChange)
+                Text("连接方式", color = palette.secondaryLabel, fontSize = 12.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    CheckChip("直连", state.isDirect, palette) { onSelectDirect(true) }
+                    CheckChip("代理", !state.isDirect, palette) { onSelectDirect(false) }
+                }
+                if (state.methods.isNotEmpty()) {
+                    Text("请求方式", color = palette.secondaryLabel, fontSize = 12.sp)
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items(state.methods) { method ->
+                            CheckChip(method, method == state.selectedMethod, palette) {
+                                onSelectMethod(method)
                             }
                         }
                     }
                 }
-
-                item {
-                    QxSoftCard(shape = RoundedCornerShape(24.dp)) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Text(
-                                text = stringResource(R.string.hostchecker_output),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                            )
-                            if (state.logs.isEmpty()) {
-                                Text(
-                                    text = "—",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            } else {
-                                SelectionContainer {
-                                    Text(
-                                        text = state.logs.joinToString("\n"),
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            fontFamily = FontFamily.Monospace,
-                                        ),
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                    )
-                                }
-                            }
-                        }
-                    }
+                QxToolButton(
+                    text = "开始体检",
+                    palette = palette,
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = state.host.isNotBlank(),
+                    loading = state.isChecking,
+                    onClick = onCheck,
+                )
+            }
+        }
+        QxCard(palette = palette) {
+            Column(modifier = Modifier.padding(14.dp)) {
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Text(
+                        text = "日志",
+                        color = palette.label,
+                        fontSize = 15.sp,
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        text = "清空",
+                        color = palette.accent,
+                        fontSize = 13.sp,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable { onClearLogs() }
+                            .padding(4.dp),
+                    )
                 }
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = state.logs.ifEmpty { listOf("—") }.joinToString("\n"),
+                    color = if (state.logs.isEmpty()) palette.secondaryLabel else palette.label,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                )
             }
         }
     }
+}
+
+@Composable
+private fun CheckChip(label: String, selected: Boolean, palette: com.neverlose.ui.QxPalette, onClick: () -> Unit) {
+    Text(
+        text = label,
+        color = if (selected) Color.White else palette.label,
+        fontSize = 12.sp,
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(if (selected) palette.accent else palette.background)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+    )
 }

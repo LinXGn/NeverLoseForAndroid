@@ -1,53 +1,25 @@
 package com.neverlose.legacy.ui.page.tools
 
-import androidx.annotation.DrawableRes
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import io.nekohasekai.sagernet.R
-import com.neverlose.legacy.ui.component.QxHeroGlassPill
-import com.neverlose.legacy.ui.component.QxSettingIconBadge
-import com.neverlose.legacy.ui.component.QxSoftCard
-import com.neverlose.legacy.ui.component.QxSoftPanelHero
-import com.neverlose.legacy.ui.theme.qxContrastColor
+import androidx.compose.ui.unit.sp
+import com.neverlose.ui.QxCard
+import com.neverlose.ui.QxPalette
+import com.neverlose.ui.rememberQxPalette
 import java.util.Locale
 
 @Immutable
@@ -71,233 +43,85 @@ fun SpeedTestScreen(
     onTestJitter: () -> Unit,
     onBack: () -> Unit,
 ) {
-    val primary = MaterialTheme.colorScheme.primary
-    val onPrimaryContrast = remember(primary) { qxContrastColor(primary) }
-    val errorBg = MaterialTheme.colorScheme.error
-    val onErrorContrast = remember(errorBg) { qxContrastColor(errorBg) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
-    ) {
-        QxSoftPanelHero(
-            kicker = stringResource(R.string.tools_network),
-            title = stringResource(R.string.speedtest),
-            subtitle = stringResource(R.string.summary_speed_test),
-            navigationIconRes = R.drawable.baseline_arrow_back_24,
-            onOpenMenu = onBack,
-            pills = { heroPalette ->
-                QxHeroGlassPill(
-                    text = String.format(Locale.US, "%.1f Mbps", state.liveMbps),
-                    heroPalette = heroPalette,
-                )
-            },
-        )
-
-        Surface(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .offset(y = (-20).dp),
-            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-            color = MaterialTheme.colorScheme.background,
-        ) {
-            LazyColumn(
+    val palette = rememberQxPalette()
+    QxToolFrame(title = "网速测试", palette = palette, onBack = onBack) {
+        QxCard(palette = palette) {
+            Column(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .navigationBarsPadding(),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                item {
-                    QxSoftCard(shape = RoundedCornerShape(24.dp)) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(18.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(14.dp),
-                        ) {
-                            SpeedGauge(speedMbps = state.liveMbps)
-
-                            Button(
-                                onClick = if (state.isRunning) onStop else onStartFull,
-                                shape = CircleShape,
-                                modifier = Modifier.fillMaxWidth(),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = if (state.isRunning) errorBg else primary,
-                                    contentColor = if (state.isRunning) onErrorContrast else onPrimaryContrast,
-                                ),
-                            ) {
-                                Text(
-                                    text = stringResource(if (state.isRunning) R.string.stop else R.string.start),
-                                    fontWeight = FontWeight.Bold,
-                                )
-                            }
-                        }
-                    }
+                Text("实时速度", color = palette.secondaryLabel, fontSize = 12.sp)
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(
+                        text = String.format(Locale.US, "%.1f", state.liveMbps),
+                        color = palette.label,
+                        fontSize = 36.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        text = " Mbps",
+                        color = palette.secondaryLabel,
+                        fontSize = 14.sp,
+                        modifier = Modifier.padding(bottom = 6.dp),
+                    )
                 }
-
-                item {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        SpeedMetricCard(
-                            title = "Ping",
-                            value = state.pingText,
-                            iconRes = R.drawable.ic_baseline_speed_24,
-                            enabled = !state.isRunning,
-                            onClick = onTestPing,
-                            modifier = Modifier.weight(1f),
-                        )
-                        SpeedMetricCard(
-                            title = "Jitter",
-                            value = state.jitterText,
-                            iconRes = R.drawable.ic_baseline_shutter_speed_24,
-                            enabled = !state.isRunning,
-                            onClick = onTestJitter,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-
-                item {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        SpeedMetricCard(
-                            title = stringResource(R.string.st_download),
-                            value = state.downloadText,
-                            iconRes = R.drawable.ic_cloud_download,
-                            enabled = !state.isRunning,
-                            onClick = onTestDownload,
-                            modifier = Modifier.weight(1f),
-                        )
-                        SpeedMetricCard(
-                            title = stringResource(R.string.st_upload),
-                            value = state.uploadText,
-                            iconRes = R.drawable.ic_file_file_upload,
-                            enabled = !state.isRunning,
-                            onClick = onTestUpload,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun SpeedGauge(speedMbps: Float) {
-    val maxScale = remember(speedMbps) {
-        when {
-            speedMbps > 500f -> 1000f
-            speedMbps > 200f -> 500f
-            speedMbps > 100f -> 200f
-            else -> 100f
-        }
-    }
-    val targetFraction = (speedMbps / maxScale).coerceIn(0f, 1f)
-    val animatedFraction by animateFloatAsState(
-        targetValue = targetFraction,
-        animationSpec = spring(stiffness = Spring.StiffnessLow),
-        label = "SpeedGaugeSweep",
-    )
-
-    val trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
-    val activeColor = MaterialTheme.colorScheme.primary
-
-    Box(
-        modifier = Modifier.size(210.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Canvas(modifier = Modifier.fillMaxSize().padding(14.dp)) {
-            val strokeWidth = 18.dp.toPx()
-            val arcSize = Size(size.width - strokeWidth, size.height - strokeWidth)
-            val topLeft = Offset(strokeWidth / 2f, strokeWidth / 2f)
-
-            drawArc(
-                color = trackColor,
-                startAngle = 135f,
-                sweepAngle = 270f,
-                useCenter = false,
-                topLeft = topLeft,
-                size = arcSize,
-                style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
-            )
-
-            drawArc(
-                color = activeColor,
-                startAngle = 135f,
-                sweepAngle = 270f * animatedFraction,
-                useCenter = false,
-                topLeft = topLeft,
-                size = arcSize,
-                style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
-            )
-        }
-
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = String.format(Locale.US, "%.2f", speedMbps),
-                style = MaterialTheme.typography.headlineMedium.copy(fontFamily = FontFamily.Monospace),
-                fontWeight = FontWeight.ExtraBold,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-                text = "Mbps · 0–${maxScale.toInt()}",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
-
-@Composable
-private fun SpeedMetricCard(
-    title: String,
-    value: String,
-    @DrawableRes iconRes: Int,
-    enabled: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    QxSoftCard(
-        onClick = if (enabled) onClick else null,
-        shape = RoundedCornerShape(22.dp),
-        modifier = modifier,
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                QxSettingIconBadge(iconRes = iconRes, enabled = enabled)
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                Spacer(Modifier.height(10.dp))
+                QxToolButton(
+                    text = if (state.isRunning) "停止测试" else "开始测速",
+                    palette = palette,
+                    modifier = Modifier.fillMaxWidth(),
+                    loading = state.isRunning,
+                    onClick = { if (state.isRunning) onStop() else onStartFull() },
                 )
             }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            SpeedMetric("下载", state.downloadText, palette, Modifier.weight(1f))
+            SpeedMetric("上传", state.uploadText, palette, Modifier.weight(1f))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            SpeedMetric("延迟", state.pingText, palette, Modifier.weight(1f))
+            SpeedMetric("抖动", state.jitterText, palette, Modifier.weight(1f))
+        }
+        QxCard(palette = palette) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                listOf(
+                    "下载" to onTestDownload,
+                    "上传" to onTestUpload,
+                    "延迟" to onTestPing,
+                    "抖动" to onTestJitter,
+                ).forEach { (label, action) ->
+                    OutlinedButton(
+                        onClick = action,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(12.dp),
+                    ) {
+                        Text(label, fontSize = 12.sp)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SpeedMetric(title: String, value: String, palette: QxPalette, modifier: Modifier) {
+    QxCard(palette = palette, modifier = modifier) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            Text(title, color = palette.secondaryLabel, fontSize = 11.sp)
+            Spacer(Modifier.height(4.dp))
             Text(
-                text = value,
-                style = MaterialTheme.typography.bodySmall,
+                text = value.ifBlank { "--" },
+                color = if (value.isBlank()) palette.secondaryLabel else palette.label,
+                fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
             )
         }
     }
