@@ -98,6 +98,24 @@ abstract class ThemedActivity : AppCompatActivity {
         }, true)
 
         uiMode = resources.configuration.uiMode
+        run {
+            val night = (uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+                android.content.res.Configuration.UI_MODE_NIGHT_YES
+            val controller = androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
+            controller.isAppearanceLightStatusBars = !night
+            controller.isAppearanceLightNavigationBars = !night
+            findViewById<androidx.appcompat.widget.Toolbar>(R.id.toolbar)?.let { tb ->
+                val tv = android.util.TypedValue()
+                theme.resolveAttribute(com.google.android.material.R.attr.colorOnSurface, tv, true)
+                val c = when {
+                    tv.resourceId != 0 -> getColor(tv.resourceId)
+                    tv.data != 0 -> tv.data
+                    else -> if (night) android.graphics.Color.WHITE else android.graphics.Color.BLACK
+                }
+                tb.navigationIcon?.setTint(c)
+                tb.overflowIcon?.setTint(c)
+            }
+        }
 
         val dpi = DataStore.dpiValue
         if (dpi > 0) {
