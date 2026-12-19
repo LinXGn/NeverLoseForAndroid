@@ -1,0 +1,27 @@
+*.iml
+.gradle
+.kotlin
+.idea
+.vscode
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+/app/libs/
+/app/src/main/assets/sing-box
+/service_account_credentials.json
+jniLibs/
+/library/libcore_build/
+.idea/deploymentTargetDropDown.xml
+/nkmr
+release.keystore
+build.bat
+# build artifacts
+jni/*/libgojni.so
+libcore.aar
+app/libs/*.aar
+*.log
+*.apk
+*.aab
