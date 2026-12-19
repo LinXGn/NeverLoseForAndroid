@@ -51,7 +51,7 @@ import top.nkbe.mikubox.ui.viewmodel.ProfilesViewModel
 fun QxNodesScreen(
     viewModel: ProfilesViewModel,
     callbacks: ProfilesScreenCallbacks,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)? = null,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val palette = rememberQxPalette()
@@ -86,7 +86,7 @@ fun QxNodesScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .navigationBarsPadding(),
-            contentPadding = PaddingValues(bottom = 24.dp),
+            contentPadding = PaddingValues(bottom = 104.dp),
         ) {
             item(key = "groups") {
                 LazyRow(

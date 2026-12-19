@@ -260,12 +260,7 @@ class ConfigurationFragment @JvmOverloads constructor(
                                 .showBlur()
                         },
                     ),
-                    onBack = {
-                        (activity as? MainActivity)?.displayFragmentWithId(
-                            R.id.nav_qx_home,
-                            reverseAnim = true,
-                        )
-                    },
+                    onBack = null,
                 )
             }
         }

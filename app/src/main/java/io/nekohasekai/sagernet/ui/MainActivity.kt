@@ -16,6 +16,8 @@ import android.graphics.Typeface
 import android.text.TextPaint
 import android.text.style.TypefaceSpan
 import android.view.MenuItem
+import android.view.Gravity
+import android.view.ViewGroup
 import android.os.RemoteException
 import android.view.KeyEvent
 import android.view.View
@@ -29,6 +31,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.drawerlayout.widget.DrawerLayout
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.preference.PreferenceDataStore
 import com.airbnb.lottie.LottieAnimationView
 import com.bumptech.glide.Glide
@@ -77,6 +82,7 @@ import top.nkbe.mikubox.ui.component.clearDefaultSheetBackground
 import top.nkbe.mikubox.ui.component.mikuComposeView
 import top.nkbe.mikubox.ui.page.sheets.MikuNavigationSheetContent
 import com.neverlose.ui.QxHomeFragment
+import com.neverlose.ui.QxFloatingNav
 import com.neverlose.ui.QxRuntimeState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -93,6 +99,8 @@ class MainActivity : ThemedActivity(),
 
     /** Runtime state for the Quantumult X style home screen (Never Loser). */
     val qxRuntime = MutableStateFlow(QxRuntimeState())
+    private val qxNavVisible = MutableStateFlow(false)
+    private val qxNavSelected = MutableStateFlow(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -151,6 +159,7 @@ class MainActivity : ThemedActivity(),
         setContentView(binding.root)
         
         setupNavigationView()
+        setupQxFloatingNav()
         
         updateDrawerLockMode()
 
@@ -366,6 +375,25 @@ class MainActivity : ThemedActivity(),
         if (id != null) {
             binding.navView.setCheckedItem(id)
         }
+        when (fragment) {
+            is QxHomeFragment -> {
+                qxNavSelected.value = 0
+                qxNavVisible.value = true
+            }
+            is ConfigurationFragment -> {
+                qxNavSelected.value = 1
+                qxNavVisible.value = !fragment.select
+            }
+            is ToolsFragment -> {
+                qxNavSelected.value = 2
+                qxNavVisible.value = true
+            }
+            is SettingsFragment -> {
+                qxNavSelected.value = 3
+                qxNavVisible.value = true
+            }
+            else -> qxNavVisible.value = false
+        }
     }
 
     fun displayFragmentWithId(@IdRes id: Int, reverseAnim: Boolean = false): Boolean {
@@ -382,6 +410,29 @@ class MainActivity : ThemedActivity(),
             else -> return false
         }
         return true
+    }
+
+    private fun setupQxFloatingNav() {
+        val nav = mikuComposeView {
+            val visible by qxNavVisible.collectAsState()
+            val selected by qxNavSelected.collectAsState()
+            if (visible) {
+                QxFloatingNav(selectedIndex = selected) { index ->
+                    when (index) {
+                        0 -> displayFragmentWithId(R.id.nav_qx_home)
+                        1 -> displayFragmentWithId(R.id.nav_configuration)
+                        2 -> displayFragmentWithId(R.id.nav_tools)
+                        3 -> displayFragmentWithId(R.id.nav_settings)
+                    }
+                }
+            }
+        }
+        val lp = CoordinatorLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+        )
+        lp.gravity = Gravity.BOTTOM
+        binding.coordinator.addView(nav, lp)
     }
 
     override fun onResume() {

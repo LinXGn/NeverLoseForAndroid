@@ -73,35 +73,35 @@ fun rememberQxPalette(): QxPalette {
     return remember(dark) {
         if (dark) {
             QxPalette(
-                background = Color(0xFF000000),
-                card = Color(0xFF1C1C1E),
-                separator = Color(0xFF38383A),
-                label = Color(0xFFFFFFFF),
-                secondaryLabel = Color(0xFF98989F),
-                tertiaryLabel = Color(0xFF636366),
-                accent = Color(0xFF0A84FF),
-                teal = Color(0xFF40C4CE),
-                purple = Color(0xFF9B7BEF),
-                pink = Color(0xFFF06292),
-                green = Color(0xFF30D158),
-                orange = Color(0xFFFF9F0A),
-                red = Color(0xFFFF453A),
+                background = Color(0xFF0F1117),
+                card = Color(0xFF1B1E27),
+                separator = Color(0xFF2B2F3C),
+                label = Color(0xFFF1F3F9),
+                secondaryLabel = Color(0xFFA0A5B6),
+                tertiaryLabel = Color(0xFF60657A),
+                accent = Color(0xFF8FA0F2),
+                teal = Color(0xFF62C6D0),
+                purple = Color(0xFFA895F0),
+                pink = Color(0xFFEE8AA8),
+                green = Color(0xFF52D08A),
+                orange = Color(0xFFF0A95A),
+                red = Color(0xFFFF6B6B),
             )
         } else {
             QxPalette(
-                background = Color(0xFFF2F2F7),
+                background = Color(0xFFF3F4FA),
                 card = Color(0xFFFFFFFF),
-                separator = Color(0xFFE5E5EA),
-                label = Color(0xFF000000),
-                secondaryLabel = Color(0xFF8E8E93),
-                tertiaryLabel = Color(0xFFC7C7CC),
-                accent = Color(0xFF007AFF),
-                teal = Color(0xFF2DB7C4),
-                purple = Color(0xFF7E57C2),
-                pink = Color(0xFFEC407A),
-                green = Color(0xFF34C759),
-                orange = Color(0xFFFF9500),
-                red = Color(0xFFFF3B30),
+                separator = Color(0xFFE4E6F0),
+                label = Color(0xFF1B1D26),
+                secondaryLabel = Color(0xFF7C8091),
+                tertiaryLabel = Color(0xFFB9BDCC),
+                accent = Color(0xFF4B5A94),
+                teal = Color(0xFF4FB3BF),
+                purple = Color(0xFF7E6BC4),
+                pink = Color(0xFFD9648C),
+                green = Color(0xFF3FBF77),
+                orange = Color(0xFFE8933A),
+                red = Color(0xFFE5484D),
             )
         }
     }
@@ -190,10 +190,51 @@ fun QxCard(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(palette.card),
         content = content,
     )
+}
+
+/** Pill shaped segmented control (iOS / Material 3 style), used on settings pages. */
+@Composable
+fun QxSegmented(
+    options: List<String>,
+    selectedIndex: Int,
+    palette: QxPalette,
+    modifier: Modifier = Modifier,
+    onSelect: (Int) -> Unit,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(50))
+            .background(palette.card)
+            .border(1.dp, palette.separator, RoundedCornerShape(50))
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        options.forEachIndexed { index, label ->
+            val selected = index == selectedIndex
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(50))
+                    .background(if (selected) palette.accent else Color.Transparent)
+                    .clickable { onSelect(index) }
+                    .padding(vertical = 10.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = label,
+                    color = if (selected) Color.White else palette.secondaryLabel,
+                    fontSize = 13.sp,
+                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                    maxLines = 1,
+                )
+            }
+        }
+    }
 }
 
 @Composable
@@ -432,52 +473,6 @@ fun QxInputDialog(
             }
         },
     )
-}
-
-data class QxDockItem(
-    val icon: Int,
-    val label: String,
-    val tint: Color,
-    val onClick: () -> Unit,
-)
-
-/** Quantumult X style bottom toolbar: white circular icon buttons floating on the page background. */
-@Composable
-fun QxBottomDock(palette: QxPalette, items: List<QxDockItem>) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .navigationBarsPadding()
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        items.forEach { item ->
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(horizontal = 4.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(46.dp)
-                        .clip(CircleShape)
-                        .background(palette.card)
-                        .border(0.5.dp, palette.separator, CircleShape)
-                        .clickable(onClick = item.onClick),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        painter = painterResource(id = item.icon),
-                        contentDescription = item.label,
-                        tint = item.tint,
-                        modifier = Modifier.size(22.dp),
-                    )
-                }
-            }
-        }
-    }
 }
 
 fun qxFormatSpeed(bytesPerSecond: Long): String {

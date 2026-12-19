@@ -155,33 +155,33 @@ val MikuShapes = Shapes(
 )
 
 private val DefaultMikuLightColors = lightColorScheme(
-    primary = Color(0xFF006B61),
+    primary = Color(0xFF4B5A94),
     onPrimary = Color.White,
-    primaryContainer = Color(0xFF9DF2E5),
-    onPrimaryContainer = Color(0xFF00201C),
-    secondary = Color(0xFF4A635F),
+    primaryContainer = Color(0xFFDDE2F7),
+    onPrimaryContainer = Color(0xFF131A33),
+    secondary = Color(0xFF5B6178),
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFCCE8E3),
-    onSecondaryContainer = Color(0xFF05201D),
-    surface = Color(0xFFF4FBF9),
-    onSurface = Color(0xFF161D1C),
-    surfaceVariant = Color(0xFFDAE5E2),
-    onSurfaceVariant = Color(0xFF3F4947),
+    secondaryContainer = Color(0xFFDFE3F2),
+    onSecondaryContainer = Color(0xFF1B1F2E),
+    surface = Color(0xFFF3F4FA),
+    onSurface = Color(0xFF1B1D26),
+    surfaceVariant = Color(0xFFE4E6F0),
+    onSurfaceVariant = Color(0xFF7C8091),
 )
 
 private val DefaultMikuDarkColors = darkColorScheme(
-    primary = Color(0xFF67D9C9),
-    onPrimary = Color(0xFF003731),
-    primaryContainer = Color(0xFF005048),
-    onPrimaryContainer = Color(0xFF9DF2E5),
-    secondary = Color(0xFFB1CCC7),
-    onSecondary = Color(0xFF1C3531),
-    secondaryContainer = Color(0xFF324B47),
-    onSecondaryContainer = Color(0xFFCCE8E3),
-    surface = Color(0xFF0E1514),
-    onSurface = Color(0xFFDDE4E2),
-    surfaceVariant = Color(0xFF3F4947),
-    onSurfaceVariant = Color(0xFFBEC9C6),
+    primary = Color(0xFF8FA0F2),
+    onPrimary = Color(0xFF141A33),
+    primaryContainer = Color(0xFF394672),
+    onPrimaryContainer = Color(0xFFDDE2FF),
+    secondary = Color(0xFF9DA3BC),
+    onSecondary = Color(0xFF1A1E2C),
+    secondaryContainer = Color(0xFF3A4058),
+    onSecondaryContainer = Color(0xFFDDE2F7),
+    surface = Color(0xFF0F1117),
+    onSurface = Color(0xFFF1F3F9),
+    surfaceVariant = Color(0xFF2B2F3C),
+    onSurfaceVariant = Color(0xFFA0A5B6),
 )
 
 /**
@@ -195,17 +195,10 @@ fun MikuBoxTheme(
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    val appTheme = remember { DataStore.appTheme }
 
-    val colorScheme = remember(context, darkTheme, trueBlack, appTheme) {
-        val base = if (appTheme == Theme.DYNAMIC && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        } else {
-            resolveColorSchemeFromHostTheme(
-                context = context,
-                fallback = if (darkTheme) DefaultMikuDarkColors else DefaultMikuLightColors,
-            )
-        }
+    val colorScheme = remember(darkTheme, trueBlack) {
+        // Never Loser palette overrides the old Miku accent for every screen and dialog.
+        val base = if (darkTheme) DefaultMikuDarkColors else DefaultMikuLightColors
 
         val contrastGuarded = base.copy(
             onPrimary = ensureReadableOn(base.onPrimary, base.primary),

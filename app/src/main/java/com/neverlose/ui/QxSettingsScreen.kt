@@ -52,7 +52,7 @@ private typealias QxInput = (String, String, (String) -> Unit) -> Unit
 fun QxSettingsScreen(
     viewModel: SettingsViewModel,
     callbacks: SettingsScreenCallbacks,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)? = null,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val palette = rememberQxPalette()
@@ -221,7 +221,7 @@ fun QxSettingsScreen(
 private fun QxSettingsPage(
     title: String,
     palette: QxPalette,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)?,
     content: LazyListScope.() -> Unit,
 ) {
     QxScaffold(title = title, palette = palette, onBack = onBack) {
@@ -229,7 +229,7 @@ private fun QxSettingsPage(
             modifier = Modifier
                 .fillMaxSize()
                 .navigationBarsPadding(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 104.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
             content = content,
         )
@@ -242,7 +242,7 @@ private fun QxSettingsRootPage(
     palette: QxPalette,
     serviceLabel: String,
     onOpenPage: (String) -> Unit,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)?,
 ) {
     QxSettingsPage(
         title = stringResource(R.string.qx_settings_title),
@@ -326,23 +326,22 @@ private fun QxGeneralPage(
         palette = palette,
         onBack = onBack,
     ) {
+        item(key = "service_mode") {
+            Column(modifier = Modifier.padding(horizontal = 2.dp)) {
+                QxSectionLabel(
+                    text = stringResource(R.string.qx_service_mode),
+                    palette = palette,
+                    modifier = Modifier.padding(start = 6.dp),
+                )
+                QxSegmented(
+                    options = serviceModes.map { it.first },
+                    selectedIndex = serviceModes.indexOfFirst { it.second == state.serviceMode },
+                    palette = palette,
+                ) { index -> callbacks.onSetServiceMode(serviceModes[index].second) }
+            }
+        }
         item(key = "general") {
             QxCard(palette = palette) {
-                QxRow(
-                    title = stringResource(R.string.qx_service_mode),
-                    value = labelOf(serviceModes, state.serviceMode),
-                    palette = palette,
-                    onClick = {
-                        choose(
-                            context.getString(R.string.qx_service_mode),
-                            serviceModes,
-                            state.serviceMode,
-                            callbacks.onSetServiceMode,
-                        )
-                    },
-                    trailing = { QxChevron(palette) },
-                )
-                QxDivider(palette)
                 QxRow(
                     title = stringResource(R.string.qx_tun_implementation),
                     value = labelOf(tunModes, state.tunImplementation.toString()),
@@ -856,6 +855,20 @@ private fun QxAppearancePage(
         palette = palette,
         onBack = onBack,
     ) {
+        item(key = "night_mode") {
+            Column(modifier = Modifier.padding(horizontal = 2.dp)) {
+                QxSectionLabel(
+                    text = stringResource(R.string.qx_night_theme),
+                    palette = palette,
+                    modifier = Modifier.padding(start = 6.dp),
+                )
+                QxSegmented(
+                    options = nightModes.map { it.first },
+                    selectedIndex = nightModes.indexOfFirst { it.second == state.nightTheme.toString() },
+                    palette = palette,
+                ) { index -> callbacks.onSetNightTheme(nightModes[index].second.toInt()) }
+            }
+        }
         item(key = "appearance") {
             QxCard(palette = palette) {
                 QxRow(
@@ -868,20 +881,6 @@ private fun QxAppearancePage(
                             themeOptions,
                             state.appTheme.toString(),
                         ) { value -> value.toIntOrNull()?.let(callbacks.onSetAppTheme) }
-                    },
-                    trailing = { QxChevron(palette) },
-                )
-                QxDivider(palette)
-                QxRow(
-                    title = stringResource(R.string.qx_night_theme),
-                    value = labelOf(nightModes, state.nightTheme.toString()),
-                    palette = palette,
-                    onClick = {
-                        choose(
-                            context.getString(R.string.qx_night_theme),
-                            nightModes,
-                            state.nightTheme.toString(),
-                        ) { value -> value.toIntOrNull()?.let(callbacks.onSetNightTheme) }
                     },
                     trailing = { QxChevron(palette) },
                 )

@@ -38,7 +38,7 @@ import top.nkbe.mikubox.ui.page.tools.ToolsUiState
 fun QxToolsScreen(
     state: ToolsUiState,
     callbacks: ToolsCallbacks,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)? = null,
 ) {
     val palette = rememberQxPalette()
     var showResetConfirm by rememberSaveable { mutableStateOf(false) }
@@ -63,7 +63,7 @@ fun QxToolsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .navigationBarsPadding(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 104.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item {

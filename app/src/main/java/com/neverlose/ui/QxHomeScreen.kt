@@ -46,8 +46,6 @@ data class QxHomeCallbacks(
     val onOpenGroups: () -> Unit,
     val onOpenRoute: () -> Unit,
     val onOpenLogs: () -> Unit,
-    val onOpenTools: () -> Unit,
-    val onOpenTraffic: () -> Unit,
     val onOpenSettings: () -> Unit,
     val onAddProfile: () -> Unit,
     val onSelectProfile: (ProxyEntity) -> Unit,
@@ -74,7 +72,7 @@ fun QxHomeScreen(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth(),
-            contentPadding = PaddingValues(bottom = 16.dp),
+            contentPadding = PaddingValues(bottom = 104.dp),
         ) {
             item(key = "top") {
                 QxTopBar(
@@ -218,47 +216,6 @@ fun QxHomeScreen(
                 }
             }
         }
-        QxBottomDock(
-            palette = palette,
-            items = listOf(
-                QxDockItem(
-                    icon = R.drawable.ic_edit_color,
-                    label = stringResource(R.string.qx_dock_edit),
-                    tint = palette.pink,
-                    onClick = callbacks.onOpenNodes,
-                ),
-                QxDockItem(
-                    icon = R.drawable.ic_av_playlist_add,
-                    label = stringResource(R.string.qx_dock_add),
-                    tint = palette.green,
-                    onClick = callbacks.onAddProfile,
-                ),
-                QxDockItem(
-                    icon = R.drawable.ic_chart_line,
-                    label = stringResource(R.string.qx_dock_stats),
-                    tint = palette.orange,
-                    onClick = callbacks.onOpenTraffic,
-                ),
-                QxDockItem(
-                    icon = R.drawable.baseline_public_24,
-                    label = stringResource(R.string.qx_dock_network),
-                    tint = palette.accent,
-                    onClick = callbacks.onOpenTools,
-                ),
-                QxDockItem(
-                    icon = R.drawable.ic_baseline_bug_report_24,
-                    label = stringResource(R.string.qx_dock_logs),
-                    tint = palette.purple,
-                    onClick = callbacks.onOpenLogs,
-                ),
-                QxDockItem(
-                    icon = R.drawable.ic_action_settings,
-                    label = stringResource(R.string.qx_dock_settings),
-                    tint = palette.teal,
-                    onClick = callbacks.onOpenSettings,
-                ),
-            ),
-        )
     }
 }
 
