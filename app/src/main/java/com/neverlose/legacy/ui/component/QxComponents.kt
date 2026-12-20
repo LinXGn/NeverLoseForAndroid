@@ -47,9 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.neko.widget.BannerSettingsCharacterImageView
 import io.nekohasekai.sagernet.R
-import io.nekohasekai.sagernet.database.DataStore
 import com.neverlose.legacy.ui.theme.QxHeroPalette
 import com.neverlose.legacy.ui.theme.qxContrastColor
 import com.neverlose.legacy.ui.theme.rememberQxHeroPalette
@@ -285,9 +283,6 @@ fun QxSoftPanelHero(
     kicker: String? = null,
     subtitle: String? = null,
     @DrawableRes navigationIconRes: Int = R.drawable.ic_navigation_menu,
-    @DrawableRes characterRes: Int = remember {
-        BannerSettingsCharacterImageView.resolveDrawable(DataStore.bannerSettingsCharacter)
-    },
     actions: @Composable RowScope.(QxHeroPalette) -> Unit = {},
     pills: @Composable RowScope.(QxHeroPalette) -> Unit = {},
 ) {

@@ -5,9 +5,9 @@
     android:clickable="false"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    app:uwuAnimationDuration="300"
-    app:uwuBackDrawable="@drawable/nl_switch_track"
-    app:uwuThumbDrawable="@drawable/nl_switch_thumb"
+    app:nlSwitchAnimationDuration="300"
+    app:nlSwitchBackDrawable="@drawable/nl_switch_track"
+    app:nlSwitchThumbDrawable="@drawable/nl_switch_thumb"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:res-auto="http://schemas.android.com/apk/res-auto"
     xmlns:app="http://schemas.android.com/apk/res-auto" />

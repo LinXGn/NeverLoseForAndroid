@@ -22,7 +22,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -132,7 +131,7 @@ fun QxRouteSettingsScreen(
                                     val active = form.outbound == value
                                     Text(
                                         text = label,
-                                        color = if (active) Color.White else palette.label,
+                                        color = if (active) palette.onAccent else palette.label,
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Medium,
                                         modifier = Modifier

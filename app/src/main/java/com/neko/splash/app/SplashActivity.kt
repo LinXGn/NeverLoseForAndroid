@@ -50,7 +50,7 @@ class SplashActivity : ThemedActivity() {
 
     private fun startSplash() {
         lifecycleScope.launch {
-            delay(1600)
+            delay(550)
             startActivity(Intent(this@SplashActivity, MainActivity::class.java))
             finish()
         }

@@ -125,7 +125,7 @@ data class SettingsScreenCallbacks(
     val onSetAppTlsVersion: (String) -> Unit,
     val onClearCache: () -> Unit,
 
-    // Wardrobe callbacks
+    // Appearance callbacks
     val onCheckUpdate: () -> Unit,
     val onSetAppTheme: (Int) -> Unit,
     val onSetDynamicTheme: (Boolean) -> Unit,
@@ -137,10 +137,6 @@ data class SettingsScreenCallbacks(
     val onResetDpi: () -> Unit,
     val onSetLanguage: (String) -> Unit,
     val onSetShowSplashScreen: (Boolean) -> Unit,
-    val onSetShowWelcomeAnim: (Boolean) -> Unit,
-    val onSetBannerCharacter: (String) -> Unit,
-    val onSetHomeBannerTheme: (String) -> Unit,
-    val onSetRandomizeBannerOnLaunch: (Boolean) -> Unit,
     val onSetCustomProfileName: (String) -> Unit,
     val onSetShowBottomBar: (Boolean) -> Unit,
     val onSetBlurBottomStatus: (Boolean) -> Unit,
@@ -153,7 +149,6 @@ data class SettingsScreenCallbacks(
     val onSetFabStyle: (Int) -> Unit,
     val onSetDoubleColumnProfileList: (Boolean) -> Unit,
     val onSetShowQuickActions: (Boolean) -> Unit,
-    val onSetShowSnowflakes: (Boolean) -> Unit,
     val onSetDisableBottomSheet: (Boolean) -> Unit,
     val onSetDisableBottomSheetHome: (Boolean) -> Unit,
     val onSetDisableParticlesSheet: (Boolean) -> Unit,

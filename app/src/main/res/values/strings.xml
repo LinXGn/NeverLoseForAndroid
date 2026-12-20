@@ -790,8 +790,6 @@ Please grant this permission in System Settings."</string>
     <string name="update_summary">"Let's update Never Lose For Android master!"</string>
     <string name="create_shortcut_summary">Add shortcut to home screen.</string>
     <string name="move_summary">Move to another group to organize.</string>
-    <string name="title_show_welcome_anim">Heart Animation</string>
-    <string name="summary_show_welcome_anim">Show Lottie animation on app launch</string>
     <string name="title_show_banner_preference">Show Preference Banner</string>
     <string name="summary_show_banner_preference">Show or hide the banner on the preference page</string>
     <string name="pref_font_style_title">Change Font Style</string>
@@ -868,76 +866,13 @@ Please grant this permission in System Settings."</string>
     <string name="hostchecker_complete">Check Complete</string>
 
     <!-- neverlose -->
-    <string name="nl_qx_ui">"Appearance"</string>
-    <string name="nl_qx_ui_summary">"Let's dress up Never Lose to make her even cuter!"</string>
-    <string name="nl_name_title">App Name</string>
-    <string name="nl_version_name_title">Version Name</string>
-    <string name="nl_version_code_title">Version Code</string>
-    <string name="nl_package_name_title">Package Name</string>
-    <string name="nl_qxbox_author_title">Author</string>
-    <string name="nl_author_summary" translatable="false">Nari</string>
-    <string name="nl_build_date_title">Build Date</string>
-    <string name="nl_about_qx_title">About Never Lose</string>
-    <string name="nl_about_qx_summary">Never Lose For Android is a sing-box based network tool for Android. The interface is modeled on Quantumult X. The internal name is Never Lose.</string>
-    <string name="nl_about_version_title">About app</string>
-    <string name="nl_about_version_summary">Tap here or arrow icon to know more about the app.</string>
-    <string name="nl_banner_title">master</string>
+    <string name="nl_banner_title">User</string>
     <string name="nl_banner_title_custom">Hi, %1$s</string>
-    <string name="nl_banner_settings_summary">"Welcome to the settings
-menu, please select
-whichever option
-you need."</string>
-    <string name="nl_banner_summary">"Let's sing with me!"</string>
-    <string name="nl_banner_summary_1">Beautiful day.</string>
-    <string name="nl_banner_summary_2">Have a wonderful day.</string>
-    <string name="nl_banner_summary_3">"Let's work hard!"</string>
-    <string name="nl_banner_summary_4">Looking for something?</string>
-    <string name="nl_banner_summary_5">"Let's focus on today!"</string>
-    <string name="nl_banner_summary_6">Have a nice day!</string>
-    <string name="nl_banner_summary_7">Welcome Back.</string>
-    <string name="nl_banner_summary_8">Open your mind..!</string>
-    <string name="nl_banner_summary_9">Break.. the limit!</string>
-    <string name="nl_banner_summary_10">What are U doing?</string>
-    <string name="nl_general_settings_title">General settings</string>
-    <string name="nl_maintainer_title">This app is under maintenance</string>
-    <string name="nl_maintainer_summary">Nari</string>
-    <string name="nl_splash_title">Never Lose</string>
-    <string name="nl_splash_summary">Never Lose For Android</string>
-    <string name="nl_theme_settings_title">Theme settings</string>
-    <string name="nl_theme_settings_summary">Choose the accent color yourself</string>
-    <string name="nl_banner_settings_title">Hello there...</string>
-    <string name="nl_banner_theme_title">Look and feel</string>
-    <string name="nl_banner_theme_summary">Change the theme and colors of the app</string>
 
     <!-- qx-->
-    <string name="nl_qx_gender_title">Gender </string>
-    <string name="nl_qx_gender_summary">Female</string>
-    <string name="nl_qx_birthday_title">Birthday </string>
-    <string name="nl_qx_birthday_summary">August 31</string>
-    <string name="nl_qx_age_title">Age </string>
-    <string name="nl_qx_age_summary">16</string>
-    <string name="nl_qx_voice_title">Voice </string>
-    <string name="nl_qx_voice_summary">Saki Fujita</string>
-    <string name="nl_qx_weight_title">Weight </string>
-    <string name="nl_qx_weight_summary">42 kg</string>
-    <string name="nl_qx_height_title">Height </string>
-    <string name="nl_qx_height_summary">158 cm</string>
 
-    <string name="nl_nekobox">NekoBox</string>
-    <string name="nl_qxbox">Never Lose</string>
-    <string name="nl_hatsune">Never Lose</string>
-    <string name="nl_hsskyboy">Never Lose (NPCN)</string>
-    <string name="nl_big_thanks">Big thanks</string>
 
     <!-- welcome -->
-    <string name="nl_skip">Skip</string>
-    <string name="nl_next">Next</string>
-    <string name="nl_start">Start</string>
-    <string name="nl_welcome_title">Welcome to</string>
-    <string name="nl_welcome_summary_1">"Never Lose,
-A sing-box client for Android."</string>
-    <string name="nl_welcome_summary_2">Sing-box client for Android with a Quantumult X style interface.</string>
-    <string name="nl_welcome_summary_3">Made with Heart, Kotlin, Java code and more.</string>
 
     <!-- QxRay UI Phase 1 -->
     <string name="blur_bottom_status_title">Liquid Glass Status Card</string>
@@ -948,8 +883,6 @@ A sing-box client for Android."</string>
     <string name="show_fab_timer_summary">Show live HH:MM:SS connection timer inside the connect button</string>
     <string name="show_quick_actions_title">Quick Actions Bar</string>
     <string name="show_quick_actions_summary">Show quick action buttons below the floating status card</string>
-    <string name="show_snowflakes_title">Snowflakes Animation</string>
-    <string name="show_snowflakes_summary">Show gentle falling snowflakes overlay on the main screen</string>
     <string name="locate_selected_chip">Locate</string>
     <string name="double_column_profile_list_title">Double-Column Server Grid</string>
     <string name="double_column_profile_list_summary">Display proxy profiles in a two-column staggered grid layout</string>
@@ -957,23 +890,6 @@ A sing-box client for Android."</string>
     <string name="collapse_profile_actions_summary">Move share, edit, and delete buttons into an overflow menu</string>
     <string name="blur_bottom_radius_title">Liquid Glass Blur Radius</string>
     <string name="blur_bottom_alpha_title">Liquid Glass Opacity (%)</string>
-    <string name="banner_settings_character_title">Settings Banner Character</string>
-    <string name="home_banner_title">Home &amp; Drawer Banner Theme</string>
-    <string name="home_banner_summary">Customize the Never Lose banner displayed on Home &amp; Navigation Drawer</string>
-    <string name="pref_banner_random_title">Randomize Banner on Launch</string>
-    <string name="pref_banner_random_summary">Show a different curated Never Lose illustration each launch</string>
-    <string name="banner_theme_home">Classic Home (晴空星語)</string>
-    <string name="banner_theme_stage">Stage Live (霓虹盛典)</string>
-    <string name="banner_theme_wardrobe">Wardrobe (幻彩衣櫥)</string>
-    <string name="banner_theme_author">Aurora Harmony (電氣音符)</string>
-    <string name="banner_theme_sheet">Breeze Secret (柔光秘境)</string>
-    <string name="banner_theme_selected">Neon Selected (極光專線)</string>
-    <string name="banner_theme_about">Night Sakura (夜櫻星辰)</string>
-    <string name="banner_theme_miracle">Miracle Voice (奇蹟之音)</string>
-    <string name="banner_theme_splash">Splash Voyage (迎賓啟航)</string>
-    <string name="banner_theme_lakeside">Lakeside Serenade (湖畔清音)</string>
-    <string name="banner_theme_iconic">Iconic 39 (標誌Never Lose)</string>
-    <string name="banner_theme_random">Random on Launch (每次隨機)</string>
     <string name="sub_kicker">SUBSCRIPTIONS</string>
     <string name="sub_summary_count">%1$d subscriptions</string>
     <string name="sub_summary_nodes">%1$d nodes</string>

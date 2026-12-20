@@ -685,8 +685,6 @@ Tolong kasih izinnya di Settingan Sistem."</string>
     <string name="update_summary">Yuk update Never Lose For Android sayang!</string>
     <string name="create_shortcut_summary">Bikin shortcut di home screen.</string>
     <string name="move_summary">Pindahin ke grup laen biar rapih.</string>
-    <string name="title_show_welcome_anim">Animasi Love</string>
-    <string name="summary_show_welcome_anim">Tampilin animasi Lottie pas buka aplikasi</string>
     <string name="title_show_banner_preference">Tampilin Banner Preferensi</string>
     <string name="summary_show_banner_preference">Tampilin atau sembunyiin banner di halaman preferensi</string>
     <string name="pref_font_style_title">Ubah Gaya Font</string>
@@ -757,65 +755,8 @@ Tolong kasih izinnya di Settingan Sistem."</string>
     <string name="hostchecker_success">Sukses (200 OK)</string>
     <string name="hostchecker_complete">Cek Selesai</string>
     
-    <string name="nl_qx_ui">Lemari Baju Never Lose</string>
-    <string name="nl_qx_ui_summary">Yuk, makeover Never Lose biar makin glowing!</string>
-    <string name="nl_name_title">Nama App</string>
-    <string name="nl_version_name_title">Nama Versi</string>
-    <string name="nl_version_code_title">Kode Versi</string>
-    <string name="nl_package_name_title">Nama Paket</string>
-    <string name="nl_qxbox_author_title">Pembuat</string>
-    <string name="nl_build_date_title">Tanggal Build</string>
-    <string name="nl_about_qx_title">Siapa itu Never Lose Never Lose?</string>
-    <string name="nl_about_qx_summary">Never Lose Never Lose itu penyanyi virtual berbasis Vocaloid yang dirilis sama Crypton Future Media, kode namanya CV01. Dikenal gara-gara rambut twintail panjang warna biru kehijauan sama suaranya yang jernih, dia itu cewek 16 tahun dan idola virtual yang terkenal sedunia. Dia aktif di musik, konser, dan anime, plus disayang banget sama fans-fansnya.</string>
-    <string name="nl_about_version_title">Tentang Aplikasi</string>
-    <string name="nl_about_version_summary">Klik di sini atau ikon panah buat cari tau lebih lanjut tentang aplikasi ini.</string>
     <string name="nl_banner_title">sayang</string>
     <string name="nl_banner_title_custom">Hai, %1$s</string>
-    <string name="nl_banner_settings_summary">"Met dateng di menu
-settingan, monggo
-pilih aja opsi mana
-yang kamu butuhin."</string>
-    <string name="nl_banner_settings_title">Halo disana…</string>
-    <string name="nl_banner_summary">Yuk, nyanyi bareng aku!</string>
-    <string name="nl_banner_summary_1">Hari yang indah.</string>
-    <string name="nl_banner_summary_2">Semoga harimu luar biasa.</string>
-    <string name="nl_banner_summary_3">Ayo kerja keras!</string>
-    <string name="nl_banner_summary_4">Lagi nyari sesuatu?</string>
-    <string name="nl_banner_summary_5">Ayo fokus hari ini!</string>
-    <string name="nl_banner_summary_6">Semoga harimu asik!</string>
-    <string name="nl_banner_summary_7">Met dateng kembali.</string>
-    <string name="nl_banner_summary_8">Buka pikiranmu..!</string>
-    <string name="nl_banner_summary_9">Tembus..batasnya!</string>
-    <string name="nl_banner_summary_10">Lagi ngapain?</string>
-    <string name="nl_general_settings_title">Settingan Umum</string>
-    <string name="nl_maintainer_title">Aplikasi ini dalam pemeliharaan</string>
-    <string name="nl_maintainer_summary">Tim Developer Nari</string>
-    <string name="nl_splash_title">Never Lose</string>
-    <string name="nl_splash_summary">Never Lose For Android</string>
-    <string name="nl_theme_settings_title">Settingan Tema</string>
-    <string name="nl_theme_settings_summary">Pilih warna aksenmu sendiri</string>
-    <string name="nl_banner_theme_title">Tampilan dan nuansa</string>
-    <string name="nl_banner_theme_summary">Ubah tema dan warna aplikasi</string>
-    <string name="nl_qx_gender_title">Jenis Kelamin</string>
-    <string name="nl_qx_gender_summary">Cewek</string>
-    <string name="nl_qx_birthday_title">Ulang Tahun</string>
-    <string name="nl_qx_birthday_summary">31 Agustus</string>
-    <string name="nl_qx_age_title">Umur</string>
-    <string name="nl_qx_age_summary">16</string>
-    <string name="nl_qx_voice_title">Suara</string>
-    <string name="nl_qx_voice_summary">Saki Fujita</string>
-    <string name="nl_qx_weight_title">Berat</string>
-    <string name="nl_qx_weight_summary">42 kg</string>
-    <string name="nl_qx_height_title">Tinggi</string>
-    <string name="nl_qx_height_summary">158 cm</string>
-    <string name="nl_skip">Lewatin</string>
-    <string name="nl_next">Lanjut</string>
-    <string name="nl_start">Mulai</string>
-    <string name="nl_welcome_title">Met dateng di</string>
-    <string name="nl_welcome_summary_1">"Never Lose For Android,
-klien sing-box buat Android."</string>
-    <string name="nl_welcome_summary_2">Klien Sing-box buat Android dengan gaya UI Never Lose dari tim developer Never Lose.</string>
-    <string name="nl_welcome_summary_3">Dibuat dengan Cinta, Gradle, Kotlin, kode Java, dan lainnya.</string>
     <string name="nl_greeting_morning">Met Pagi...</string>
     <string name="nl_greeting_afternoon">Met Siang...</string>
     <string name="nl_greeting_evening">Met Sore...</string>
@@ -839,11 +780,6 @@ klien sing-box buat Android."</string>
     <string name="mal_close">Tutup</string>
     <string name="mal_send_email">Kirim email</string>
     <string name="mal_activity_exception">Tidak ada aplikasi untuk menangani tindakan ini</string>
-    <string name="nl_nekobox">NekoBox</string>
-    <string name="nl_qxbox">Never Lose</string>
-    <string name="nl_hatsune">Never Lose</string>
-    <string name="nl_hsskyboy">Never Lose (NPCN)</string>
-    <string name="nl_big_thanks">Terima kasih banyak</string>
     <string name="blur_bottom_status_title">Kartu Status Kaca Cair</string>
     <string name="blur_bottom_status_summary">Aktifkan blur waktu nyata dan efek kaca cair pada kartu status melayang di bawah</string>
     <string name="blur_bottom_blob_anim_title">Animasi Gelembung Cair</string>
@@ -852,8 +788,6 @@ klien sing-box buat Android."</string>
     <string name="show_fab_timer_summary">Tampilkan timer koneksi HH:MM:SS langsung di dalam tombol hubungkan</string>
     <string name="show_quick_actions_title">Bilah Aksi Cepat</string>
     <string name="show_quick_actions_summary">Tampilkan tombol aksi cepat di bawah kartu status melayang</string>
-    <string name="show_snowflakes_title">Animasi Kepingan Salju</string>
-    <string name="show_snowflakes_summary">Tampilkan hamparan kepingan salju lembut di layar utama</string>
     <string name="locate_selected_chip">Lokasi</string>
     <string name="double_column_profile_list_title">Grid Server Dua Kolom</string>
     <string name="double_column_profile_list_summary">Tampilkan profil proksi dalam tata letak grid bertingkat dua kolom</string>
@@ -861,7 +795,6 @@ klien sing-box buat Android."</string>
     <string name="collapse_profile_actions_summary">Pindahkan tombol bagikan, edit, dan hapus ke dalam menu luapan</string>
     <string name="blur_bottom_radius_title">Radius Blur Kaca Cair</string>
     <string name="blur_bottom_alpha_title">Opasitas Kaca Cair (%)</string>
-    <string name="banner_settings_character_title">Karakter Banner Pengaturan</string>
     <string name="sub_kicker">LANGGANAN</string>
     <string name="sub_summary_count">%1$d langganan</string>
     <string name="sub_summary_nodes">%1$d node</string>

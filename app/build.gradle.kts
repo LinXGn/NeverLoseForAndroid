@@ -60,6 +60,7 @@ android {
 }
 
 dependencies {
+    testImplementation("junit:junit:4.13.2")
     implementation(fileTree("libs"))
 
     // Kotlin & Coroutines
@@ -96,7 +97,6 @@ dependencies {
     }
 
     // Media, Editor & Tools
-    implementation(libs.lottie)
     implementation(libs.glide)
     implementation(libs.ucrop)
     implementation(libs.speedviewlib)

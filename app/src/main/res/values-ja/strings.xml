@@ -706,8 +706,6 @@
     <string name="update_summary">「マスター、Never Lose For Androidをアップデートしよう！」</string>
     <string name="create_shortcut_summary">ホーム画面にショートカットを追加します。</string>
     <string name="move_summary">整理するために別のグループへ移動します。</string>
-    <string name="title_show_welcome_anim">ハートのアニメーション</string>
-    <string name="summary_show_welcome_anim">アプリ起動時にLottieアニメーションを表示</string>
     <string name="title_show_banner_preference">設定バナーを表示</string>
     <string name="summary_show_banner_preference">設定ページでバナーを表示または非表示にする</string>
     <string name="pref_font_style_title">フォントスタイルを変更</string>
@@ -778,70 +776,11 @@
     <string name="hostchecker_success">成功 (200 OK)</string>
     <string name="hostchecker_complete">チェック完了</string>
 
-    <string name="nl_qx_ui">"Never Loseのクローゼット"</string>
-    <string name="nl_qx_ui_summary">"Never Loseをもっと可愛く着せ替えよう！"</string>
-    <string name="nl_name_title">アプリ名</string>
-    <string name="nl_version_name_title">バージョン名</string>
-    <string name="nl_version_code_title">バージョンコード</string>
-    <string name="nl_package_name_title">パッケージ名</string>
-    <string name="nl_qxbox_author_title">作者</string>
-    <string name="nl_build_date_title">ビルド日時</string>
-    <string name="nl_about_qx_title">Never LoseNever Loseとは？</string>
-    <string name="nl_about_qx_summary">Never LoseNever Loseは、クリプトン・フューチャー・メディアが発売したバーチャル・シンガーで、コードネームはCV01です。ターコイズブルーの長いツインテールと透明感のある歌声が特徴で、16歳の少女であり世界的に有名なバーチャルアイドルです。音楽、コンサート、アニメなどで活躍しており、ファンから深く愛されています。</string>
-    <string name="nl_about_version_title">アプリについて</string>
-    <string name="nl_about_version_summary">アプリの詳細を知るには、ここか矢印アイコンをタップしてね。</string>
     <string name="nl_banner_title">マスター</string>
     <string name="nl_banner_title_custom">やっほー、%1$s</string>
-    <string name="nl_banner_settings_summary">"設定メニューへようこそ。\n必要なオプションを\n選んでくださいね。"</string>
-    <string name="nl_banner_summary">"一緒に歌おう！"</string>
-    <string name="nl_banner_summary_1">いい天気だね。</string>
-    <string name="nl_banner_summary_2">素敵な一日を。</string>
-    <string name="nl_banner_summary_3">"頑張ろう！"</string>
-    <string name="nl_banner_summary_4">何か探してる？</string>
-    <string name="nl_banner_summary_5">"今日に集中しよう！"</string>
-    <string name="nl_banner_summary_6">良い一日を！</string>
-    <string name="nl_banner_summary_7">おかえりなさい。</string>
-    <string name="nl_banner_summary_8">心を開いて…！</string>
-    <string name="nl_banner_summary_9">限界を…超えて！</string>
-    <string name="nl_banner_summary_10">何してるの？</string>
-    <string name="nl_general_settings_title">一般設定</string>
-    <string name="nl_maintainer_title">このアプリはメンテナンス中です</string>
-    <string name="nl_maintainer_summary">Nari</string>
-    <string name="nl_splash_title">Never Lose</string>
-    <string name="nl_splash_summary">Never Lose For Android</string>
-    <string name="nl_theme_settings_title">テーマ設定</string>
-    <string name="nl_theme_settings_summary">アクセントカラーを自分で選んでね</string>
-    <string name="nl_banner_settings_title">こんにちは…</string>
-    <string name="nl_banner_theme_title">ルック＆フィール</string>
-    <string name="nl_banner_theme_summary">アプリのテーマと色を変更します</string>
 
-    <string name="nl_qx_gender_title">性別 </string>
-    <string name="nl_qx_gender_summary">女性</string>
-    <string name="nl_qx_birthday_title">誕生日 </string>
-    <string name="nl_qx_birthday_summary">8月31日</string>
-    <string name="nl_qx_age_title">年齢 </string>
-    <string name="nl_qx_age_summary">16歳</string>
-    <string name="nl_qx_voice_title">音声 </string>
-    <string name="nl_qx_voice_summary">藤田 咲</string>
-    <string name="nl_qx_weight_title">体重 </string>
-    <string name="nl_qx_weight_summary">42 kg</string>
-    <string name="nl_qx_height_title">身長 </string>
-    <string name="nl_qx_height_summary">158 cm</string>
 
-    <string name="nl_nekobox">NekoBox</string>
-    <string name="nl_qxbox">Never Lose</string>
-    <string name="nl_hatsune">Never Lose</string>
-    <string name="nl_hsskyboy">Never Lose (NPCN)</string>
-    <string name="nl_big_thanks">本当にありがとう</string>
 
-    <string name="nl_skip">スキップ</string>
-    <string name="nl_next">次へ</string>
-    <string name="nl_start">開始</string>
-    <string name="nl_welcome_title">ようこそ</string>
-    <string name="nl_welcome_summary_1">"Never Lose For Androidへ、
-Android用のsing-boxクライアントです。"</string>
-    <string name="nl_welcome_summary_2">Never LoseによるNever LoseUIスタイルのAndroid用sing-boxクライアント。</string>
-    <string name="nl_welcome_summary_3">心を込めて、KotlinとJavaコードなどで作られました。</string>
 
     <string name="nl_greeting_morning">おはようございます…</string>
     <string name="nl_greeting_afternoon">こんにちは…</string>

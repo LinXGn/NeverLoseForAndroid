@@ -24,10 +24,17 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import io.nekohasekai.sagernet.database.ProxyEntity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -57,20 +64,34 @@ fun QxNodesScreen(
     val palette = rememberQxPalette()
     var menuFor by remember { mutableStateOf<Long?>(null) }
 
+    var order by rememberSaveable { mutableIntStateOf(0) }
+    val profiles = remember(state.profiles, order) {
+        when (order) {
+            1 -> state.profiles.sortedBy { latencyOrder(it.status, it.ping) }
+            2 -> state.profiles.sortedBy { it.displayName().lowercase() }
+            else -> state.profiles
+        }
+    }
+    val listState = rememberLazyListState()
+    BackHandler(enabled = state.searchExpanded) { viewModel.toggleSearch() }
+    LaunchedEffect(state.searchExpanded, state.searchQuery, state.selectedGroupId, order) {
+        listState.scrollToItem(0)
+    }
+
     QxScaffold(
         title = stringResource(R.string.qx_nodes_title),
         palette = palette,
         onBack = onBack,
         actions = {
             QxIconButton(
-                icon = R.drawable.ic_baseline_refresh_24,
+                icon = R.drawable.ic_baseline_speed_24,
                 contentDescription = stringResource(R.string.qx_speed_test),
                 tint = palette.accent,
                 onClick = callbacks.onSpeedTest,
             )
             QxIconButton(
-                icon = R.drawable.ic_search_black_24,
-                contentDescription = stringResource(R.string.search_apps),
+                icon = if (state.searchExpanded) R.drawable.ic_navigation_close else R.drawable.ic_search_black_24,
+                contentDescription = stringResource(if (state.searchExpanded) R.string.dashboard_close else R.string.dashboard_search),
                 tint = palette.accent,
                 onClick = viewModel::toggleSearch,
             )
@@ -82,14 +103,26 @@ fun QxNodesScreen(
             )
         },
     ) {
+        if (state.searchExpanded) {
+            QxSearchField(state.searchQuery, R.string.dashboard_search, palette, viewModel::updateSearchQuery)
+        }
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .fillMaxSize()
                 .navigationBarsPadding(),
             contentPadding = PaddingValues(bottom = 104.dp),
         ) {
             item(key = "groups") {
+                val groups = rememberLazyListState()
+                LaunchedEffect(state.selectedGroupId, state.groups) {
+                    val active = state.groups.indexOfFirst { it.id == state.selectedGroupId }
+                    if (active >= 0 && groups.layoutInfo.visibleItemsInfo.none { it.index == active }) {
+                        groups.scrollToItem(active)
+                    }
+                }
                 LazyRow(
+                    state = groups,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 6.dp),
@@ -102,12 +135,12 @@ fun QxNodesScreen(
                                 .clip(CircleShape)
                                 .background(if (selected) palette.accent else palette.card)
                                 .clickable { viewModel.selectGroup(group.id) }
-                                .padding(horizontal = 14.dp, vertical = 7.dp),
+                                .padding(horizontal = 14.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
                                 text = group.name,
-                                color = if (selected) Color.White else palette.label,
+                                color = if (selected) palette.onAccent else palette.label,
                                 fontSize = 13.sp,
                                 fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                                 maxLines = 1,
@@ -115,42 +148,27 @@ fun QxNodesScreen(
                             Spacer(Modifier.width(6.dp))
                             Text(
                                 text = group.count.toString(),
-                                color = if (selected) Color.White.copy(alpha = 0.8f) else palette.secondaryLabel,
+                                color = if (selected) palette.onAccent.copy(alpha = 0.8f) else palette.secondaryLabel,
                                 fontSize = 11.sp,
                             )
                         }
                     }
                 }
             }
-            if (state.searchExpanded) {
-                item(key = "search") {
-                    OutlinedTextField(
-                        value = state.searchQuery,
-                        onValueChange = viewModel::updateSearchQuery,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 6.dp),
-                        placeholder = {
-                            Text(
-                                text = stringResource(R.string.search_apps),
-                                color = palette.secondaryLabel,
-                            )
-                        },
-                        singleLine = true,
-                        shape = RoundedCornerShape(10.dp),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedTextColor = palette.label,
-                            unfocusedTextColor = palette.label,
-                            focusedContainerColor = palette.card,
-                            unfocusedContainerColor = palette.card,
-                            focusedBorderColor = palette.accent,
-                            unfocusedBorderColor = palette.separator,
-                            cursorColor = palette.accent,
-                        ),
+            if (profiles.isNotEmpty()) {
+                item(key = "order") {
+                    QxSegmented(
+                        options = listOf(stringResource(R.string.dashboard_default),
+                            stringResource(R.string.dashboard_latency), stringResource(R.string.dashboard_name)),
+                        selectedIndex = order, palette = palette,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                        onSelect = { order = it },
                     )
                 }
             }
-            if (!state.isLoading && state.profiles.isEmpty()) {
+            if (state.isLoading) {
+                item { LinearProgressIndicator(Modifier.fillMaxWidth().padding(16.dp), color = palette.accent) }
+            } else if (profiles.isEmpty()) {
                 item(key = "empty") {
                     Column(
                         modifier = Modifier
@@ -158,30 +176,27 @@ fun QxNodesScreen(
                             .padding(horizontal = 24.dp, vertical = 56.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
+                        val filtering = state.searchQuery.isNotBlank()
                         Text(
-                            text = stringResource(R.string.qx_empty_proxies),
+                            text = stringResource(if (filtering) R.string.dashboard_none else R.string.qx_empty_proxies),
                             color = palette.label,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
-                        Spacer(Modifier.height(6.dp))
-                        Text(
-                            text = stringResource(R.string.qx_node_empty_hint),
-                            color = palette.secondaryLabel,
-                            fontSize = 13.sp,
-                        )
+                        Spacer(Modifier.height(12.dp))
+                        Button(
+                            colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
+                            onClick = {
+                                if (filtering) viewModel.updateSearchQuery("") else callbacks.onAddProfile()
+                            },
+                        ) {
+                            Text(stringResource(if (filtering) R.string.dashboard_clear else R.string.qx_add_profile))
+                        }
                     }
                 }
             } else {
-                itemsIndexed(state.profiles, key = { _, item -> item.id }) { index, profile ->
+                itemsIndexed(profiles, key = { _, item -> item.id }) { index, profile ->
                     val selected = profile.id == state.selectedProxyId
-                    val tested = profile.status == 1 && profile.ping > 0
-                    val pingColor = when {
-                        !tested -> palette.secondaryLabel
-                        profile.ping < 100 -> palette.green
-                        profile.ping < 300 -> palette.orange
-                        else -> palette.red
-                    }
                     Column(modifier = Modifier.padding(horizontal = 16.dp)) {
                         Row(
                             modifier = Modifier
@@ -190,27 +205,28 @@ fun QxNodesScreen(
                                     RoundedCornerShape(
                                         topStart = if (index == 0) 12.dp else 0.dp,
                                         topEnd = if (index == 0) 12.dp else 0.dp,
-                                        bottomStart = if (index == state.profiles.lastIndex) 12.dp else 0.dp,
-                                        bottomEnd = if (index == state.profiles.lastIndex) 12.dp else 0.dp,
+                                        bottomStart = if (index == profiles.lastIndex) 12.dp else 0.dp,
+                                        bottomEnd = if (index == profiles.lastIndex) 12.dp else 0.dp,
                                     )
                                 )
                                 .background(palette.card)
+                                .background(if (selected) palette.accent.copy(alpha = .09f) else Color.Transparent)
                                 .clickable { callbacks.onSelectProfile(profile) }
                                 .padding(start = 14.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(26.dp)
-                                    .clip(RoundedCornerShape(7.dp))
-                                    .background(palette.background),
+                                    .size(34.dp)
+                                    .clip(CircleShape)
+                                    .background(if (selected) palette.accent else palette.background),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Text(
-                                    text = profile.displayName().take(1).uppercase(),
-                                    color = palette.accent,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
+                                Icon(
+                                    painterResource(if (selected) R.drawable.ic_mtrl_checked_circle else R.drawable.ic_baseline_layers_24),
+                                    if (selected) stringResource(R.string.dashboard_current) else null,
+                                    tint = if (selected) palette.onAccent else palette.secondaryLabel,
+                                    modifier = Modifier.size(18.dp),
                                 )
                             }
                             Spacer(Modifier.width(10.dp))
@@ -224,7 +240,7 @@ fun QxNodesScreen(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
-                                    text = "${profile.displayType()} · ${profile.displayAddress()}",
+                                    text = if (state.alwaysShowAddress) "${profile.displayType()} · ${profile.displayAddress()}" else profile.displayType(),
                                     color = palette.secondaryLabel,
                                     fontSize = 11.sp,
                                     maxLines = 1,
@@ -232,15 +248,15 @@ fun QxNodesScreen(
                                 )
                             }
                             Text(
-                                text = if (tested) "${profile.ping} ms" else "--",
-                                color = pingColor,
+                                text = profile.qxLatencyLabel(),
+                                color = profile.qxLatencyColor(palette),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Medium,
                             )
                             Box {
                                 QxIconButton(
                                     icon = R.drawable.ic_baseline_more_vert_24,
-                                    contentDescription = stringResource(R.string.qx_edit),
+                                    contentDescription = stringResource(R.string.dashboard_more),
                                     tint = palette.secondaryLabel,
                                     onClick = { menuFor = profile.id },
                                 )
@@ -280,7 +296,7 @@ fun QxNodesScreen(
                                 }
                             }
                         }
-                        if (index != state.profiles.lastIndex) {
+                        if (index != profiles.lastIndex) {
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -294,4 +310,22 @@ fun QxNodesScreen(
             }
         }
     }
+}
+
+private val ProxyEntity.hasLatency: Boolean
+    get() = isMeasured(status, ping)
+
+@Composable
+internal fun ProxyEntity.qxLatencyLabel(): String = when {
+    hasLatency -> "$ping ms"
+    status == 2 || status == 3 -> stringResource(R.string.dashboard_failed)
+    else -> stringResource(R.string.dashboard_untested)
+}
+
+internal fun ProxyEntity.qxLatencyColor(palette: QxPalette): Color = when {
+    status == 2 || status == 3 -> palette.red
+    !hasLatency -> palette.secondaryLabel
+    ping < 100 -> palette.green
+    ping < 300 -> palette.orange
+    else -> palette.red
 }

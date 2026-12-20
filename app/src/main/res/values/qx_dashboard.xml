@@ -1,0 +1,28 @@
+<resources>
+    <string name="dashboard_stop">Disconnect</string>
+    <string name="dashboard_live">Speed</string>
+    <string name="dashboard_session">Session</string>
+    <string name="dashboard_all">All time</string>
+    <string name="dashboard_search">Name, protocol or address</string>
+    <string name="dashboard_clear">Clear search</string>
+    <string name="dashboard_none">No matching nodes</string>
+    <string name="dashboard_default">Default</string>
+    <string name="dashboard_latency">Latency</string>
+    <string name="dashboard_name">Name</string>
+    <string name="dashboard_groups">Groups</string>
+    <string name="dashboard_current">Selected node</string>
+    <string name="dashboard_untested">Untested</string>
+    <string name="dashboard_failed">Failed</string>
+    <string name="dashboard_more">Node actions</string>
+    <string name="dashboard_add">Add</string>
+    <string name="dashboard_tools">Tools</string>
+    <string name="dashboard_logs">Search logs</string>
+    <string name="dashboard_clear_logs">Clear all logs?</string>
+    <string name="dashboard_no_logs">No matching logs</string>
+    <string name="dashboard_rules">Rule name, match or outbound</string>
+    <string name="dashboard_no_rules">No matching rules</string>
+    <string name="dashboard_warnings">Warn + error</string>
+    <string name="dashboard_errors">Errors</string>
+    <string name="dashboard_every">All</string>
+    <string name="dashboard_close">Close search</string>
+</resources>

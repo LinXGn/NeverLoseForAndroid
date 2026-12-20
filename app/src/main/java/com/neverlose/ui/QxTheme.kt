@@ -31,6 +31,9 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,8 +42,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import com.google.android.material.color.MaterialColors
+import io.nekohasekai.sagernet.database.DataStore
+import io.nekohasekai.sagernet.utils.Theme
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -49,7 +58,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.nekohasekai.sagernet.R
-import java.util.Locale
 
 /** iOS / Quantumult X style palette, shared by every Never Lose screen. */
 data class QxPalette(
@@ -68,19 +76,23 @@ data class QxPalette(
     val red: Color,
 )
 
+val QxPalette.onAccent: Color
+    get() = if (accent.luminance() > 0.22f) Color(0xFF08262D) else Color.White
+
 @Composable
 fun rememberQxPalette(): QxPalette {
     val dark = androidx.compose.foundation.isSystemInDarkTheme()
-    return remember(dark) {
-        if (dark) {
+    val context = LocalContext.current
+    return remember(context, dark) {
+        val base = if (dark) {
             QxPalette(
-                background = Color(0xFF0F1117),
-                card = Color(0xFF1B1E27),
-                separator = Color(0xFF2B2F3C),
-                label = Color(0xFFF1F3F9),
-                secondaryLabel = Color(0xFFA0A5B6),
-                tertiaryLabel = Color(0xFF60657A),
-                accent = Color(0xFF8FA0F2),
+                background = Color(0xFF09141F),
+                card = Color(0xFF122331),
+                separator = Color(0xFF263C4B),
+                label = Color(0xFFF1F7FB),
+                secondaryLabel = Color(0xFFA4BAC9),
+                tertiaryLabel = Color(0xFF839BAB),
+                accent = Color(0xFF62DCC9),
                 teal = Color(0xFF62C6D0),
                 purple = Color(0xFFA895F0),
                 pink = Color(0xFFEE8AA8),
@@ -90,21 +102,29 @@ fun rememberQxPalette(): QxPalette {
             )
         } else {
             QxPalette(
-                background = Color(0xFFF3F4FA),
+                background = Color(0xFFF2F6F9),
                 card = Color(0xFFFFFFFF),
-                separator = Color(0xFFE4E6F0),
-                label = Color(0xFF1B1D26),
-                secondaryLabel = Color(0xFF7C8091),
-                tertiaryLabel = Color(0xFFB9BDCC),
-                accent = Color(0xFF4B5A94),
-                teal = Color(0xFF4FB3BF),
+                separator = Color(0xFFDDE7ED),
+                label = Color(0xFF10263A),
+                secondaryLabel = Color(0xFF536B7D),
+                tertiaryLabel = Color(0xFF728797),
+                accent = Color(0xFF006F69),
+                teal = Color(0xFF007A80),
                 purple = Color(0xFF7E6BC4),
                 pink = Color(0xFFD9648C),
-                green = Color(0xFF3FBF77),
-                orange = Color(0xFFE8933A),
-                red = Color(0xFFE5484D),
+                green = Color(0xFF08784D),
+                orange = Color(0xFFA45C09),
+                red = Color(0xFFBD3844),
             )
         }
+        val accent = when (DataStore.appTheme) {
+            0, Theme.TEAL -> base.accent
+            else -> Color(MaterialColors.getColor(context, androidx.appcompat.R.attr.colorPrimary, base.accent.toArgb()))
+        }
+        base.copy(
+            accent = accent,
+            background = if (dark && DataStore.trueBlackEnabled) Color.Black else base.background,
+        )
     }
 }
 
@@ -119,13 +139,13 @@ fun QxScaffold(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(palette.background, palette.card)))
+            .background(palette.background)
             .statusBarsPadding(),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(56.dp)
+                .heightIn(min = 60.dp)
                 .padding(horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -192,7 +212,7 @@ fun QxCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(palette.card.copy(alpha = 0.94f)),
+            .background(palette.card),
         content = content,
     )
 }
@@ -228,7 +248,7 @@ fun QxSegmented(
             ) {
                 Text(
                     text = label,
-                    color = if (selected) Color.White else palette.secondaryLabel,
+                    color = if (selected) palette.onAccent else palette.secondaryLabel,
                     fontSize = 13.sp,
                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                     maxLines = 1,
@@ -274,6 +294,7 @@ fun QxRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .heightIn(min = 54.dp)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -303,6 +324,8 @@ fun QxRow(
         if (value != null) {
             Text(
                 text = value,
+                modifier = Modifier.widthIn(max = 144.dp),
+                overflow = TextOverflow.Ellipsis,
                 color = palette.secondaryLabel,
                 fontSize = 14.sp,
                 maxLines = 1,
@@ -315,7 +338,7 @@ fun QxRow(
 
 @Composable
 fun qxSwitchColors(palette: QxPalette) = SwitchDefaults.colors(
-    checkedThumbColor = Color.White,
+    checkedThumbColor = palette.onAccent,
     checkedTrackColor = palette.accent,
     uncheckedThumbColor = Color.White,
     uncheckedTrackColor = palette.tertiaryLabel.copy(alpha = 0.45f),
@@ -476,22 +499,36 @@ fun QxInputDialog(
     )
 }
 
-fun qxFormatSpeed(bytesPerSecond: Long): String {
-    val v = bytesPerSecond.coerceAtLeast(0L)
-    return when {
-        v < 1024L -> "$v B/s"
-        v < 1024L * 1024L -> String.format(Locale.US, "%.1f KB/s", v / 1024.0)
-        v < 1024L * 1024L * 1024L -> String.format(Locale.US, "%.2f MB/s", v / 1048576.0)
-        else -> String.format(Locale.US, "%.2f GB/s", v / 1073741824.0)
-    }
-}
-
-fun qxFormatBytes(bytes: Long): String {
-    val v = bytes.coerceAtLeast(0L)
-    return when {
-        v < 1024L -> "$v B"
-        v < 1024L * 1024L -> String.format(Locale.US, "%.1f KB", v / 1024.0)
-        v < 1024L * 1024L * 1024L -> String.format(Locale.US, "%.1f MB", v / 1048576.0)
-        else -> String.format(Locale.US, "%.2f GB", v / 1073741824.0)
-    }
+@Composable
+internal fun QxSearchField(
+    value: String,
+    hint: Int,
+    palette: QxPalette,
+    onChange: (String) -> Unit,
+) {
+    val focus = remember { FocusRequester() }
+    OutlinedTextField(
+        value = value,
+        onValueChange = onChange,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).focusRequester(focus),
+        placeholder = { Text(stringResource(hint), color = palette.secondaryLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        trailingIcon = {
+            if (value.isNotEmpty()) {
+                QxIconButton(R.drawable.ic_navigation_close, stringResource(R.string.dashboard_clear),
+                    palette.secondaryLabel) { onChange("") }
+            }
+        },
+        singleLine = true,
+        shape = RoundedCornerShape(16.dp),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedTextColor = palette.label,
+            unfocusedTextColor = palette.label,
+            focusedContainerColor = palette.card,
+            unfocusedContainerColor = palette.card,
+            focusedBorderColor = palette.accent,
+            unfocusedBorderColor = palette.separator,
+            cursorColor = palette.accent,
+        ),
+    )
+    LaunchedEffect(focus) { focus.requestFocus() }
 }

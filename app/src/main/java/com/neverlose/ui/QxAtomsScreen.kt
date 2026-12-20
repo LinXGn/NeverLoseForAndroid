@@ -33,8 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -84,7 +82,7 @@ fun QxAtomsScreen(callbacks: QxAtomCallbacks) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(palette.background, palette.card)))
+            .background(palette.background)
             .statusBarsPadding()
             .navigationBarsPadding(),
     ) {
@@ -114,8 +112,8 @@ fun QxAtomsScreen(callbacks: QxAtomCallbacks) {
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 10.dp)
                 .clip(RoundedCornerShape(50))
-                .background(palette.card.copy(alpha = 0.78f))
-                .border(1.dp, Color.White.copy(alpha = 0.55f), RoundedCornerShape(50))
+                .background(palette.card)
+                .border(1.dp, palette.separator, RoundedCornerShape(50))
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -161,7 +159,7 @@ fun QxAtomsScreen(callbacks: QxAtomCallbacks) {
                 Icon(
                     painter = painterResource(R.drawable.ic_baseline_grid_3x3_24),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = palette.onAccent,
                     modifier = Modifier.size(14.dp),
                 )
             }
@@ -186,8 +184,8 @@ fun QxAtomsScreen(callbacks: QxAtomCallbacks) {
                         modifier = Modifier
                             .size(64.dp)
                             .clip(RoundedCornerShape(20.dp))
-                            .background(palette.card.copy(alpha = 0.72f))
-                            .border(1.dp, Color.White.copy(alpha = 0.55f), RoundedCornerShape(20.dp))
+                            .background(palette.card)
+                            .border(1.dp, palette.separator, RoundedCornerShape(20.dp))
                             .clickable {
                                 atom.onClick()
                             },

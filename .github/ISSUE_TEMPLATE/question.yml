@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        想找最新版本？正式版在 [Releases](https://github.com/HatsuneMikuUwU/MikuBoxForAndroid/releases)，预览版在 [Actions → Preview Build](https://github.com/HatsuneMikuUwU/MikuBoxForAndroid/actions/workflows/pre_build.yml)。
-        Looking for the latest build? Stable builds are on [Releases](https://github.com/HatsuneMikuUwU/MikuBoxForAndroid/releases), preview builds on [Actions → Preview Build](https://github.com/HatsuneMikuUwU/MikuBoxForAndroid/actions/workflows/pre_build.yml).
+        想找最新版本？正式版在 [Releases](https://github.com/LinXGn/NeverLoseForAndroid/releases)，预览版在 [Actions → Preview Build](https://github.com/LinXGn/NeverLoseForAndroid/actions/workflows/pre_build.yml)。
+        Looking for the latest build? Stable builds are on [Releases](https://github.com/LinXGn/NeverLoseForAndroid/releases), preview builds on [Actions → Preview Build](https://github.com/LinXGn/NeverLoseForAndroid/actions/workflows/pre_build.yml).
 
   - type: checkboxes
     id: checks

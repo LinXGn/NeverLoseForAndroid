@@ -7,14 +7,14 @@ import androidx.core.content.FileProvider
 import io.nekohasekai.sagernet.BuildConfig
 import java.io.File
 
-/**
- * Bundled Mieru plugin (3.40.0, arm64-v8a, package moe.matsuri.exe.mieru).
- * The NekoBox/MikuBox plugin model requires the plugin to live in its own package,
- * so the APK ships inside assets and is handed to the system installer on demand.
- */
 object MieruPlugin {
     const val PACKAGE = "moe.matsuri.exe.mieru"
     private const val ASSET = "mieru/mieru-plugin-3.40.0-arm64-v8a.apk"
+
+    fun isBundled(context: Context): Boolean =
+        "arm64-v8a" in android.os.Build.SUPPORTED_ABIS && runCatching {
+            context.assets.open(ASSET).use { true }
+        }.getOrDefault(false)
 
     fun isInstalled(context: Context): Boolean = try {
         context.packageManager.getPackageInfo(PACKAGE, 0)

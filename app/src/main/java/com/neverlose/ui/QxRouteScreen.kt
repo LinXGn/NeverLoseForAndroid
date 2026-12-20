@@ -21,6 +21,10 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -65,11 +69,32 @@ fun QxRouteScreen(
         return
     }
 
+    var searching by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    fun closeSearch() {
+        searching = false
+        query = ""
+    }
+    BackHandler(enabled = searching) { closeSearch() }
+    val scroll = rememberLazyListState()
+    LaunchedEffect(query, searching) { scroll.scrollToItem(0) }
+    val visibleRules = remember(state.rules, query) {
+        val term = query.trim()
+        state.rules.withIndex().filter { (_, rule) ->
+            term.isEmpty() || rule.name.contains(term, true) ||
+                rule.summary.contains(term, true) || rule.outboundLabel.contains(term, true)
+        }
+    }
     QxScaffold(
         title = stringResource(R.string.qx_route_title),
         palette = palette,
         onBack = onBack,
         actions = {
+            QxIconButton(
+                if (searching) R.drawable.ic_navigation_close else R.drawable.ic_search_black_24,
+                stringResource(if (searching) R.string.dashboard_close else R.string.dashboard_rules),
+                palette.accent,
+            ) { if (searching) closeSearch() else searching = true }
             QxIconButton(
                 icon = R.drawable.ic_av_playlist_add,
                 contentDescription = stringResource(R.string.qx_add_rule),
@@ -136,7 +161,11 @@ fun QxRouteScreen(
             }
         },
     ) {
+        if (searching) {
+            QxSearchField(query, R.string.dashboard_rules, palette) { query = it }
+        }
         LazyColumn(
+            state = scroll,
             modifier = Modifier
                 .fillMaxSize()
                 .navigationBarsPadding(),
@@ -185,20 +214,21 @@ fun QxRouteScreen(
                     )
                 }
             }
-            if (state.rules.isEmpty()) {
+            if (visibleRules.isEmpty()) {
                 item(key = "empty") {
                     Text(
-                        text = stringResource(R.string.qx_route_empty),
+                        text = stringResource(if (state.rules.isEmpty()) R.string.qx_route_empty else R.string.dashboard_no_rules),
                         color = palette.secondaryLabel,
                         fontSize = 14.sp,
                         modifier = Modifier.padding(vertical = 40.dp, horizontal = 8.dp),
                     )
                 }
             }
-            itemsIndexed(state.rules, key = { _, item -> item.id }) { index, rule ->
+            itemsIndexed(visibleRules, key = { _, item -> item.value.id }) { _, (index, rule) ->
                 QxRuleCard(
                     rule = rule,
-                    index = index,
+                    canMoveUp = query.isBlank() && index > 0,
+                    canMoveDown = query.isBlank() && index < state.rules.lastIndex,
                     palette = palette,
                     menuExpanded = menuFor == rule.id,
                     onDismissMenu = { menuFor = null },
@@ -213,7 +243,8 @@ fun QxRouteScreen(
 @Composable
 private fun QxRuleCard(
     rule: RuleItemUi,
-    index: Int,
+    canMoveUp: Boolean,
+    canMoveDown: Boolean,
     palette: QxPalette,
     menuExpanded: Boolean,
     onDismissMenu: () -> Unit,
@@ -273,7 +304,7 @@ private fun QxRuleCard(
                     onDismissRequest = onDismissMenu,
                     containerColor = palette.card,
                 ) {
-                    if (index > 0) {
+                    if (canMoveUp) {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.qx_move_up), color = palette.label) },
                             onClick = {
@@ -282,7 +313,7 @@ private fun QxRuleCard(
                             },
                         )
                     }
-                    if (index < Int.MAX_VALUE) {
+                    if (canMoveDown) {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.qx_move_down), color = palette.label) },
                             onClick = {

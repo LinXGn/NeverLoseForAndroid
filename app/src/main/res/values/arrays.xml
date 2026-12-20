@@ -77,79 +77,9 @@
         <item>nl_shape_very_sunny</item>
     </string-array>
 
-    <string-array name="banner_character_entries">
-        <item>Deep Sea Girl</item>
-        <item>Mesmerizer</item>
-        <item>Rabbit Hole</item>
-        <item>Cinnaqx</item>
-        <item>Magical Mirai 2024</item>
-        <item>Racing Qx 2025</item>
-        <item>Snow Qx 2025</item>
-        <item>Sakura Qx</item>
-        <item>Symphony 2022</item>
-        <item>Cherry Pop</item>
-        <item>Retry Now</item>
-        <item>Qx V6</item>
-        <item>Qx Super Pack</item>
-        <item>Qx V4</item>
-        <item>Qx V3</item>
-        <item>Qx V3 English</item>
-        <item>Qx V2</item>
-        <item>Qx V2 Append</item>
-        <item>Qx V2 Chinese</item>
-        <item>Classic QxBox</item>
-    </string-array>
 
-    <string-array name="banner_character_values">
-        <item>nl_icon_deep_sea_girl</item>
-        <item>nl_icon_mesmerizer</item>
-        <item>nl_icon_rabbit_hole</item>
-        <item>nl_icon_cinnaqx</item>
-        <item>nl_icon_magical_mirai_2024</item>
-        <item>nl_icon_racing_qx_2025</item>
-        <item>nl_icon_snow_qx_2025</item>
-        <item>nl_icon_sakura</item>
-        <item>nl_icon_symphony_2022</item>
-        <item>nl_icon_cherry_pop</item>
-        <item>nl_icon_retry_now</item>
-        <item>nl_banner_qx_v6</item>
-        <item>nl_banner_qx_super_pack</item>
-        <item>nl_banner_qx_v4</item>
-        <item>nl_banner_qx_v3</item>
-        <item>nl_banner_qx_v3_english</item>
-        <item>nl_banner_qx_v2</item>
-        <item>nl_banner_qx_v2_append</item>
-        <item>nl_banner_qx_v2_chinese</item>
-        <item>nl_banner_image_2</item>
-    </string-array>
 
-    <string-array name="banner_theme_entries">
-        <item>@string/banner_theme_home</item>
-        <item>@string/banner_theme_stage</item>
-        <item>@string/banner_theme_wardrobe</item>
-        <item>@string/banner_theme_author</item>
-        <item>@string/banner_theme_sheet</item>
-        <item>@string/banner_theme_selected</item>
-        <item>@string/banner_theme_about</item>
-        <item>@string/banner_theme_miracle</item>
-        <item>@string/banner_theme_splash</item>
-        <item>@string/banner_theme_lakeside</item>
-        <item>@string/banner_theme_iconic</item>
-    </string-array>
 
-    <string-array name="banner_theme_values">
-        <item>nl_banner_home</item>
-        <item>nl_banner_stage</item>
-        <item>nl_banner_theme</item>
-        <item>nl_banner_author</item>
-        <item>nl_banner_sheet</item>
-        <item>nl_banner_selected</item>
-        <item>nl_banner_image_about</item>
-        <item>nl_banner_image</item>
-        <item>nl_banner_splash</item>
-        <item>nl_banner_lakeside</item>
-        <item>nl_banner_profile</item>
-    </string-array>
 	
     <string-array name="app_font_entries">
         <item>@string/language_system_default</item>
@@ -185,19 +115,6 @@
         <item>style10</item>
     </string-array>
 
-    <string-array name="nl_random_text">
-    	<item>@string/nl_banner_summary</item>
-        <item>@string/nl_banner_summary_1</item>
-        <item>@string/nl_banner_summary_2</item>
-        <item>@string/nl_banner_summary_3</item>
-        <item>@string/nl_banner_summary_4</item>
-        <item>@string/nl_banner_summary_5</item>
-        <item>@string/nl_banner_summary_6</item>
-        <item>@string/nl_banner_summary_7</item>
-        <item>@string/nl_banner_summary_8</item>
-        <item>@string/nl_banner_summary_9</item>
-        <item>@string/nl_banner_summary_10</item>
-    </string-array>
 
     <string-array name="fab_style_entry">
         <item>@string/end</item>

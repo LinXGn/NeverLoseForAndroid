@@ -1,5 +1,13 @@
 package com.neverlose.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -88,8 +96,10 @@ fun QxSettingsScreen(
     }
     val nightModes = remember { paired(R.array.night_mode, R.array.int_array_4) }
     val languageOptions = remember { paired(R.array.language_entry, R.array.language_value) }
-    val themeOptions = remember {
+    val defaultThemeName = stringResource(R.string.qx_internal_name)
+    val themeOptions = remember(defaultThemeName) {
         listOf(
+            defaultThemeName to "0",
             "Red" to Theme.RED.toString(),
             "Pink" to Theme.PINK.toString(),
             "Purple" to Theme.PURPLE.toString(),
@@ -253,57 +263,77 @@ private fun QxSettingsRootPage(
             QxCard(palette = palette) {
                 QxRow(
                     title = stringResource(R.string.qx_general),
+                    leading = { SettingsIcon(R.drawable.ic_action_settings, palette.accent) },
                     value = serviceLabel,
                     palette = palette,
                     onClick = { onOpenPage("general") },
                     trailing = { QxChevron(palette) },
                 )
-                QxDivider(palette)
+                QxDivider(palette, inset = 60.dp)
                 QxRow(
                     title = stringResource(R.string.qx_network),
+                    leading = { SettingsIcon(R.drawable.ic_wifi, palette.teal) },
                     palette = palette,
                     onClick = { onOpenPage("network") },
                     trailing = { QxChevron(palette) },
                 )
-                QxDivider(palette)
+                QxDivider(palette, inset = 60.dp)
                 QxRow(
                     title = stringResource(R.string.qx_main_dns),
-                    value = state.remoteDns.take(28),
+                    leading = { SettingsIcon(R.drawable.ic_action_dns, palette.purple) },
+                    value = state.remoteDns,
                     palette = palette,
                     onClick = { onOpenPage("dns") },
                     trailing = { QxChevron(palette) },
                 )
-                QxDivider(palette)
+                QxDivider(palette, inset = 60.dp)
                 QxRow(
                     title = stringResource(R.string.qx_rules),
+                    leading = { SettingsIcon(R.drawable.ic_maps_directions, palette.orange) },
                     palette = palette,
                     onClick = { onOpenPage("rules") },
                     trailing = { QxChevron(palette) },
                 )
-                QxDivider(palette)
+            }
+        }
+        item(key = "preferences") {
+            QxCard(palette = palette) {
                 QxRow(
                     title = stringResource(R.string.qx_appearance),
+                    leading = { SettingsIcon(R.drawable.ic_baseline_color_lens_24, palette.pink) },
                     palette = palette,
                     onClick = { onOpenPage("appearance") },
                     trailing = { QxChevron(palette) },
                 )
-                QxDivider(palette)
+                QxDivider(palette, inset = 60.dp)
                 QxRow(
                     title = stringResource(R.string.qx_other),
+                    leading = { SettingsIcon(R.drawable.baseline_construction_24, palette.secondaryLabel) },
                     palette = palette,
                     onClick = { onOpenPage("other") },
                     trailing = { QxChevron(palette) },
                 )
-                QxDivider(palette)
+                QxDivider(palette, inset = 60.dp)
                 QxRow(
                     title = stringResource(R.string.qx_about),
-                    value = stringResource(R.string.qx_internal_name),
+                    leading = { SettingsIcon(R.drawable.ic_baseline_info_24, palette.accent) },
+                    value = BuildConfig.VERSION_NAME,
                     palette = palette,
                     onClick = { onOpenPage("about") },
                     trailing = { QxChevron(palette) },
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun SettingsIcon(icon: Int, tint: Color) {
+    Box(
+        modifier = Modifier.size(34.dp).background(tint.copy(alpha = .12f), RoundedCornerShape(11.dp)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = tint, modifier = Modifier.size(19.dp))
     }
 }
 

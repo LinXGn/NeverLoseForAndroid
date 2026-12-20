@@ -222,9 +222,7 @@ class ConfigurationFragment @JvmOverloads constructor(
                         onSelectProfile = { entity ->
                             if (DataStore.selectedProxy != entity.id) {
                                 DataStore.selectedProxy = entity.id
-                            }
-                            if (DataStore.serviceState.canStop) {
-                                SagerNet.reloadService()
+                                if (DataStore.serviceState.canStop) SagerNet.reloadService()
                             }
                         },
                         onEditProfile = { entity ->

@@ -53,7 +53,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.neko.widget.BannerSettingsCharacterImageView
 import io.nekohasekai.sagernet.BuildConfig
 import io.nekohasekai.sagernet.GroupOrder
 import io.nekohasekai.sagernet.R
@@ -153,7 +152,7 @@ fun OtherMenuSheetContent(
     QxSheetContainer {
         QxCompactSheetBanner(
             title = stringResource(R.string.menu_configuration),
-            subtitle = stringResource(R.string.nl_author_summary),
+            subtitle = stringResource(R.string.qx_internal_name),
         )
 
         Spacer(Modifier.height(14.dp))
@@ -481,7 +480,7 @@ fun QxNavigationSheetContent(
     QxSheetContainer {
         QxCompactSheetBanner(
             title = "${stringResource(R.string.app_name)} · ${BuildConfig.VERSION_NAME}",
-            subtitle = stringResource(R.string.nl_author_summary),
+            subtitle = stringResource(R.string.qx_nav_home),
         )
 
         Spacer(Modifier.height(14.dp))

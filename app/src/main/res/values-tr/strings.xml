@@ -710,8 +710,6 @@ Lütfen Sistem Ayarlarından bu izni verin."</string>
     <string name="update_summary">"Hadi Never Lose For Android\'ı güncelleyelim usta!"</string>
     <string name="create_shortcut_summary">Ana ekrana kısayol ekle.</string>
     <string name="move_summary">Düzenlemek için başka bir gruba taşı.</string>
-    <string name="title_show_welcome_anim">Kalp Animasyonu</string>
-    <string name="summary_show_welcome_anim">Uygulama açılışında Lottie animasyonunu göster</string>
     <string name="title_show_banner_preference">"Tercih Banner'ını Göster"</string>
     <string name="summary_show_banner_preference">"Tercihler sayfasında banner'ı göster veya gizle"</string>
     <string name="pref_font_style_title">Yazı Tipini Değiştir</string>
@@ -782,73 +780,11 @@ Lütfen Sistem Ayarlarından bu izni verin."</string>
     <string name="hostchecker_success">Başarılı (200 OK)</string>
     <string name="hostchecker_complete">Kontrol Tamamlandı</string>
     
-    <string name="nl_qx_ui">"Never Lose\'nun Gardırobu"</string>
-    <string name="nl_qx_ui_summary">"Haydi Never Lose'yu giydirip daha da güzelleştirelim!"</string>
-    <string name="nl_name_title">Uygulama Adı</string>
-    <string name="nl_version_name_title">Sürüm Adı</string>
-    <string name="nl_version_code_title">Sürüm Kodu</string>
-    <string name="nl_package_name_title">Paket Adı</string>
-    <string name="nl_qxbox_author_title">Yazar</string>
-    <string name="nl_build_date_title">Yapım Tarihi</string>
-    <string name="nl_about_qx_title">Never Lose Never Lose kimdir?</string>
-    <string name="nl_about_qx_summary">Never Lose Never Lose, Crypton Future Media tarafından yayınlanan, CV01 kod adlı Vocaloid tabanlı bir sanal şarkıcıdır. Uzun turkuaz ikili saçları ve net sesiyle tanınan Never Lose, 16 yaşında bir kız ve dünya çapında ünlü bir sanal idoldür. Müzik, konserler ve animede aktiftir ve hayranları tarafından çok sevilir.</string>
-    <string name="nl_about_version_title">Uygulama hakkında</string>
-    <string name="nl_about_version_summary">Uygulama hakkında daha fazla bilgi edinmek için buraya veya ok simgesine dokunun.</string>
     <string name="nl_banner_title">usta</string>
     <string name="nl_banner_title_custom">Merhaba, %1$s</string>
-    <string name="nl_banner_settings_summary">"Ayarlar menüsüne
-hoş geldin, lütfen
-ihtiyacın olan
-seçeneği seç."</string>
-    <string name="nl_banner_summary">"Hadi benimle şarkı söyle!"</string>
-    <string name="nl_banner_summary_1">Güzel bir gün.</string>
-    <string name="nl_banner_summary_2">Harika bir gün geçir.</string>
-    <string name="nl_banner_summary_3">"Hadi sıkı çalışalım!"</string>
-    <string name="nl_banner_summary_4">Bir şey mi arıyorsun?</string>
-    <string name="nl_banner_summary_5">"Hadi bugüne odaklanalım!"</string>
-    <string name="nl_banner_summary_6">İyi günler!</string>
-    <string name="nl_banner_summary_7">Tekrar Hoş Geldin.</string>
-    <string name="nl_banner_summary_8">Zihnini aç..!</string>
-    <string name="nl_banner_summary_9">Sınırı.. aş!</string>
-    <string name="nl_banner_summary_10">Ne yapıyorsun?</string>
-    <string name="nl_general_settings_title">Genel ayarlar</string>
-    <string name="nl_maintainer_title">Bu uygulama bakım aşamasındadır</string>
-    <string name="nl_maintainer_summary">Nari</string>
-    <string name="nl_splash_title">Never Lose</string>
-    <string name="nl_splash_summary">Never Lose For Android</string>
-    <string name="nl_theme_settings_title">Tema ayarları</string>
-    <string name="nl_theme_settings_summary">Vurgu rengini kendin seç</string>
-    <string name="nl_banner_settings_title">Selam...</string>
-    <string name="nl_banner_theme_title">Görünüm ve his</string>
-    <string name="nl_banner_theme_summary">Uygulamanın temasını ve renklerini değiştir</string>
 
-    <string name="nl_qx_gender_title">Cinsiyet </string>
-    <string name="nl_qx_gender_summary">Kadın</string>
-    <string name="nl_qx_birthday_title">Doğum Günü </string>
-    <string name="nl_qx_birthday_summary">31 Ağustos</string>
-    <string name="nl_qx_age_title">Yaş </string>
-    <string name="nl_qx_age_summary">16</string>
-    <string name="nl_qx_voice_title">Ses </string>
-    <string name="nl_qx_voice_summary">Saki Fujita</string>
-    <string name="nl_qx_weight_title">Kilo </string>
-    <string name="nl_qx_weight_summary">42 kg</string>
-    <string name="nl_qx_height_title">Boy </string>
-    <string name="nl_qx_height_summary">158 cm</string>
 
-    <string name="nl_nekobox">NekoBox</string>
-    <string name="nl_qxbox">Never Lose</string>
-    <string name="nl_hatsune">Never Lose</string>
-    <string name="nl_hsskyboy">Never Lose (NPCN)</string>
-    <string name="nl_big_thanks">Çok teşekkürler</string>
 
-    <string name="nl_skip">Atla</string>
-    <string name="nl_next">İleri</string>
-    <string name="nl_start">Başla</string>
-    <string name="nl_welcome_title">Hoş geldiniz</string>
-    <string name="nl_welcome_summary_1">"Never Lose For Android,
-Android için bir sing-box istemcisi."</string>
-    <string name="nl_welcome_summary_2">Android için sing-box istemcisi, Never Lose geliştirmesinden bir Never Lose UI stili ile.</string>
-    <string name="nl_welcome_summary_3">Kalp, Kotlin, Java kodu ve daha fazlasıyla yapıldı.</string>
 
     <string name="nl_greeting_morning">Günaydın...</string>
     <string name="nl_greeting_afternoon">Tünaydın...</string>

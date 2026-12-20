@@ -61,28 +61,28 @@
     </declare-styleable>
 
     <declare-styleable name="SwitchButton">
-        <attr name="uwuThumbDrawable" format="reference"/>
-        <attr name="uwuThumbColor" format="color|reference"/>
-        <attr name="uwuThumbMargin" format="dimension|reference"/>
-        <attr name="uwuThumbMarginTop" format="dimension|reference"/>
-        <attr name="uwuThumbMarginBottom" format="dimension|reference"/>
-        <attr name="uwuThumbMarginLeft" format="dimension|reference"/>
-        <attr name="uwuThumbMarginRight" format="dimension|reference"/>
-        <attr name="uwuThumbWidth" format="dimension|reference"/>
-        <attr name="uwuThumbHeight" format="dimension|reference"/>
-        <attr name="uwuThumbRadius" format="dimension|reference"/>
-        <attr name="uwuBackRadius" format="dimension|reference"/>
-        <attr name="uwuBackDrawable" format="reference"/>
-        <attr name="uwuBackColor" format="color|reference"/>
-        <attr name="uwuFadeBack" format="boolean"/>
-        <attr name="uwuThumbRangeRatio" format="float"/>
-        <attr name="uwuAnimationDuration" format="integer"/>
-        <attr name="uwuTintColor" format="color|reference"/>
-        <attr name="uwuTextOn" format="string"/>
-        <attr name="uwuTextOff" format="string"/>
-        <attr name="uwuTextThumbInset" format="dimension"/>
-        <attr name="uwuTextExtra" format="dimension"/>
-        <attr name="uwuTextAdjust" format="dimension"/>
+        <attr name="nlSwitchThumbDrawable" format="reference"/>
+        <attr name="nlSwitchThumbColor" format="color|reference"/>
+        <attr name="nlSwitchThumbMargin" format="dimension|reference"/>
+        <attr name="nlSwitchThumbMarginTop" format="dimension|reference"/>
+        <attr name="nlSwitchThumbMarginBottom" format="dimension|reference"/>
+        <attr name="nlSwitchThumbMarginLeft" format="dimension|reference"/>
+        <attr name="nlSwitchThumbMarginRight" format="dimension|reference"/>
+        <attr name="nlSwitchThumbWidth" format="dimension|reference"/>
+        <attr name="nlSwitchThumbHeight" format="dimension|reference"/>
+        <attr name="nlSwitchThumbRadius" format="dimension|reference"/>
+        <attr name="nlSwitchBackRadius" format="dimension|reference"/>
+        <attr name="nlSwitchBackDrawable" format="reference"/>
+        <attr name="nlSwitchBackColor" format="color|reference"/>
+        <attr name="nlSwitchFadeBack" format="boolean"/>
+        <attr name="nlSwitchThumbRangeRatio" format="float"/>
+        <attr name="nlSwitchAnimationDuration" format="integer"/>
+        <attr name="nlSwitchTintColor" format="color|reference"/>
+        <attr name="nlSwitchTextOn" format="string"/>
+        <attr name="nlSwitchTextOff" format="string"/>
+        <attr name="nlSwitchTextThumbInset" format="dimension"/>
+        <attr name="nlSwitchTextExtra" format="dimension"/>
+        <attr name="nlSwitchTextAdjust" format="dimension"/>
     </declare-styleable>
 
     <declare-styleable name="ExpandableView">

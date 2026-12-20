@@ -11,7 +11,7 @@
         app:useSimpleSummaryProvider="true" />
     
     <PreferenceCategory
-        app:title="@string/nl_general_settings_title">
+        app:title="@string/qx_general">
         <SwitchPreference
             android:layout="@layout/nl_top_switch"
             android:widgetLayout="@layout/nl_switch"

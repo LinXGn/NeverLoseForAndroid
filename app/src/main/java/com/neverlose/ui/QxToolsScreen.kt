@@ -1,21 +1,20 @@
 package com.neverlose.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -31,9 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -90,40 +87,9 @@ fun QxToolsScreen(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 104.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item(key = "hero") {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(Brush.linearGradient(listOf(palette.accent, palette.purple)))
-                        .padding(horizontal = 18.dp, vertical = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = "∞",
-                        color = Color.White,
-                        fontSize = 46.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "无限工具箱",
-                            color = Color.White,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Text(
-                            text = "更快 · 更稳 · 更轻",
-                            color = Color.White.copy(alpha = 0.8f),
-                            fontSize = 12.sp,
-                        )
-                    }
-                }
-            }
             tools.chunked(2).forEachIndexed { rowIndex, pair ->
                 item(key = "tools_$rowIndex") {
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         pair.forEach { tool ->
                             QxToolCard(
                                 modifier = Modifier.weight(1f),
@@ -139,16 +105,23 @@ fun QxToolsScreen(
             item(key = "mieru") {
                 val context = LocalContext.current
                 val installed = remember { MieruPlugin.isInstalled(context) }
+                val bundled = remember { MieruPlugin.isBundled(context) }
                 QxCard(palette = palette) {
                     QxRow(
                         title = "Mieru 插件",
-                        subtitle = if (installed) {
-                            "已安装 · 点击重新安装或更新"
-                        } else {
-                            "内置 3.40.0 (arm64-v8a) · 点击安装"
+                        subtitle = when {
+                            installed -> "已安装"
+                            bundled -> "3.40.0 · arm64-v8a · 点击安装"
+                            else -> "当前安装包未包含适用的插件"
                         },
                         palette = palette,
-                        onClick = { MieruPlugin.install(context) },
+                        onClick = if (bundled) {
+                            {
+                                runCatching { MieruPlugin.install(context) }.onFailure {
+                                    android.widget.Toast.makeText(context, "无法打开安装程序", android.widget.Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        } else null,
                         leading = {
                             Icon(
                                 painter = painterResource(R.drawable.ic_hardware_router),
@@ -157,7 +130,7 @@ fun QxToolsScreen(
                                 modifier = Modifier.size(20.dp),
                             )
                         },
-                        trailing = { QxChevron(palette) },
+                        trailing = { if (bundled) QxChevron(palette) },
                     )
                 }
             }
@@ -265,9 +238,9 @@ private fun QxToolCard(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
-            .background(palette.card.copy(alpha = 0.86f))
-            .border(1.dp, Color.White.copy(alpha = 0.55f), RoundedCornerShape(18.dp))
+            .fillMaxHeight()
+            .clip(RoundedCornerShape(20.dp))
+            .background(palette.card)
             .clickable(onClick = onClick)
             .padding(14.dp),
     ) {
@@ -280,7 +253,7 @@ private fun QxToolCard(
         ) {
             Icon(
                 painter = painterResource(tool.icon),
-                contentDescription = tool.label,
+                contentDescription = null,
                 tint = palette.accent,
                 modifier = Modifier.size(22.dp),
             )
@@ -298,7 +271,8 @@ private fun QxToolCard(
         Text(
             text = tool.desc,
             color = palette.secondaryLabel,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
+            lineHeight = 17.sp,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )

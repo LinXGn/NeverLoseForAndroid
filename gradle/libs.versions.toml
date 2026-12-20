@@ -21,7 +21,6 @@ material = "1.14.0"
 gson = "2.13.1"
 
 preferencex = "1.1.0"
-lottie = "4.2.2"
 glide = "5.0.5"
 ucrop = "2.2.11"
 speedviewlib = "1.6.1"
@@ -92,7 +91,6 @@ preferencex-simplemenu = { module = "com.takisoft.preferencex:preferencex-simple
 recyclerview-fastscroll = { module = "com.simplecityapps:recyclerview-fastscroll", version.ref = "recyclerviewFastscroll" }
 
 # Media, Editor & Tools
-lottie = { module = "com.airbnb.android:lottie", version.ref = "lottie" }
 glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
 ucrop = { module = "com.github.yalantis:ucrop", version.ref = "ucrop" }
 speedviewlib = { module = "com.github.anastr:speedviewlib", version.ref = "speedviewlib" }

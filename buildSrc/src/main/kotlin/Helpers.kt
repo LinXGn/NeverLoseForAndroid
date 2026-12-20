@@ -204,7 +204,7 @@ fun Project.setupApp() {
 
         flavorDimensions += "vendor"
         productFlavors {
-            create("mikubox")
+            create("standard")
             create("preview") {
                 buildConfigField(
                     "String",
@@ -219,15 +219,15 @@ fun Project.setupApp() {
                 this as BaseVariantOutputImpl
                 outputFileName = outputFileName
                     .replace(project.name, "NeverLose-$versionName")
-                    .replace("-mikubox", "")
+                    .replace("-standard", "")
                     .replace("-preview", "")
                     .replace("-release", "")
             }
         }
 
         for (abi in listOf("Arm64", "Arm", "X64")) {
-            tasks.create("assemble" + abi + "MikuboxRelease") {
-                dependsOn("assembleMikuboxRelease")
+            tasks.create("assemble" + abi + "StandardRelease") {
+                dependsOn("assembleStandardRelease")
             }
         }
 

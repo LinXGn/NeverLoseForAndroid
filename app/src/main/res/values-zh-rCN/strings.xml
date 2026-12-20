@@ -9,12 +9,12 @@
     <string name="logcat">导出调试信息</string>
     <string name="menu_configuration">配置</string>
     <string name="menu_group">分组应用</string>
-    <string name="menu_about">关于Never Lose</string>
+    <string name="menu_about">关于 Never Lose</string>
     <string name="group_default">未分组</string>
     <string name="quick_toggle">切换</string>
     <!-- group -->
     <string name="group_name">分组名</string>
-    <string name="group_update">叼新版</string>
+    <string name="group_update">更新分组</string>
     <string name="group_subscription_link">订阅链接</string>
     <string name="group_name_required">需要分组名称</string>
     <string name="group_create">创建分组</string>
@@ -26,19 +26,19 @@
     <string name="group_status_proxies">%d 个线路</string>
     <string name="group_status_proxies_subscription" formatted="false">%d 个线路 | 更新于 %s</string>
     <string name="group_no_difference">%s: 没有变化</string>
-    <string name="group_updated" formatted="false">%s：叼回来 %d 条线路</string>
+    <string name="group_updated" formatted="false">%s：已更新 %d 个节点</string>
     <string name="group_show_diff">变化</string>
     <string name="group_delete_confirm_prompt">真的要删掉这个分组应用吗？</string>
     <string name="group_added">新增:\n%s</string>
     <string name="group_changed">更新:\n%s</string>
-    <string name="group_deleted">拍飞：\n%s</string>
+    <string name="group_deleted">已删除：\n%s</string>
     <string name="service_mode">运行方式</string>
     <string name="service_mode_proxy">仅代理</string>
     <string name="port_proxy">混合端口</string>
     <string name="port_http">HTTP 代理端口</string>
     <string name="port_local_dns">本地 DNS 端口</string>
     <string name="allow_access">允许局域网连进来</string>
-    <string name="allow_access_sum">绑到 0.0.0.0，局域网能摸到~</string>
+    <string name="allow_access_sum">监听 0.0.0.0，允许局域网内的设备访问</string>
     <string name="cag_dns">DNS 小设置</string>
     <string name="cag_route">路由设置</string>
     <string name="inbound_settings">入站小设置</string>
@@ -51,10 +51,10 @@
     <string name="traffic">%1$s↑ %2$s↓</string>
     <string name="speed_detail">Never Lose: %1$s↑ %2$s↓\n直连: %3$s↑ %4$s↓</string>
     <string name="speed">%s/s</string>
-    <string name="connection_test_testing">嗅嗅中…</string>
-    <string name="connection_test_available">通啦！HTTPS 握手 %dms</string>
-    <string name="connection_test_error">翻车啦：%s</string>
-    <string name="connection_test_fail">网络没通呀</string>
+    <string name="connection_test_testing">正在测试…</string>
+    <string name="connection_test_available">HTTPS 握手耗时 %d ms</string>
+    <string name="connection_test_error">连接失败：%s</string>
+    <string name="connection_test_fail">网络不可用</string>
     <string name="connection_test_error_status_code">错误代码: #%d</string>
     <!-- proxy category -->
     <string name="profile_name">配置名称</string>
@@ -79,41 +79,41 @@
     <!-- feature category -->
     <string name="ipv6">IPv6</string>
     <string name="metered">按流量计费</string>
-    <string name="metered_summary">让系统以为这个 VPN 要花流量钱~</string>
+    <string name="metered_summary">将 VPN 标记为按流量计费的网络</string>
     <string name="menu_route">路由</string>
     <string name="proxied_apps">走代理的小应用</string>
     <string name="proxied_apps_summary">挑哪些应用走Never Lose的线路</string>
     <string name="on">打开</string>
-    <string name="off">关掉</string>
-    <string name="search_apps">嗅嗅找找…</string>
+    <string name="off">关闭</string>
+    <string name="search_apps">搜索应用</string>
     <string name="scanning">扫描中…</string>
     <string name="invert_selections">反选</string>
-    <string name="clear_selections">都不要了</string>
+    <string name="clear_selections">清除选择</string>
     <string name="bypass_apps">绕过</string>
     <string name="show_system_apps">显示系统应用</string>
-    <string name="auto_connect">自动连上</string>
-    <string name="auto_connect_summary">开机或更新后Never Lose会自己连上~</string>
+    <string name="auto_connect">自动连接</string>
+    <string name="auto_connect_summary">开机或更新后自动连接</string>
     <string name="direct_boot_aware">允许在解锁前启动</string>
     <string name="direct_boot_aware_summary">您正在使用的服务器可能会受到更少的保护</string>
     <!-- notification category -->
     <string name="service_vpn">VPN 服务</string>
     <string name="service_proxy">代理服务</string>
     <string name="forward_success">连接已建立</string>
-    <string name="invalid_server">服务器地址不对呀</string>
-    <string name="service_failed">翻车啦：</string>
+    <string name="invalid_server">服务器地址无效</string>
+    <string name="service_failed">服务启动失败：</string>
     <string name="stop">停止</string>
-    <string name="stopping">Never Lose收爪中…</string>
+    <string name="stopping">正在断开…</string>
     <string name="vpn_error">%s</string>
     <string name="vpn_permission_denied">VPN 服务权限请求被拒绝</string>
     <string name="reboot_required">无法启动 VPN 服务, 您可能需要重启您的设备.</string>
     <!-- alert category -->
-    <string name="profile_empty">先挑一个节点呀</string>
+    <string name="profile_empty">请先选择节点</string>
     <string name="connect">连接</string>
     <string name="clipboard_empty">剪切板没有内容</string>
     <!-- menu category -->
     <string name="settings">应用</string>
-    <string name="edit">改一改</string>
-    <string name="share">分你一份</string>
+    <string name="edit">编辑</string>
+    <string name="share">分享</string>
     <string name="add_profile">添加服务器配置</string>
     <string name="action_create_group">空白组</string>
     <string name="action_from_link">添加订阅</string>
@@ -127,22 +127,22 @@
     <string name="action_import_msg">导入成功!</string>
     <string name="action_import_err">导入失败.</string>
     <string name="profile_config">服务器配置</string>
-    <string name="delete">拍飞</string>
-    <string name="delete_confirm_prompt">真的要拍飞这条线路吗？</string>
+    <string name="delete">删除</string>
+    <string name="delete_confirm_prompt">确定删除此节点？</string>
     <string name="share_qr_nfc">二维码</string>
     <string name="add_profile_methods_scan_qr_code">扫描二维码</string>
     <string name="add_profile_methods_manual_settings">手动输入</string>
     <plurals name="removed">
-        <item quantity="other">拍飞了 %d 条线路</item>
+        <item quantity="other">删除了 %d 条线路</item>
    </plurals>
     <plurals name="added">
-        <item quantity="other">叼回来 %d 条线路</item>
+        <item quantity="other">已更新 %d 个节点</item>
    </plurals>
     <string name="undo">还原</string>
     <!-- status -->
-    <string name="connecting">Never Lose在连线路…</string>
-    <string name="vpn_connected">连上啦，点这里嗅嗅</string>
-    <string name="not_connected">还没连呀</string>
+    <string name="connecting">正在连接…</string>
+    <string name="vpn_connected">已连接，点按检查连接</string>
+    <string name="not_connected">未连接</string>
     <!-- subscriptions -->
     <string name="subscriptions">订阅</string>
     <string name="cleartext_http_warning">纯文本 HTTP 流量并不安全</string>
@@ -190,7 +190,7 @@
     <string name="insecure">不安全</string>
     <string name="deprecated">已废弃</string>
     <string name="show_direct_speed">直连也报速</string>
-    <string name="show_direct_speed_sum">通知里也报一下直连的速度~</string>
+    <string name="show_direct_speed_sum">在通知中显示直连速率</string>
     <string name="select_profile">选择配置</string>
     <string name="proxy_chain">链式代理</string>
     <string name="chain_settings">链设置</string>
@@ -204,7 +204,7 @@
     <string name="route_profile">选择配置…</string>
     <string name="empty_route">空路由</string>
     <string name="empty_route_notice">在保存前设置一些规则</string>
-    <string name="route_warn">加自定义规则前先看文档哦，不然可能连不上网</string>
+    <string name="route_warn">添加自定义规则前请阅读文档，配置错误可能导致断网</string>
     <string name="route_bypass_domain">%s 域名规则</string>
     <string name="route_bypass_ip">%s IP 规则</string>
     <string name="no_proxies_found_in_file">未在此文件内找到服务器配置</string>
@@ -215,7 +215,7 @@
     <string name="need_reload">重载代理服务以应用修改</string>
     <string name="theme">主题颜色</string>
     <string name="donate">捐款</string>
-    <string name="donate_info">Never Lose很可爱，请给Never Lose钱</string>
+    <string name="donate_info">支持项目开发</string>
     <string name="extra_headers">附加标头</string>
     <string name="username">用户名</string>
     <string name="key_opt">密码 (可选)</string>
@@ -224,11 +224,11 @@
     <string name="transproxy_mode">透明代理模式</string>
     <string name="port_transproxy">透明代理端口</string>
     <string name="connection_test_url">测试小链接</string>
-    <string name="connection_test_available_http">通啦！HTTP 握手 %dms</string>
+    <string name="connection_test_available_http">HTTP 握手耗时 %d ms</string>
     <string name="certificates">证书 (链)</string>
     <string name="bypass_lan_in_core">内核里绕过 LAN</string>
-    <string name="ignore_battery_optimizations">别限制Never Lose</string>
-    <string name="ignore_battery_optimizations_sum">移除一些限制，让Never Lose跑得顺</string>
+    <string name="ignore_battery_optimizations">忽略电池优化</string>
+    <string name="ignore_battery_optimizations_sum">允许后台保持连接</string>
     <string name="document">文档</string>
     <string name="early_data_header_name">前置数据标头</string>
     <string name="config_settings">配置设置</string>
@@ -264,7 +264,7 @@
     <string name="api_port">API 端口</string>
     <string name="probe_interval">负载均衡观测间隔</string>
     <string name="standard">标准</string>
-    <string name="unavailable">连不上呀</string>
+    <string name="unavailable">不可用</string>
     <string name="always_show_address">一直露地址</string>
     <string name="always_show_address_sum">始终在配置卡片上显示服务器地址</string>
     <string name="clear_traffic_statistics">清空流量统计数据</string>
@@ -273,11 +273,11 @@
     <string name="connection_test_domain_not_found">域名不存在</string>
     <string name="connection_test_tcp_ping_unavailable">TCPing 不可用</string>
     <string name="connection_test_refused">对方把门关上了</string>
-    <string name="connection_test_timeout">等太久啦</string>
+    <string name="connection_test_timeout">连接超时</string>
     <string name="connection_test_unreachable">不可达</string>
     <string name="tile_title">开关</string>
     <string name="append_http_proxy">给 VPN 加 HTTP 代理</string>
-    <string name="append_http_proxy_sum">浏览器这类应用会直接走 HTTP 代理哦</string>
+    <string name="append_http_proxy_sum">支持系统代理的应用会使用 HTTP 代理</string>
     <string name="connection_test_icmp_ping_unavailable">ICMPing 不可用</string>
     <string name="protocol_settings">协议设置</string>
     <string name="trojan_provider">Trojan 提供程序</string>
@@ -298,7 +298,7 @@
     <string name="update_when_connected_only">仅在连接时更新</string>
     <string name="update_when_connected_only_sum">防止 IP 地址泄漏</string>
     <string name="subscription_user_agent">用户代理</string>
-    <string name="confirm">好呀</string>
+    <string name="confirm">确认</string>
     <string name="missing_plugin">缺少插件</string>
     <string name="profile_requiring_plugin" formatted="false">配置 %s 需要插件 %s, 但找不到.</string>
     <string name="action_learn_more">了解更多</string>
@@ -308,25 +308,25 @@
     <string name="ooc_warning">警告</string>
     <string name="ooc_missing_protocol">该订阅要求 %s 协议支持, 但找不到. 不支持的配置将被忽略.</string>
     <string name="service_subscription">订阅更新服务</string>
-    <string name="subscription_update">叼订阅</string>
-    <string name="subscription_update_message">正叼 %s 回来…</string>
-    <string name="update_subscription_warning">还没连上呢，确定要叼订阅吗？</string>
+    <string name="subscription_update">更新订阅</string>
+    <string name="subscription_update_message">正在更新 %s…</string>
+    <string name="update_subscription_warning">当前未连接，仍要更新订阅吗？</string>
     <string name="group_filter">筛选</string>
     <string name="subscription_used">已用 %s</string>
     <string name="subscription_traffic" formatted="false">已用 %s / 剩余 %s</string>
     <string name="subscription_import">导入订阅</string>
-    <string name="subscription_import_message">确定要叼订阅 %s 进来吗？来源不可信的话，IP 和行为会泄露哦</string>
+    <string name="subscription_import_message">导入订阅 %s？不可信的订阅可能泄露 IP 地址和网络活动。</string>
     <string name="profile_import">导入配置</string>
-    <string name="profile_import_message">确定要把配置 %s 叼进来吗？</string>
+    <string name="profile_import_message">导入配置 %s？</string>
     <string name="no_proxies_found_in_subscription">未在此订阅内找到服务器配置</string>
-    <string name="action_export">叼出去</string>
+    <string name="action_export">导出</string>
     <string name="clear_profiles_message">您确定要清空该分组吗？</string>
     <string name="remote_dns">远程 DNS</string>
     <string name="direct_dns">直连 DNS</string>
     <string name="enable_dns_routing">DNS 分流</string>
-    <string name="dns_routing_message">按规则把 DNS 分给不同出口~</string>
+    <string name="dns_routing_message">按分流规则选择 DNS 出站</string>
     <string name="enable_fakedns">FakeDNS</string>
-    <string name="fakedns_message">FakeDNS 用假地址换速度~</string>
+    <string name="fakedns_message">使用虚拟地址响应 DNS 查询</string>
     <string name="dns_hosts">域名重写</string>
     <string name="apps">应用</string>
     <string name="select_apps">选择应用</string>
@@ -381,7 +381,7 @@
     <string name="generating">正在生成…</string>
     <string name="warp_generate">生成配置</string>
     <string name="warp_license">CloudFlare Warp 是一个免费的 WireGuard VPN 提供源. 使用它, 代表您同意其服务条款.</string>
-    <string name="profile_traffic_statistics_summary">关掉就不数流量啦~</string>
+    <string name="profile_traffic_statistics_summary">关闭后停止统计节点流量</string>
     <string name="app_statistics_disabled">应用流量统计已禁用</string>
     <string name="pcap_notice">Pcap 文件将被保存到 %s</string>
     <string name="profile_traffic_statistics">记流量</string>
@@ -396,8 +396,8 @@
     <string name="tools_network">网络</string>
     <string name="backup">备份</string>
     <string name="backup_groups_and_configurations">分组和配置</string>
-    <string name="backup_import">叼进来</string>
-    <string name="backup_summary">备份时会带上路由规则，自定义出站会丢掉哦</string>
+    <string name="backup_import">导入</string>
+    <string name="backup_summary">备份包含路由规则，不包含自定义出站</string>
     <string name="backup_settings">设置</string>
     <string name="backup_not_file">不是一个备份文件, 预期 .json, 但 %s</string>
     <string name="backup_rules">路由规则</string>
@@ -413,9 +413,9 @@
     <string name="connection_test_delete_unavailable">扫掉连不上的线路</string>
     <string name="packet_encoding">包编码</string>
     <string name="action_switch">切换线路</string>
-    <string name="acquire_wake_lock">别让Never Lose睡着</string>
+    <string name="acquire_wake_lock">保持唤醒</string>
     <string name="release_wake_lock">释放唤醒锁</string>
-    <string name="acquire_wake_lock_summary">让Never Lose保持醒着~</string>
+    <string name="acquire_wake_lock_summary">连接时保持设备唤醒</string>
     <string name="move">移动</string>
     <string name="subscription_expire">过期: %s</string>
     <string name="update_all_subscription">更新所有订阅</string>
@@ -429,7 +429,7 @@
     <string name="custom_outbound_json">自定义出站 JSON</string>
     <string name="custom_config_json">自定义配置 JSON</string>
     <string name="is_outbound_only">设置的 JSON 是出站</string>
-    <string name="save">藏好</string>
+    <string name="save">保存</string>
     <string name="set_panel_url">设置面板 URL</string>
     <string name="enable_clash_api">开 Clash API</string>
     <string name="enable_clash_api_summary">在 127.0.0.1:9090 挂个小仪表板</string>
@@ -451,10 +451,10 @@
     <string name="share_subscription">分享订阅</string>
     <string name="show_group_in_notification">通知里带组名</string>
     <string name="reset_connections">重新连接</string>
-    <string name="remove_duplicate">拍飞重复的线路</string>
+    <string name="remove_duplicate">删除重复节点</string>
     <string name="tls_camouflage_settings">TLS 伪装设置</string>
     <string name="mtu_help">长按设置项以设置自定义 MTU.</string>
-    <string name="log_level_help">长按可以调缓冲区大小~</string>
+    <string name="log_level_help">长按调整日志缓冲区大小</string>
     <string name="test_concurrency">测试并发</string>
     <string name="mux_type">Mux 协议</string>
     <string name="sniff_routing">探测结果用于路由判断</string>
@@ -473,35 +473,35 @@
     <string name="allow_insecure_on_request_sum">更新订阅的时候允许不安全的连接</string>
     <string name="global_allow_insecure">总是跳过 TLS 证书检查</string>
     <string name="network_change_reset_connections">换网络时重置连接</string>
-    <string name="wake_reset_connections">睡醒后重置连接</string>
+    <string name="wake_reset_connections">设备唤醒后重置连接</string>
     <string name="preview_version_hint">本应用为预览版, 可能存在诸多问题. 若您不愿参与测试, 请前往GitHub下载正式发布版本!</string>
     <string name="check_update_preview">检查预览版更新</string>
     <string name="check_update_release">检查正式版更新</string>
     <string name="update_dialog_title">发现新版本</string>
     <string name="update_dialog_message">当前版本: %1$s\n可升级版本: %2$s\n是否前往下载？</string>
     <string name="check_update_no">检查成功, 但没有更新.</string>
-    <string name="reset_settings">恢复默认啦</string>
-    <string name="reset_settings_message">恢复默认设置啦，节点和分组都会留着哦；想彻底清空就去系统设置里清应用数据</string>
+    <string name="reset_settings">恢复默认设置</string>
+    <string name="reset_settings_message">恢复默认设置？节点和分组会保留。如需清空全部数据，请在系统设置中清除应用数据。</string>
     <string name="minimize">最小化</string>
     <string name="donate_to_original_author">支持原作者</string>
     <string name="language">话话</string>
-    <string name="language_system_default">系统默认呀</string>
+    <string name="language_system_default">跟随系统</string>
     <string name="clear_cache">打扫应用</string>
     <string name="clear_cache_confirm">您确定要清除缓存吗？</string>
     <string name="clear_cache_failed">清除缓存失败: %s</string>
     <string name="clear_cache_success">缓存已清除</string>
-    <string name="clear_cache_summary">把缓存扫干净，有时候就不抽风啦~</string>
+    <string name="clear_cache_summary">清除临时文件和缓存</string>
     <string name="custom_rules_provider">自定义规则</string>
     <string name="hide_from_recent_apps">从最近任务里躲起来</string>
-    <string name="hide_from_recent_apps_summary">在后台运行时从最近任务列表消失~</string>
+    <string name="hide_from_recent_apps_summary">应用在后台运行时不显示在最近任务中</string>
     <string name="title_pref_confirm_remove">删配置前先问问</string>
-    <string name="summary_pref_confirm_remove">删配置时要再确认一次哦</string>
+    <string name="summary_pref_confirm_remove">删除配置前要求确认</string>
     <string name="fab_style">悬浮按钮样式</string>
     <string name="end">末尾</string>
     <string name="center">居中</string>
     <string name="pref_dynamic_theme_title">使用莫奈取色</string>
     <string name="pref_dynamic_theme_summary">跟随壁纸颜色 (Material You)</string>
-    <string name="update">叼新版</string>
+    <string name="update">更新</string>
     <string name="release">正式版</string>
     <string name="preview">预览版</string>
     <string name="hide">隐藏</string>
@@ -591,7 +591,7 @@
     <string name="hf_copied">已复制到剪贴板！</string>
     <string name="hf_result">结果：</string>
     <string name="hf_copy">复制</string>
-    <string name="hf_search">嗅嗅</string>
+    <string name="hf_search">搜索</string>
     <string name="hf_hint">输入主机或域名</string>
     <string name="hf_result_found_ips">结果：找到 %1$d 个 IP</string>
     <string name="hf_result_found_hostnames">结果：找到 %1$d 个主机名</string>
@@ -623,11 +623,11 @@
    <string name="banner_preference_category">横幅设置</string>
    <string name="banner_custom_sheet_title">更改 Bottomsheet 横幅图片</string>
    <string name="banner_custom_sheet_summary">从图库中选择 Bottomsheet 的横幅图片</string>
-   <string name="delete_custom_banner_sheet">拍飞自定义 Bottomsheet 横幅</string>
+   <string name="delete_custom_banner_sheet">删除自定义 Bottomsheet 横幅</string>
    <string name="delete_custom_banner_sheet_summary">恢复默认 Bottomsheet 横幅</string>
    <string name="banner_custom_preference_title">更改横幅图片</string>
    <string name="banner_custom_preference_summary">从图库中选择图片作为横幅</string>
-   <string name="delete_custom_banner_preference">拍飞自定义横幅</string>
+   <string name="delete_custom_banner_preference">删除自定义横幅</string>
    <string name="delete_custom_banner_preference_summary">恢复默认横幅</string>
    <string name="banner_custom_portrait_title">更换横幅图片 (Portrait)</string>
    <string name="banner_custom_landscape_title">更换横幅图片 (Landscape)</string>
@@ -635,18 +635,18 @@
    <string name="banner_profile_category">个人资料</string>
    <string name="banner_profile_custom_title">更换个人资料横幅</string>
    <string name="banner_profile_custom_summary">选择自定义图片作为个人资料横幅</string>
-   <string name="delete_custom_banner">拍飞自定义横幅</string>
+   <string name="delete_custom_banner">删除自定义横幅</string>
     <string name="delete_custom_banner_summary">恢复默认横幅</string>
-    <string name="delete_custom_banner_profile">拍飞自定义个人资料横幅</string>
+    <string name="delete_custom_banner_profile">删除自定义个人资料横幅</string>
     <string name="delete_custom_banner_profile_summary">恢复默认个人资料横幅</string>
     <string name="no_custom_banner_to_remove">未设置自定义横幅</string>
     <string name="hide_weather_city">隐藏城市名称</string>
     <string name="hide_weather_city_summary">在天气信息中隐藏城市位置</string>
     <string name="traffic_title">流量</string>
-    <string name="tools_summary">来自 Never Lose 的魔法盒助手。</string>
-    <string name="logcat_summary">Never Lose 今天的日记。</string>
+    <string name="tools_summary">网络工具与备份</string>
+    <string name="logcat_summary">查看连接和运行日志</string>
     <string name="about_summary">此应用背后的秘密。</string>
-    <string name="st_status_testing">嗅嗅中…</string>
+    <string name="st_status_testing">正在测试…</string>
     <string name="st_status_waiting">等待中...</string>
     <string name="st_status_running">运行中...</string>
     <string name="st_format_mbps">%.2f Mbps</string>
@@ -678,11 +678,9 @@
     <string name="update_not_available_message">你使用的是最新版本 (%1$s)。</string>
     <string name="action_ok">好的</string>
     <string name="check_update_failed">检查更新失败：%1$s</string>
-    <string name="update_summary">来更新 Never Lose For Android 吧，用户！</string>
+    <string name="update_summary">检查应用更新</string>
     <string name="create_shortcut_summary">在主屏幕创建快捷方式</string>
     <string name="move_summary">移至其他分组进行整理</string>
-    <string name="title_show_welcome_anim">爱心动画</string>
-    <string name="summary_show_welcome_anim">启动应用时显示 Lottie 动画</string>
     <string name="title_show_banner_preference">显示偏好设置横幅</string>
     <string name="summary_show_banner_preference">在偏好设置页面显示或隐藏横幅</string>
     <string name="pref_font_style_title">更改字体样式</string>
@@ -708,7 +706,7 @@
     
     <string name="hotspot_proxy_title">热点共享</string>
     <string name="hotspot_proxy_summay">把Never Lose的线路通过热点分给别的设备用</string>
-    <string name="service_not_connected">Never Lose还没连上服务</string>
+    <string name="service_not_connected">尚未连接服务</string>
     <string name="proxy_started">代理已启动</string>
     <string name="proxy_start_failed">无法启动代理</string>
     <string name="proxy_stopped">代理已停止</string>
@@ -716,7 +714,7 @@
     <string name="status_running_port">运行于端口 %1$d</string>
     <string name="status_stopped">已停止</string>
     <string name="btn_start">启动</string>
-    <string name="btn_stop">收爪</string>
+    <string name="btn_stop">停止</string>
     <string name="proxy_ip_label">代理 IP</string>
     <string name="ip_copied_toast">IP 已复制到剪贴板</string>
     <string name="channel_name">HTTP 代理服务</string>
@@ -754,66 +752,12 @@
     <string name="hostchecker_complete">检查完成</string>
     
     <!-- neverlose -->
-    <string name="nl_qx_ui">Never Lose 的衣橱</string>
-    <string name="nl_qx_ui_summary">快来把 Never Lose 打扮得更漂亮吧！</string>
-	<string name="nl_name_title">应用名称</string>
-    <string name="nl_version_name_title">版本名称</string>
-    <string name="nl_version_code_title">版本代码</string>
-    <string name="nl_package_name_title">包名</string>
-    <string name="nl_qxbox_author_title">作者</string>
-    <string name="nl_build_date_title">构建日期</string>
-    <string name="nl_big_thanks">特别谢谢</string>
-    <string name="nl_about_qx_title">关于 Never Lose</string>
-    <string name="nl_about_qx_summary">Never Lose For Android 是一款基于 sing-box 的 Android 网络工具，界面参考 Quantumult X 设计，内部名称为 Never Lose。</string>
-    <string name="nl_about_version_title">关于Never Lose</string>
-    <string name="nl_about_version_summary">点击此处或箭头图标, 了解应用更多信息.</string>
-    <string name="nl_banner_settings_title">你好呀~</string>
-    <string name="nl_banner_settings_summary">"欢迎来应用\n随便翻翻~"</string>
-    <string name="nl_banner_summary">"和用户一起唱歌~"</string>
-    <string name="nl_banner_summary_1">天气真好呀~</string>
-    <string name="nl_banner_summary_2"></string>
-    <string name="nl_banner_summary_3">"一起加油~"</string>
-    <string name="nl_banner_summary_4">用户在找什么呀？</string>
-    <string name="nl_banner_summary_5">"今天也专注一下~"</string>
-    <string name="nl_banner_summary_6">祝用户好心情~</string>
-    <string name="nl_banner_summary_7">欢迎回来~</string>
-    <string name="nl_banner_summary_8">打开心扉~</string>
-    <string name="nl_banner_summary_9">突破极限~</string>
-    <string name="nl_banner_summary_10">用户在做什么呀？</string>
     <string name="nl_banner_title">用户</string>
     <string name="nl_banner_title_custom">%1$s</string>
-    <string name="nl_general_settings_title">通用设置</string>
-    <string name="nl_maintainer_title">这个应用由下面的Never Lose维护~</string>
-    <string name="nl_maintainer_summary">Never Lose</string>
-    <string name="nl_splash_title">Never Lose</string>
-    <string name="nl_splash_summary">Never Lose For Android</string>
-    <string name="nl_theme_settings_title">主题设置</string>
-    <string name="nl_theme_settings_summary">自定义强调色</string>
-    <string name="nl_banner_theme_title">界面与外观</string>
-    <string name="nl_banner_theme_summary">更改应用的主题和颜色</string>
     
     <!-- qx-->
-    <string name="nl_qx_gender_title">性别</string>
-    <string name="nl_qx_gender_summary">女性</string>
-    <string name="nl_qx_birthday_title">生日</string>
-    <string name="nl_qx_birthday_summary">8 月 31 日</string>
-    <string name="nl_qx_age_title">年龄</string>
-    <string name="nl_qx_age_summary">16</string>
-    <string name="nl_qx_voice_title">声源</string>
-    <string name="nl_qx_voice_summary">藤田咲</string>
-    <string name="nl_qx_weight_title">体重</string>
-    <string name="nl_qx_weight_summary">42 公斤</string>
-    <string name="nl_qx_height_title">身高</string>
-    <string name="nl_qx_height_summary">158 厘米</string>
 
     <!-- welcome -->
-    <string name="nl_skip">跳过</string>
-    <string name="nl_next">继续</string>
-    <string name="nl_welcome_title">欢迎来到</string>
-    <string name="nl_welcome_summary_1">"Never Lose,
-一款适用于 Android 的 sing-box 客户端"</string>
-    <string name="nl_welcome_summary_2">基于 sing-box，采用 Quantumult X 风格界面</string>
-    <string name="nl_welcome_summary_3">使用 Heart, Kotlin, Java 等语言制作</string>
 
     <!-- QxRay UI Phase 1 -->
     <string name="blur_bottom_status_title">液态玻璃状态栏</string>
@@ -824,60 +768,19 @@
     <string name="show_fab_timer_summary">连接后在启动按钮内显示实时 HH:MM:SS 计时器</string>
     <string name="show_quick_actions_title">底部快捷操作栏</string>
     <string name="show_quick_actions_summary">在悬浮状态卡片下方显示快捷操作按钮</string>
-    <string name="show_snowflakes_title">雪花飘落动画</string>
-    <string name="show_snowflakes_summary">在主界面叠加柔和的雪花飘落动画效果</string>
     <string name="locate_selected_chip">定位</string>
     <string name="double_column_profile_list_title">两列排节点</string>
-    <string name="double_column_profile_list_summary">节点卡片排成两列~</string>
+    <string name="double_column_profile_list_summary">分两列显示节点</string>
     <string name="collapse_profile_actions_title">收起线路卡片的按钮</string>
     <string name="collapse_profile_actions_summary">把分享、编辑、删除收到更多菜单里</string>
     <string name="blur_bottom_radius_title">液态玻璃模糊半径</string>
     <string name="blur_bottom_alpha_title">液态玻璃不透明度 (%)</string>
-    <string name="banner_settings_character_title">设置页横幅角色图</string>
-    <string name="home_banner_title">主页与抽屉横幅主题</string>
-    <string name="home_banner_summary">自定义主页与侧栏抽屉顶部显示的Never Lose横幅背景</string>
-    <string name="pref_banner_random_title">每次启动随机切换横幅</string>
-    <string name="pref_banner_random_summary">打开应用时随机展示不同的 Never Lose 精选插画</string>
-    <string name="banner_theme_home">晴空星语 (Classic Home)</string>
-    <string name="banner_theme_stage">霓虹盛典 (Stage Live)</string>
-    <string name="banner_theme_wardrobe">幻彩衣橱 (Wardrobe)</string>
-    <string name="banner_theme_author">电气音符 (Aurora Harmony)</string>
-    <string name="banner_theme_sheet">柔光秘境 (Breeze Secret)</string>
-    <string name="banner_theme_selected">极光专线 (Neon Selected)</string>
-    <string name="banner_theme_about">夜樱星辰 (Night Sakura)</string>
-    <string name="banner_theme_miracle">奇迹之音 (Miracle Voice)</string>
-    <string name="banner_theme_splash">迎宾启航 (Splash Voyage)</string>
-    <string name="banner_theme_lakeside">湖畔清音 (Lakeside Serenade)</string>
-    <string name="banner_theme_iconic">标志Never Lose (Iconic 39)</string>
-    <string name="banner_theme_random">每次启动随机切换</string>
-    <string-array name="banner_character_entries">
-        <item>深海少女 (Deep Sea Girl)</item>
-        <item>催眠术 (Mesmerizer)</item>
-        <item>兔子洞 (Rabbit Hole)</item>
-        <item>大耳狗联名 (Cinnaqx)</item>
-        <item>魔法未来 2024 (Magical Mirai)</item>
-        <item>赛车Never Lose 2025 (Racing Never Lose)</item>
-        <item>雪Never Lose 2025 (Snow Never Lose)</item>
-        <item>樱花Never Lose (Sakura Never Lose)</item>
-        <item>交响乐 2022 (Symphony)</item>
-        <item>樱桃波普 (Cherry Pop)</item>
-        <item>重试Never Lose (Retry Now)</item>
-        <item>Never Lose V6</item>
-        <item>Never Lose Super Pack</item>
-        <item>Never Lose V4</item>
-        <item>Never Lose V3</item>
-        <item>Never Lose V3 English</item>
-        <item>Never Lose V2</item>
-        <item>Never Lose V2 Append</item>
-        <item>Never Lose V2 Chinese</item>
-        <item>经典 Never Lose For Android (Classic)</item>
-    </string-array>
     <string name="sub_kicker">SUBSCRIPTIONS</string>
     <string name="sub_summary_count">%1$d 个订阅小本本</string>
     <string name="sub_summary_nodes">%1$d 条线路</string>
     <string name="sub_summary_attention">%1$d 个需留意</string>
-    <string name="sub_days_left">剩 %1$d 天啦</string>
-    <string name="sub_expired">已经过期啦</string>
+    <string name="sub_days_left">剩余 %1$d 天</string>
+    <string name="sub_expired">已过期</string>
     <string name="sub_local_group">本地小分组</string>
     <string name="sub_synced_just_now">刚刚同步</string>
     <string name="sub_synced_min_ago">%1$d 分钟前同步</string>
@@ -885,11 +788,11 @@
     <string name="sub_synced_day_ago">%1$d 天前同步</string>
 
     <!-- greeting -->
-    <string name="nl_greeting_morning"> 早安呀~</string>
-    <string name="nl_greeting_afternoon"> 午安呀~</string>
+    <string name="nl_greeting_morning">早上好</string>
+    <string name="nl_greeting_afternoon">下午好</string>
     <string name="nl_greeting_evening"> 暮安…</string>
-    <string name="nl_greeting_night"> 晚安呀~</string>
-    <string name="nl_greeting_late_night"> 该睡觉啦…</string>
+    <string name="nl_greeting_night">晚上好</string>
+    <string name="nl_greeting_late_night">夜深了</string>
     
 
     <!-- Completed translations -->
@@ -913,16 +816,11 @@
     <string name="mal_close">关闭</string>
     <string name="mal_send_email">发送邮件</string>
     <string name="mal_activity_exception">没有可处理此操作的应用</string>
-    <string name="nl_nekobox">NekoBox</string>
-    <string name="nl_qxbox">Never Lose</string>
-    <string name="nl_hatsune">Never Lose</string>
-    <string name="nl_hsskyboy">Never Lose (NPCN)</string>
-    <string name="nl_start">开始测试</string>
     <string name="connection_stability">线路守护</string>
-    <string name="connection_stability_summary">Never Lose每分钟嗅一次线路，连不上就自己重连~</string>
-    <string name="connection_stability_interval">嗅嗅间隔</string>
-    <string name="core_error_unknown_outbound">这个出站类型内核不认呀：%1$s</string>
-    <string name="core_error_empty_detour">DNS 出口指到空 direct 上啦，Never Lose启动不了</string>
+    <string name="connection_stability_summary">定期检查连接，多次失败后自动重连</string>
+    <string name="connection_stability_interval">检查间隔</string>
+    <string name="core_error_unknown_outbound">内核不支持该出站类型：%1$s</string>
+    <string name="core_error_empty_detour">DNS 出站指向空的 direct 配置，无法启动服务</string>
     <string name="action_snell">Snell</string>
     <string name="snell_version">版本</string>
     <string name="snell_psk">PSK</string>

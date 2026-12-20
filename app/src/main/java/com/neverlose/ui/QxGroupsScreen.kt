@@ -125,14 +125,14 @@ private fun QxGroupCard(
                     modifier = Modifier
                         .size(34.dp)
                         .clip(RoundedCornerShape(9.dp))
-                        .background(if (group.isSubscription) palette.accent else palette.teal),
+                        .background(palette.accent.copy(alpha = .12f)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(
-                        text = if (group.isSubscription) "S" else "L",
-                        color = Color.White,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
+                    Icon(
+                        painter = painterResource(if (group.isSubscription) R.drawable.ic_cloud_download else R.drawable.ic_baseline_layers_24),
+                        contentDescription = null,
+                        tint = palette.accent,
+                        modifier = Modifier.size(20.dp),
                     )
                 }
                 Spacer(Modifier.width(10.dp))

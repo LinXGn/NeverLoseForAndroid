@@ -1,0 +1,28 @@
+<resources>
+    <string name="dashboard_stop">断开连接</string>
+    <string name="dashboard_live">实时速率</string>
+    <string name="dashboard_session">本次流量</string>
+    <string name="dashboard_all">累计流量</string>
+    <string name="dashboard_search">搜索节点名、协议或地址</string>
+    <string name="dashboard_clear">清空搜索</string>
+    <string name="dashboard_none">没有匹配的节点</string>
+    <string name="dashboard_default">默认顺序</string>
+    <string name="dashboard_latency">低延迟优先</string>
+    <string name="dashboard_name">按名称</string>
+    <string name="dashboard_groups">策略组</string>
+    <string name="dashboard_current">当前节点</string>
+    <string name="dashboard_untested">未测速</string>
+    <string name="dashboard_failed">失败</string>
+    <string name="dashboard_more">节点操作</string>
+    <string name="dashboard_add">添加</string>
+    <string name="dashboard_tools">工具</string>
+    <string name="dashboard_logs">搜索日志</string>
+    <string name="dashboard_clear_logs">清空全部日志？</string>
+    <string name="dashboard_no_logs">没有符合条件的日志</string>
+    <string name="dashboard_rules">搜索规则名称、条件或出站</string>
+    <string name="dashboard_no_rules">没有匹配的规则</string>
+    <string name="dashboard_warnings">警告及错误</string>
+    <string name="dashboard_errors">错误</string>
+    <string name="dashboard_every">全部</string>
+    <string name="dashboard_close">关闭搜索</string>
+</resources>

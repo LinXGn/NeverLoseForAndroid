@@ -101,7 +101,6 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var blurBannerHome by configurationStore.boolean("show_horizontal_menu") { true }
     
     var showSplashScreen by configurationStore.boolean("show_splash_screen") { true }
-    var showWelcomeAnim by configurationStore.boolean("key_show_welcome_anim") { true }
     var showBannerPreference by configurationStore.boolean("show_banner_preference") { true }
     
     var connectionTestWithIp by configurationStore.boolean("connection_test_with_ip") { false }
@@ -123,12 +122,8 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var blurBottomAlpha by configurationStore.int("blur_bottom_alpha") { 55 }
     var showFabTimer by configurationStore.boolean("show_fab_timer") { true }
     var showQuickActions by configurationStore.boolean("show_quick_actions") { false }
-    var showSnowflakes by configurationStore.boolean("show_snowflakes") { false }
     var doubleColumnProfileList by configurationStore.boolean("double_column_profile_list") { false }
     var collapseProfileActions by configurationStore.boolean("collapse_profile_actions") { false }
-    var bannerSettingsCharacter by configurationStore.string("banner_settings_character") { "nl_banner_qx_v6" }
-    var homeBannerTheme by configurationStore.string("home_banner_theme") { "nl_banner_home" }
-    var randomizeBannerOnLaunch by configurationStore.boolean("randomize_banner_on_launch") { false }
     var disableBottomSheet by configurationStore.boolean("disable_bottom_sheet") {false}
     var disableBottomSheetHome by configurationStore.boolean("disable_bottom_sheet_home") {false}
     var disableParticlesSheet by configurationStore.boolean("disable_particles_sheet") { false }

@@ -6,7 +6,13 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material3.Text
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
@@ -29,7 +35,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.ui.draw.shadow
@@ -39,10 +44,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.nekohasekai.sagernet.R
 
-/**
- * Floating glass capsule navigation (Home / Nodes / Tools / Settings). The accent capsule
- * slides between tabs with a spring animation, and the whole bar fades/slides via the host.
- */
 @Composable
 fun QxFloatingNav(
     selectedIndex: Int,
@@ -52,14 +53,14 @@ fun QxFloatingNav(
     val items = listOf(
         R.drawable.ic_baseline_home_24 to R.string.qx_nav_home,
         R.drawable.ic_baseline_view_list_24 to R.string.qx_nav_nodes,
-        R.drawable.baseline_construction_24 to R.string.qx_dock_network,
+        R.drawable.baseline_construction_24 to R.string.dashboard_tools,
         R.drawable.ic_action_settings to R.string.qx_nav_settings,
     )
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(start = 22.dp, end = 22.dp, bottom = 12.dp),
+            .padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
     ) {
         val tabWidth = maxWidth / 4
         val indicatorOffset by animateDpAsState(
@@ -70,16 +71,16 @@ fun QxFloatingNav(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(58.dp)
+                .height(66.dp)
                 .shadow(
                     14.dp,
-                    RoundedCornerShape(32.dp),
+                    RoundedCornerShape(24.dp),
                     ambientColor = Color.Black.copy(alpha = 0.14f),
                     spotColor = Color.Black.copy(alpha = 0.20f),
                 )
-                .clip(RoundedCornerShape(32.dp))
-                .background(palette.card.copy(alpha = 0.78f))
-                .border(1.dp, Color.White.copy(alpha = 0.55f), RoundedCornerShape(32.dp)),
+                .clip(RoundedCornerShape(24.dp))
+                .background(palette.card)
+                .border(1.dp, palette.separator, RoundedCornerShape(24.dp)),
         ) {
             Box(
                 modifier = Modifier
@@ -87,15 +88,8 @@ fun QxFloatingNav(
                     .padding(vertical = 5.dp)
                     .width(tabWidth - 8.dp)
                     .fillMaxHeight()
-                    .shadow(
-                        8.dp,
-                        RoundedCornerShape(26.dp),
-                        clip = false,
-                        ambientColor = palette.accent.copy(alpha = 0.45f),
-                        spotColor = palette.accent.copy(alpha = 0.55f),
-                    )
-                    .clip(RoundedCornerShape(26.dp))
-                    .background(palette.accent),
+                    .clip(RoundedCornerShape(19.dp))
+                    .background(palette.accent.copy(alpha = 0.12f)),
             )
             Row(
                 modifier = Modifier.fillMaxSize(),
@@ -111,11 +105,11 @@ fun QxFloatingNav(
                         label = "navPressScale",
                     )
                     val tint by animateColorAsState(
-                        targetValue = if (active) Color.White else palette.secondaryLabel,
+                        targetValue = if (active) palette.accent else palette.secondaryLabel,
                         label = "navTint",
                     )
                     val label = stringResource(labelRes)
-                    Box(
+                    Column(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
@@ -123,17 +117,25 @@ fun QxFloatingNav(
                                 scaleX = scale
                                 scaleY = scale
                             }
-                            .clickable(
+                            .selectable(
+                                selected = active,
+                                role = Role.Tab,
                                 interactionSource = interactionSource,
                                 indication = LocalIndication.current,
                             ) { onSelect(index) },
-                        contentAlignment = Alignment.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
                     ) {
                         Icon(
                             painter = painterResource(id = iconRes),
-                            contentDescription = label,
+                            contentDescription = null,
                             tint = tint,
-                            modifier = Modifier.size(24.dp),
+                            modifier = Modifier.size(21.dp),
+                        )
+                        Text(
+                            label, color = tint, fontSize = 11.sp, lineHeight = 15.sp,
+                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                            maxLines = 1,
                         )
                     }
                 }

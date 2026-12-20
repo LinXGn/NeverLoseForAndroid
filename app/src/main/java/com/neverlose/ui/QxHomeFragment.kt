@@ -138,9 +138,8 @@ class QxHomeFragment : ToolbarFragment(), ProfileMenuBottomSheet.OnOptionClickLi
     }
 
     private fun selectProfile(entity: ProxyEntity) {
-        if (DataStore.selectedProxy != entity.id) {
-            DataStore.selectedProxy = entity.id
-        }
+        if (DataStore.selectedProxy == entity.id) return
+        DataStore.selectedProxy = entity.id
         if (DataStore.serviceState.canStop) {
             SagerNet.reloadService()
         }

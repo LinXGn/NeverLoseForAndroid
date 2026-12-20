@@ -377,22 +377,6 @@ class SettingsFragment : ToolbarFragment() {
                 onSetShowSplashScreen = { enabled ->
                     DataStore.showSplashScreen = enabled
                 },
-                onSetShowWelcomeAnim = { enabled ->
-                    DataStore.showWelcomeAnim = enabled
-                },
-                onSetBannerCharacter = { key ->
-                    DataStore.bannerSettingsCharacter = key
-                },
-                onSetHomeBannerTheme = { key ->
-                    DataStore.randomizeBannerOnLaunch = (key == "random")
-                    DataStore.homeBannerTheme = key
-                },
-                onSetRandomizeBannerOnLaunch = { enabled ->
-                    DataStore.randomizeBannerOnLaunch = enabled
-                    if (!enabled && DataStore.homeBannerTheme == "random") {
-                        DataStore.homeBannerTheme = "nl_banner_home"
-                    }
-                },
                 onSetCustomProfileName = { name ->
                     DataStore.customProfileName = name
                 },
@@ -432,9 +416,6 @@ class SettingsFragment : ToolbarFragment() {
                 },
                 onSetShowQuickActions = { enabled ->
                     DataStore.showQuickActions = enabled
-                },
-                onSetShowSnowflakes = { enabled ->
-                    DataStore.showSnowflakes = enabled
                 },
                 onSetDisableBottomSheet = { enabled ->
                     DataStore.disableBottomSheet = enabled

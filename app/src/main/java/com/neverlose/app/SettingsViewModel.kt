@@ -95,7 +95,7 @@ data class SettingsUiState(
     val allowInsecureOnRequest: Boolean = DataStore.allowInsecureOnRequest,
     val appTLSVersion: String = DataStore.appTLSVersion.ifBlank { "1.2" },
 
-    // Wardrobe: Theme & Display
+    // Appearance: Theme & Display
     val appTheme: Int = DataStore.appTheme,
     val isDynamicTheme: Boolean =
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && DataStore.appTheme == Theme.DYNAMIC,
@@ -108,9 +108,8 @@ data class SettingsUiState(
     val dpiValue: Int = DataStore.dpiValue,
     val appLanguageTag: String = currentNormalizedAppLocale(),
 
-    // Wardrobe: Home, BottomBar & Effects
+    // Appearance: Home, BottomBar & Effects
     val showSplashScreen: Boolean = DataStore.showSplashScreen,
-    val showWelcomeAnim: Boolean = DataStore.showWelcomeAnim,
     val showBottomBar: Boolean = DataStore.showBottomBar,
     val blurBottomStatus: Boolean = DataStore.blurBottomStatus,
     val blurBottomBlobAnim: Boolean = DataStore.blurBottomBlobAnim,
@@ -122,7 +121,6 @@ data class SettingsUiState(
     val fabStyle: Int = DataStore.fabStyle,
     val doubleColumnProfileList: Boolean = DataStore.doubleColumnProfileList,
     val showQuickActions: Boolean = DataStore.showQuickActions,
-    val showSnowflakes: Boolean = DataStore.showSnowflakes,
     val disableBottomSheet: Boolean = DataStore.disableBottomSheet,
     val disableBottomSheetHome: Boolean = DataStore.disableBottomSheetHome,
     val disableParticlesSheet: Boolean = DataStore.disableParticlesSheet,
@@ -201,7 +199,6 @@ data class SettingsUiState(
             dpiValue = DataStore.dpiValue,
             appLanguageTag = currentNormalizedAppLocale(),
             showSplashScreen = DataStore.showSplashScreen,
-            showWelcomeAnim = DataStore.showWelcomeAnim,
             showBottomBar = DataStore.showBottomBar,
             blurBottomStatus = DataStore.blurBottomStatus,
             blurBottomBlobAnim = DataStore.blurBottomBlobAnim,
@@ -213,7 +210,6 @@ data class SettingsUiState(
             fabStyle = DataStore.fabStyle,
             doubleColumnProfileList = DataStore.doubleColumnProfileList,
             showQuickActions = DataStore.showQuickActions,
-            showSnowflakes = DataStore.showSnowflakes,
             disableBottomSheet = DataStore.disableBottomSheet,
             disableBottomSheetHome = DataStore.disableBottomSheetHome,
             disableParticlesSheet = DataStore.disableParticlesSheet,
