@@ -82,8 +82,11 @@ class BaseService {
         val binder = Binder(this)
         var connectingJob: Job? = null
 
+        @Volatile var connectedSince = 0L
+
         fun changeState(s: State, msg: String? = null) {
             if (state == s && msg == null) return
+            if (s != state) connectedSince = if (s == State.Connected) android.os.SystemClock.elapsedRealtime() else 0L
             state = s
             DataStore.serviceState = s
             binder.stateChanged(s, msg)
@@ -102,6 +105,7 @@ class BaseService {
 
         override val coroutineContext = Dispatchers.Main.immediate + Job()
 
+        override fun getConnectedSince(): Long = data?.connectedSince ?: 0L
         override fun getState(): Int = (data?.state ?: State.Idle).ordinal
         override fun getProfileName(): String = data?.proxy?.displayProfileName ?: "Idle"
 

@@ -7,6 +7,8 @@ import io.nekohasekai.sagernet.bg.BaseService
  */
 data class QxRuntimeState(
     val serviceState: BaseService.State = BaseService.State.Idle,
+    val connectedSince: Long = 0L,
+    val samples: List<Pair<Long, Long>> = emptyList(),
     val txRate: Long = 0L,
     val rxRate: Long = 0L,
     val txTotal: Long = 0L,

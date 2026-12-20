@@ -428,7 +428,13 @@ class MainActivity : ThemedActivity(),
         animate: Boolean = false,
     ) {
         DataStore.serviceState = state
-        qxRuntime.update { it.copy(serviceState = state) }
+        val since = if (state.connected) try {
+            connection.service?.connectedSince ?: 0L
+        } catch (_: RemoteException) { 0L } else 0L
+        qxRuntime.update {
+            it.copy(serviceState = state, connectedSince = since,
+                samples = if (since != 0L && since == it.connectedSince) it.samples else emptyList())
+        }
         if (msg != null) snackbar(getString(R.string.vpn_error, msg)).show()
     }
 
@@ -463,6 +469,8 @@ class MainActivity : ThemedActivity(),
         val (grandTx, grandRx) = TrafficLedger.update(this, stats.txTotal, stats.rxTotal)
         qxRuntime.update {
             it.copy(
+                samples = if (it.serviceState.connected) it.samples.takeLast(59) +
+                    ((stats.rxRateProxy + stats.rxRateDirect) to (stats.txRateProxy + stats.txRateDirect)) else emptyList(),
                 txRate = stats.txRateProxy + stats.txRateDirect,
                 rxRate = stats.rxRateProxy + stats.rxRateDirect,
                 txTotal = stats.txTotal,

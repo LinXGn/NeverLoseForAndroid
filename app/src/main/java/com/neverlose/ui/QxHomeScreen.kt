@@ -1,5 +1,13 @@
 package com.neverlose.ui
 
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -10,9 +18,10 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.Role
 import io.nekohasekai.sagernet.bg.BaseService
 import androidx.compose.foundation.clickable
@@ -75,6 +84,17 @@ fun QxHomeScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val palette = rememberQxPalette()
     val selectedProfile = state.profiles.firstOrNull { it.id == state.selectedProxyId }
+    val context = LocalContext.current
+    val prefs = remember(context) { context.getSharedPreferences("dashboard", 0) }
+    var favorites by remember(prefs) { mutableStateOf(prefs.getStringSet("favorites", emptySet()).orEmpty().toSet()) }
+    var favoritesOnly by rememberSaveable { mutableStateOf(false) }
+    var region by rememberSaveable(state.selectedGroupId) { mutableStateOf("") }
+    val flags = remember(state.profiles) {
+        val flag = Regex("[🇦-🇿]{2}")
+        state.profiles.associate { it.id to flag.find(it.displayName())?.value }
+    }
+    val visible = state.profiles.filter { (!favoritesOnly || it.id.toString() in favorites) &&
+        (region.isEmpty() || flags[it.id] == region) }
     val selectedGroup = state.groups.firstOrNull { it.id == state.selectedGroupId }
 
     Column(
@@ -148,6 +168,24 @@ fun QxHomeScreen(
                     )
                 }
             }
+            if (state.groups.size > 1) item(key = "group_switcher") {
+                Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    state.groups.forEach { group ->
+                        FilterChip(selected = group.id == state.selectedGroupId,
+                            onClick = { viewModel.selectGroup(group.id) },
+                            label = { Text(group.name) })
+                    }
+                }
+            }
+            if (selectedGroup?.isSubscription == true) item(key = "subscription_status") {
+                val updated = selectedGroup.updatedAtSeconds
+                val label = if (updated > 0) stringResource(R.string.dashboard_updated,
+                    java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT)
+                        .format(java.util.Date(updated * 1000L))) else stringResource(R.string.dashboard_never_updated)
+                Text(label, Modifier.padding(horizontal = 20.dp).clickable(onClick = callbacks.onOpenGroups),
+                    color = palette.secondaryLabel, fontSize = 13.sp)
+            }
             if (state.isLoading) {
                 item { LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 16.dp), color = palette.accent) }
             } else if (state.profiles.isEmpty()) {
@@ -178,11 +216,30 @@ fun QxHomeScreen(
                     }
                 }
             } else {
-                items(state.profiles, key = { it.id }) { profile ->
+                item(key = "filters") {
+                    Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(selected = favoritesOnly, onClick = { favoritesOnly = !favoritesOnly },
+                            label = { Text(stringResource(R.string.dashboard_favorites)) })
+                        flags.values.filterNotNull().distinct().forEach { flag ->
+                            FilterChip(selected = region == flag, onClick = { region = if (region == flag) "" else flag },
+                                label = { Text(flag) })
+                        }
+                    }
+                }
+                if (visible.isEmpty()) item { Text(stringResource(R.string.dashboard_no_matches),
+                    Modifier.padding(horizontal = 20.dp), color = palette.secondaryLabel) }
+                items(visible, key = { it.id }) { profile ->
                     QxProfileRow(
                         profile = profile,
                         selected = profile.id == state.selectedProxyId,
                         palette = palette,
+                        favorite = profile.id.toString() in favorites,
+                        toggleFavorite = {
+                            val id = profile.id.toString()
+                            favorites = if (id in favorites) favorites - id else favorites + id
+                            prefs.edit().putStringSet("favorites", favorites).apply()
+                        },
                         onClick = { callbacks.onSelectProfile(profile) },
                     )
                 }
@@ -220,18 +277,6 @@ private fun QxConnectionPanel(
             .background(Brush.linearGradient(listOf(Color(0xFF10263F),
                 if (connected) Color(0xFF075B59) else Color(0xFF214769)))),
     ) {
-        Canvas(Modifier.matchParentSize()) {
-            val w = size.width
-            val h = size.height
-            repeat(17) { i ->
-                val y = h * (0.35f + i * 0.028f)
-                val wave = Path().apply {
-                    moveTo(0f, y)
-                    cubicTo(w * .38f, y + h * .38f, w * .62f, y - h * .48f, w, y - h * .21f)
-                }
-                drawPath(wave, highlight.copy(alpha = .15f), style = Stroke(0.8.dp.toPx()))
-            }
-        }
         Column(Modifier.padding(20.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable(
@@ -246,6 +291,16 @@ private fun QxConnectionPanel(
                         Box(Modifier.size(8.dp).background(highlight, CircleShape))
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(status), color = highlight, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                    }
+                    if (connected && runtime.connectedSince > 0) {
+                        val seconds by produceState(0L, runtime.connectedSince) {
+                            while (true) {
+                                value = (android.os.SystemClock.elapsedRealtime() - runtime.connectedSince).coerceAtLeast(0) / 1000
+                                kotlinx.coroutines.delay(1000)
+                            }
+                        }
+                        Text("%02d:%02d:%02d".format(seconds / 3600, seconds / 60 % 60, seconds % 60),
+                            color = Color.White, fontSize = 16.sp)
                     }
                     Spacer(Modifier.height(6.dp))
                     Text(stringResource(action), color = Color.White, fontSize = 26.sp,
@@ -320,11 +375,23 @@ private fun QxTrafficCard(runtime: QxRuntimeState, palette: QxPalette) {
                     }
                 }
         }
+        if (mode == 0 && runtime.samples.size > 1) {
+            Canvas(Modifier.fillMaxWidth().padding(horizontal = 20.dp).height(56.dp)) {
+                val peak = runtime.samples.maxOf { maxOf(it.first, it.second, 1L) }.toFloat()
+                runtime.samples.zipWithNext().forEachIndexed { index, (a, b) ->
+                    val x = size.width * index / 59
+                    val next = size.width * (index + 1) / 59
+                    fun y(rate: Long) = size.height * (1f - rate / peak)
+                    drawLine(palette.teal, Offset(x, y(a.first)), Offset(next, y(b.first)), 2.dp.toPx())
+                    drawLine(palette.purple, Offset(x, y(a.second)), Offset(next, y(b.second)), 2.dp.toPx())
+                }
+            }
+        }
         Row(Modifier.padding(start = 20.dp, end = 12.dp, top = 6.dp, bottom = 18.dp)) {
             listOf(R.string.qx_download to rx, R.string.qx_upload to tx).forEachIndexed { i, (label, value) ->
                 Column(Modifier.weight(1f)) {
                     Text((if (i == 0) "↓  " else "↑  ") + stringResource(label),
-                        fontSize = 13.sp, color = palette.secondaryLabel)
+                        fontSize = 13.sp, color = if (i == 0) palette.teal else palette.purple)
                     Text(value, color = palette.label, fontSize = 19.sp, fontWeight = FontWeight.Bold)
                 }
             }
@@ -373,9 +440,12 @@ private fun QxShortcuts(palette: QxPalette, callbacks: QxHomeCallbacks) {
 private fun QxProfileRow(
     profile: ProxyEntity,
     selected: Boolean,
+    favorite: Boolean,
+    toggleFavorite: () -> Unit,
     palette: QxPalette,
     onClick: () -> Unit,
 ) {
+    val favoriteLabel = stringResource(R.string.dashboard_favorites)
     QxCard(
         palette = palette,
         modifier = Modifier
@@ -405,6 +475,10 @@ private fun QxProfileRow(
                     color = palette.secondaryLabel,
                     fontSize = 11.sp,
                 )
+            }
+            IconToggleButton(checked = favorite, onCheckedChange = { toggleFavorite() },
+                modifier = Modifier.semantics { contentDescription = favoriteLabel }) {
+                Text(if (favorite) "★" else "☆", color = if (favorite) palette.orange else palette.secondaryLabel, fontSize = 22.sp)
             }
             Text(
                 text = profile.qxLatencyLabel(),

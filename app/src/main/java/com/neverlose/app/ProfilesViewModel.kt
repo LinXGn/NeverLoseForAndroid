@@ -28,6 +28,7 @@ data class ProfileGroupChip(
     val count: Int,
     val order: Int,
     val isSubscription: Boolean,
+    val updatedAtSeconds: Int = 0,
 )
 
 data class ProfilesUiState(
@@ -106,6 +107,7 @@ class ProfilesViewModel : ViewModel(),
                         name = grp.displayName(),
                         count = SagerDatabase.proxyDao.countByGroup(grp.id).toInt(),
                         order = grp.order,
+                        updatedAtSeconds = grp.subscription?.lastUpdated ?: 0,
                         isSubscription = grp.type == GroupType.SUBSCRIPTION,
                     )
                 }
