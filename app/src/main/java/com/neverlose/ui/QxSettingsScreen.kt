@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Arrangement
@@ -68,6 +70,8 @@ fun QxSettingsScreen(
     val resources = context.resources
     var page by rememberSaveable { mutableStateOf("root") }
     var dialog by remember { mutableStateOf<QxSettingDialog?>(null) }
+
+    androidx.activity.compose.BackHandler(enabled = page != "root" && dialog == null) { page = "root" }
 
     val choose: QxChoose = { title, options, selected, onSelect ->
         dialog = QxSettingDialog.Choice(title, options, selected, onSelect)
@@ -880,6 +884,14 @@ private fun QxAppearancePage(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
+    val dark = androidx.compose.foundation.isSystemInDarkTheme()
+    val colors = PalettePreferences.get(context)
+    var editing by rememberSaveable { mutableStateOf<PaletteSlot?>(null) }
+    val panelColor = palette.panel ?: palette.accent.copy(alpha = .045f).compositeOver(palette.card)
+    editing?.let { slot ->
+        QxColorPicker(slot.title, if (slot == PaletteSlot.Panel) panelColor else palette.accent,
+            onSave = { colors.save(dark, slot, it); editing = null }, onDismiss = { editing = null })
+    }
     QxSettingsPage(
         title = stringResource(R.string.qx_appearance),
         palette = palette,
@@ -910,11 +922,22 @@ private fun QxAppearancePage(
                             context.getString(R.string.qx_theme),
                             themeOptions,
                             state.appTheme.toString(),
-                        ) { value -> value.toIntOrNull()?.let(callbacks.onSetAppTheme) }
+                        ) { value -> value.toIntOrNull()?.let { colors.save(dark, PaletteSlot.Accent, null); callbacks.onSetAppTheme(it) } }
                     },
                     trailing = { QxChevron(palette) },
                 )
                 QxDivider(palette)
+                PaletteSlot.entries.forEach { slot ->
+                    val color = if (slot == PaletteSlot.Panel) panelColor else palette.accent
+                    QxRow(
+                        title = stringResource(slot.title),
+                        value = "#" + rgbHex(color.toArgb()),
+                        palette = palette,
+                        onClick = { editing = slot },
+                        trailing = { Box(Modifier.size(24.dp).background(color, RoundedCornerShape(8.dp))) },
+                    )
+                    QxDivider(palette)
+                }
                 QxSwitchRow(
                     title = stringResource(R.string.qx_true_black),
                     checked = state.trueBlackEnabled,

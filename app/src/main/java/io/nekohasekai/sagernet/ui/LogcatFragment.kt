@@ -46,10 +46,7 @@ class LogcatFragment : ToolbarFragment() {
                     onClearLog = { clearLog() },
                 ),
                 onBack = {
-                    (activity as? MainActivity)?.displayFragmentWithId(
-                        R.id.nav_qx_home,
-                        reverseAnim = true,
-                    )
+                    requireActivity().onBackPressedDispatcher.onBackPressed()
                 },
             )
         }

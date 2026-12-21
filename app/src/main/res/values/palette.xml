@@ -1,0 +1,8 @@
+<resources>
+    <string name="custom_palette">Custom accent color</string>
+    <string name="palette_red">Red</string>
+    <string name="palette_green">Green</string>
+    <string name="palette_blue">Blue</string>
+    <string name="palette_reset">Restore theme color</string>
+    <string name="palette_panel">Connection panel color</string>
+</resources>

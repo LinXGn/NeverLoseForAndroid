@@ -62,6 +62,7 @@ class ProfilesViewModel : ViewModel(),
     val uiState: StateFlow<ProfilesUiState> = _uiState.asStateFlow()
 
     private var allProfilesInGroup: List<ProxyEntity> = emptyList()
+    private var activeReload: kotlinx.coroutines.Job? = null
     private var coalescedReloadJob: kotlinx.coroutines.Job? = null
 
     init {
@@ -91,7 +92,9 @@ class ProfilesViewModel : ViewModel(),
 
     fun reloadAll() {
         coalescedReloadJob?.cancel()
-        viewModelScope.launch {
+        activeReload?.cancel()
+        activeReload = viewModelScope.launch {
+            val requestedProxy = DataStore.selectedProxy
             val snapshot = withContext(Dispatchers.IO) {
                 var rawGroups = ArrayList(SagerDatabase.groupDao.allGroups())
                 if (rawGroups.isEmpty()) {
@@ -116,10 +119,6 @@ class ProfilesViewModel : ViewModel(),
                     chips.any { it.id == id }
                 } ?: chips.firstOrNull()?.id ?: 0L
 
-                if (currentGroupId != 0L && currentGroupId != DataStore.selectedGroup) {
-                    DataStore.selectedGroup = currentGroupId
-                }
-
                 val activeChip = chips.firstOrNull { it.id == currentGroupId }
                 val profiles = if (currentGroupId != 0L) {
                     val rawList = SagerDatabase.proxyDao.getByGroup(currentGroupId)
@@ -140,7 +139,7 @@ class ProfilesViewModel : ViewModel(),
                     emptyList()
                 }
 
-                var selectedId = DataStore.selectedProxy
+                var selectedId = requestedProxy
                 var selectedEntity = if (selectedId > 0L) {
                     SagerDatabase.proxyDao.getById(selectedId)
                 } else {
@@ -149,15 +148,14 @@ class ProfilesViewModel : ViewModel(),
                 if (selectedEntity == null && profiles.isNotEmpty()) {
                     selectedEntity = profiles.first()
                     selectedId = selectedEntity.id
-                    DataStore.selectedProxy = selectedId
                 }
                 val selectedName = selectedEntity?.displayName() ?: ""
 
-                Triple(chips, currentGroupId, Pair(profiles, selectedName))
+                Triple(chips, currentGroupId, Triple(profiles, selectedId, selectedName))
             }
 
             val (chips, currentGroupId, profPair) = snapshot
-            val (profiles, selectedName) = profPair
+            val (profiles, selectedId, selectedName) = profPair
             allProfilesInGroup = profiles
             val query = _uiState.value.searchQuery
 
@@ -166,11 +164,15 @@ class ProfilesViewModel : ViewModel(),
                     groups = chips,
                     selectedGroupId = currentGroupId,
                     profiles = applyFilter(profiles, query),
-                    selectedProxyId = DataStore.selectedProxy,
+                    selectedProxyId = selectedId,
                     selectedProxyName = selectedName,
                     isLoading = false,
                 )
             }
+            if (currentGroupId != 0L && currentGroupId != DataStore.selectedGroup) {
+                DataStore.selectedGroup = currentGroupId
+            }
+            if (selectedId != requestedProxy && DataStore.selectedProxy == requestedProxy) DataStore.selectedProxy = selectedId
         }
     }
 
@@ -178,7 +180,8 @@ class ProfilesViewModel : ViewModel(),
         if (groupId == _uiState.value.selectedGroupId) return
         // Update state before persisting: the PROFILE_GROUP listener fires synchronously and
         // calls back into selectGroup(), which would recurse until StackOverflowError otherwise.
-        _uiState.update { it.copy(selectedGroupId = groupId) }
+        allProfilesInGroup = emptyList()
+        _uiState.update { it.copy(selectedGroupId = groupId, profiles = emptyList(), isLoading = true) }
         DataStore.selectedGroup = groupId
         reloadAll()
     }

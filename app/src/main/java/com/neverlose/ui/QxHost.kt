@@ -62,7 +62,7 @@ fun NeverLoseTheme(content: @Composable () -> Unit) {
 }
 
 fun Fragment.qxComposeView(content: @Composable () -> Unit): ComposeView =
-    requireContext().qxComposeView(content)
+    requireContext().qxComposeView(content).apply { id = io.nekohasekai.sagernet.R.id.qx_fragment_content }
 
 fun Context.qxComposeView(content: @Composable () -> Unit): ComposeView = ComposeView(this).apply {
     setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)

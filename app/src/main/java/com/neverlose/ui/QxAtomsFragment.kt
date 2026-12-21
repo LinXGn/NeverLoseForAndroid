@@ -16,7 +16,7 @@ class QxAtomsFragment : ToolbarFragment() {
         savedInstanceState: Bundle?,
     ): View {
         val activity = requireActivity() as MainActivity
-        return requireContext().qxComposeView {
+        return qxComposeView {
             QxAtomsScreen(
                 QxAtomCallbacks(
                     onOpenNodes = { activity.displayFragmentWithId(R.id.nav_configuration) },
@@ -27,7 +27,7 @@ class QxAtomsFragment : ToolbarFragment() {
                     onOpenSettings = { activity.displayFragmentWithId(R.id.nav_settings) },
                     onOpenAbout = { activity.displayFragmentWithId(R.id.nav_about) },
                     onQuickStart = { activity.qxToggleConnection() },
-                    onClose = { activity.displayFragmentWithId(R.id.nav_qx_home, true) },
+                    onClose = { activity.onBackPressedDispatcher.onBackPressed() },
                 ),
             )
         }

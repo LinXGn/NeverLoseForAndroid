@@ -2,4 +2,5 @@
 <resources>
     <item name="nav_qx_home" type="id" />
     <item name="nav_qx_atoms" type="id" />
+    <item type="id" name="qx_fragment_content" />
 </resources>

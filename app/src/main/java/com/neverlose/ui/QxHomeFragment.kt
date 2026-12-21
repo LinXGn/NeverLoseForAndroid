@@ -112,7 +112,7 @@ class QxHomeFragment : ToolbarFragment(), ProfileMenuBottomSheet.OnOptionClickLi
         savedInstanceState: Bundle?,
     ): View {
         val activity = requireActivity() as MainActivity
-        return requireContext().qxComposeView {
+        return qxComposeView {
             val runtime by activity.qxRuntime.collectAsState()
             QxHomeScreen(
                 runtime = runtime,

@@ -74,6 +74,7 @@ data class QxPalette(
     val green: Color,
     val orange: Color,
     val red: Color,
+    val panel: Color? = null,
 )
 
 val QxPalette.onAccent: Color
@@ -83,12 +84,15 @@ val QxPalette.onAccent: Color
 fun rememberQxPalette(): QxPalette {
     val dark = androidx.compose.foundation.isSystemInDarkTheme()
     val context = LocalContext.current
-    return remember(context, dark) {
+    val colors = PalettePreferences.get(context)
+    val custom = colors.color(dark, PaletteSlot.Accent)
+    val panel = colors.color(dark, PaletteSlot.Panel)
+    return remember(context, dark, custom, panel) {
         val base = if (dark) {
             QxPalette(
-                background = Color(0xFF09141F),
-                card = Color(0xFF122331),
-                separator = Color(0xFF263C4B),
+                background = Color(0xFF151916),
+                card = Color(0xFF202622),
+                separator = Color(0xFF37423B),
                 label = Color(0xFFF1F7FB),
                 secondaryLabel = Color(0xFFA4BAC9),
                 tertiaryLabel = Color(0xFF839BAB),
@@ -102,11 +106,11 @@ fun rememberQxPalette(): QxPalette {
             )
         } else {
             QxPalette(
-                background = Color(0xFFF2F6F9),
+                background = Color(0xFFF7F8F4),
                 card = Color(0xFFFFFFFF),
-                separator = Color(0xFFDDE7ED),
-                label = Color(0xFF10263A),
-                secondaryLabel = Color(0xFF536B7D),
+                separator = Color(0xFFDEE5DD),
+                label = Color(0xFF203127),
+                secondaryLabel = Color(0xFF53645A),
                 tertiaryLabel = Color(0xFF728797),
                 accent = Color(0xFF006F69),
                 teal = Color(0xFF007A80),
@@ -122,7 +126,8 @@ fun rememberQxPalette(): QxPalette {
             else -> Color(MaterialColors.getColor(context, androidx.appcompat.R.attr.colorPrimary, base.accent.toArgb()))
         }
         base.copy(
-            accent = accent,
+            panel = panel?.let { Color(it) },
+            accent = custom?.let { Color(it) } ?: accent,
             background = if (dark && DataStore.trueBlackEnabled) Color.Black else base.background,
         )
     }

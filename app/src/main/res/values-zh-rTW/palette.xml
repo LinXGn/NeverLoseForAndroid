@@ -1,0 +1,8 @@
+<resources>
+    <string name="custom_palette">自訂主題色</string>
+    <string name="palette_red">紅</string>
+    <string name="palette_green">綠</string>
+    <string name="palette_blue">藍</string>
+    <string name="palette_reset">還原主題預設色</string>
+    <string name="palette_panel">連線面板背景色</string>
+</resources>

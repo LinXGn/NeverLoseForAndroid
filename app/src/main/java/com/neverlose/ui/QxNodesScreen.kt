@@ -72,11 +72,10 @@ fun QxNodesScreen(
             else -> state.profiles
         }
     }
-    val listState = rememberLazyListState()
-    BackHandler(enabled = state.searchExpanded) { viewModel.toggleSearch() }
-    LaunchedEffect(state.searchExpanded, state.searchQuery, state.selectedGroupId, order) {
-        listState.scrollToItem(0)
+    val listState = androidx.compose.runtime.key(state.selectedGroupId, state.searchQuery, order) {
+        rememberLazyListState()
     }
+    BackHandler(enabled = state.searchExpanded) { viewModel.toggleSearch() }
 
     QxScaffold(
         title = stringResource(R.string.qx_nodes_title),

@@ -50,7 +50,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -93,8 +94,9 @@ fun QxHomeScreen(
         val flag = Regex("[🇦-🇿]{2}")
         state.profiles.associate { it.id to flag.find(it.displayName())?.value }
     }
-    val visible = state.profiles.filter { (!favoritesOnly || it.id.toString() in favorites) &&
-        (region.isEmpty() || flags[it.id] == region) }
+    val activeRegion = region.takeIf { it in flags.values }.orEmpty()
+    val visible = remember(state.profiles, flags, favoritesOnly, favorites, activeRegion) { state.profiles.filter { (!favoritesOnly || it.id.toString() in favorites) &&
+        (activeRegion.isEmpty() || flags[it.id] == activeRegion) } }
     val selectedGroup = state.groups.firstOrNull { it.id == state.selectedGroupId }
 
     Column(
@@ -259,7 +261,11 @@ private fun QxConnectionPanel(
     val connected = service.connected
     val stopping = service == BaseService.State.Stopping
     val add = !loading && nodeName.isBlank() && !service.canStop && !stopping
-    val highlight = if (connected) Color(0xFF79F6D3) else Color(0xFFB0D9FF)
+    val palette = rememberQxPalette()
+    val highlight = if (connected) palette.accent else palette.secondaryLabel
+    val surface = palette.panel ?: palette.accent.copy(alpha = if (connected) .10f else .045f).compositeOver(palette.card)
+    val panelInk = if (palette.panel == null) palette.label else if (surface.luminance() > .179f) Color.Black else Color.White
+    val statusInk = if (palette.panel == null) highlight else panelInk
     val status = when (service) {
         BaseService.State.Connected -> R.string.qx_status_connected
         BaseService.State.Connecting -> R.string.qx_status_connecting
@@ -274,8 +280,7 @@ private fun QxConnectionPanel(
     }
     Box(
         Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(RoundedCornerShape(26.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFF10263F),
-                if (connected) Color(0xFF075B59) else Color(0xFF214769)))),
+            .background(surface),
     ) {
         Column(Modifier.padding(20.dp)) {
             Row(
@@ -288,9 +293,9 @@ private fun QxConnectionPanel(
             ) {
                 Column(Modifier.weight(1f).padding(end = 8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(8.dp).background(highlight, CircleShape))
+                        Box(Modifier.size(8.dp).background(statusInk, CircleShape))
                         Spacer(Modifier.width(8.dp))
-                        Text(stringResource(status), color = highlight, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                        Text(stringResource(status), color = statusInk, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                     }
                     if (connected && runtime.connectedSince > 0) {
                         val seconds by produceState(0L, runtime.connectedSince) {
@@ -300,19 +305,19 @@ private fun QxConnectionPanel(
                             }
                         }
                         Text("%02d:%02d:%02d".format(seconds / 3600, seconds / 60 % 60, seconds % 60),
-                            color = Color.White, fontSize = 16.sp)
+                            color = panelInk, fontSize = 16.sp)
                     }
                     Spacer(Modifier.height(6.dp))
-                    Text(stringResource(action), color = Color.White, fontSize = 26.sp,
+                    Text(stringResource(action), color = panelInk, fontSize = 26.sp,
                         lineHeight = 32.sp, fontWeight = FontWeight.Bold)
                 }
                 Box(
                     Modifier.size(76.dp).clip(CircleShape).background(highlight.copy(alpha = .17f))
-                        .padding(7.dp).background(highlight, CircleShape),
+                        .padding(7.dp).background(palette.card, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
                     Canvas(Modifier.size(30.dp)) {
-                        val ink = Color(0xFF10263F)
+                        val ink = highlight
                         val line = 2.8.dp.toPx()
                         if (add) {
                             drawLine(ink, Offset(0f, center.y), Offset(size.width, center.y), line, StrokeCap.Round)
@@ -327,7 +332,7 @@ private fun QxConnectionPanel(
             Spacer(Modifier.height(20.dp))
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-                    .background(Color.Black.copy(alpha = .22f))
+                    .background(palette.card)
                     .clickable(onClick = if (add) callbacks.onAddProfile else callbacks.onOpenNodes)
                     .padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -335,12 +340,12 @@ private fun QxConnectionPanel(
                 Icon(painterResource(R.drawable.ic_baseline_layers_24), null, tint = highlight)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.dashboard_current), color = Color(0xFFC0D6E5), fontSize = 11.sp)
+                    Text(stringResource(R.string.dashboard_current), color = palette.secondaryLabel, fontSize = 11.sp)
                     Text(nodeName.ifBlank { stringResource(R.string.qx_no_proxy) },
-                        color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
+                        color = palette.label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                Text("›", color = Color.White, fontSize = 24.sp)
+                Text("›", color = palette.label, fontSize = 24.sp)
             }
         }
     }

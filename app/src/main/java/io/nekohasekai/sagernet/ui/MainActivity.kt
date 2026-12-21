@@ -103,11 +103,13 @@ class MainActivity : ThemedActivity(),
             displayFragmentWithId(R.id.nav_qx_home)
         }
 
-        onBackPressedDispatcher.addCallback {
-            if (supportFragmentManager.findFragmentById(R.id.fragment_holder) is QxHomeFragment) {
-                moveTaskToBack(true)
-            } else {
-                displayFragmentWithId(R.id.nav_qx_home, reverseAnim = true)
+        supportFragmentManager.addOnBackStackChangedListener { syncNavigation() }
+        syncNavigation()
+        onBackPressedDispatcher.addCallback(this) {
+            when {
+                supportFragmentManager.backStackEntryCount > 0 -> supportFragmentManager.popBackStack()
+                supportFragmentManager.findFragmentById(R.id.fragment_holder) is QxHomeFragment -> moveTaskToBack(true)
+                else -> displayFragmentWithId(R.id.nav_qx_home)
             }
         }
 
@@ -154,11 +156,30 @@ class MainActivity : ThemedActivity(),
 
     @Suppress("CommitTransaction")
     fun displayFragment(fragment: ToolbarFragment, reverseAnim: Boolean = false) {
-        val transaction = supportFragmentManager.beginTransaction()
-        transaction.setCustomAnimations(R.anim.nl_fade_in, R.anim.nl_fade_out)
-        transaction.replace(R.id.fragment_holder, fragment)
-            .commitAllowingStateLoss()
+        val manager = supportFragmentManager
+        if (manager.isStateSaved) return
+        manager.executePendingTransactions()
+        val current = manager.findFragmentById(R.id.fragment_holder)
+        if (current?.javaClass == fragment.javaClass && current.arguments == fragment.arguments) return
+        if (fragment is QxHomeFragment && manager.backStackEntryCount > 0) {
+            manager.popBackStackImmediate(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE)
+            if (manager.findFragmentById(R.id.fragment_holder) is QxHomeFragment) return
+        }
+        val transaction = manager.beginTransaction()
+            .setReorderingAllowed(true)
+            .setCustomAnimations(R.anim.nl_fade_in, R.anim.nl_fade_out, R.anim.nl_fade_in, R.anim.nl_fade_out)
+            .replace(R.id.fragment_holder, fragment)
+        if (current != null && fragment !is QxHomeFragment) transaction.addToBackStack(null)
+        transaction.commit()
+        updateNavigation(fragment)
+    }
 
+    private fun syncNavigation() {
+        val fragment = supportFragmentManager.findFragmentById(R.id.fragment_holder) ?: return
+        updateNavigation(fragment)
+    }
+
+    private fun updateNavigation(fragment: androidx.fragment.app.Fragment) {
         when (fragment) {
             is QxHomeFragment -> {
                 qxNavSelected.value = 0
