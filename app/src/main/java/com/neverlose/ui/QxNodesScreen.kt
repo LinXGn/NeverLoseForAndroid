@@ -66,11 +66,7 @@ fun QxNodesScreen(
 
     var order by rememberSaveable { mutableIntStateOf(0) }
     val profiles = remember(state.profiles, order) {
-        when (order) {
-            1 -> state.profiles.sortedBy { latencyOrder(it.status, it.ping) }
-            2 -> state.profiles.sortedBy { it.displayName().lowercase() }
-            else -> state.profiles
-        }
+        orderProfiles(state.profiles, order)
     }
     val listState = androidx.compose.runtime.key(state.selectedGroupId, state.searchQuery, order) {
         rememberLazyListState()

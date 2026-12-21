@@ -95,8 +95,15 @@ fun QxHomeScreen(
         state.profiles.associate { it.id to flag.find(it.displayName())?.value }
     }
     val activeRegion = region.takeIf { it in flags.values }.orEmpty()
-    val visible = remember(state.profiles, flags, favoritesOnly, favorites, activeRegion) { state.profiles.filter { (!favoritesOnly || it.id.toString() in favorites) &&
-        (activeRegion.isEmpty() || flags[it.id] == activeRegion) } }
+    val orderKey = "profile_order_${state.selectedGroupId}"
+    var order by remember(prefs, orderKey) { mutableIntStateOf(prefs.getInt(orderKey, 0)) }
+    val visible = remember(state.profiles, flags, favoritesOnly, favorites, activeRegion, order) {
+        val filtered = state.profiles.filter { profile ->
+            (!favoritesOnly || profile.id.toString() in favorites) &&
+                (activeRegion.isEmpty() || flags[profile.id] == activeRegion)
+        }
+        orderProfiles(filtered, order)
+    }
     val selectedGroup = state.groups.firstOrNull { it.id == state.selectedGroupId }
 
     Column(
@@ -218,6 +225,18 @@ fun QxHomeScreen(
                     }
                 }
             } else {
+                item(key = "order") {
+                    QxSegmented(
+                        options = listOf(stringResource(R.string.dashboard_default),
+                            stringResource(R.string.dashboard_latency), stringResource(R.string.dashboard_name)),
+                        selectedIndex = order,
+                        palette = palette,
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    ) { selected ->
+                        order = selected
+                        prefs.edit().putInt(orderKey, selected).apply()
+                    }
+                }
                 item(key = "filters") {
                     Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)) {

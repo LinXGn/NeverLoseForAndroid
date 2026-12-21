@@ -1,10 +1,17 @@
 package com.neverlose.ui
 
 import java.util.Locale
+import io.nekohasekai.sagernet.database.ProxyEntity
 
 internal fun isMeasured(status: Int, ping: Int) = status == 1 && ping > 0
 
 internal fun latencyOrder(status: Int, ping: Int) = if (isMeasured(status, ping)) ping else Int.MAX_VALUE
+
+internal fun orderProfiles(profiles: List<ProxyEntity>, order: Int): List<ProxyEntity> = when (order) {
+    1 -> profiles.sortedBy { latencyOrder(it.status, it.ping) }
+    2 -> profiles.sortedBy { it.displayName().lowercase() }
+    else -> profiles
+}
 
 internal fun logSeverity(line: String): Int = when {
     line.contains(" E ") || line.contains(" F ") || line.contains("ERROR") || line.contains("FATAL") -> 2
