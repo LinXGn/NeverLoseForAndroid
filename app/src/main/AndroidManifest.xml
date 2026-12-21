@@ -132,6 +132,8 @@
                 <data android:scheme="sn" />
                 <data android:scheme="ss" />
                 <data android:scheme="ssr" />
+                <data android:scheme="mieru" />
+                <data android:scheme="mierus" />
                 <data android:scheme="socks" />
                 <data android:scheme="socks4" />
                 <data android:scheme="socksa" />

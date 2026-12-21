@@ -115,6 +115,17 @@ object ProfileManager {
         }
     }
 
+    suspend fun deleteProfiles(groupId: Long, ids: Set<Long>) {
+        val removed = SagerDatabase.instance.runInTransaction(java.util.concurrent.Callable {
+            val matching = SagerDatabase.proxyDao.getByGroup(groupId).filter { it.id in ids }
+            SagerDatabase.proxyDao.deleteProxy(matching)
+            if (matching.isNotEmpty()) GroupManager.rearrange(groupId)
+            matching.map { it.id }.toSet()
+        })
+        if (DataStore.selectedProxy in removed) DataStore.selectedProxy = 0L
+        iterator { for (id in removed) onRemoved(groupId, id) }
+    }
+
     fun getProfile(profileId: Long): ProxyEntity? {
         if (profileId == 0L) return null
         return try {

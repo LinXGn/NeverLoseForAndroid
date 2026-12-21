@@ -68,16 +68,46 @@ fun QxNodesScreen(
     val profiles = remember(state.profiles, order) {
         orderProfiles(state.profiles, order)
     }
+    var selecting by rememberSaveable(state.selectedGroupId) { mutableStateOf(false) }
+    var picked by remember(state.selectedGroupId) { mutableStateOf(emptySet<Long>()) }
+    var confirm by remember(state.selectedGroupId) { mutableStateOf(false) }
+    val visibleIds = remember(profiles) { profiles.map { it.id }.toSet() }
+    val selectedIds = picked.intersect(visibleIds)
+    fun finishSelection() { selecting = false; picked = emptySet(); confirm = false }
+    if (confirm) androidx.compose.material3.AlertDialog(
+        onDismissRequest = { confirm = false },
+        title = { Text(stringResource(R.string.batch_confirm, selectedIds.size)) },
+        confirmButton = { androidx.compose.material3.TextButton(enabled = selectedIds.isNotEmpty(), onClick = {
+            viewModel.deleteProfiles(state.selectedGroupId, selectedIds)
+            finishSelection()
+        }) { Text(stringResource(R.string.qx_delete), color = palette.red) } },
+        dismissButton = { androidx.compose.material3.TextButton(onClick = { confirm = false }) {
+            Text(stringResource(android.R.string.cancel))
+        } },
+    )
     val listState = androidx.compose.runtime.key(state.selectedGroupId, state.searchQuery, order) {
         rememberLazyListState()
     }
     BackHandler(enabled = state.searchExpanded) { viewModel.toggleSearch() }
 
+    BackHandler(enabled = selecting) { finishSelection() }
+
     QxScaffold(
-        title = stringResource(R.string.qx_nodes_title),
+        title = if (selecting) stringResource(R.string.batch_count, selectedIds.size) else stringResource(R.string.qx_nodes_title),
         palette = palette,
-        onBack = onBack,
+        onBack = if (selecting) ::finishSelection else onBack,
         actions = {
+            if (selecting) {
+                androidx.compose.material3.TextButton(onClick = {
+                    picked = if (selectedIds == visibleIds) emptySet() else visibleIds
+                }) { Text(stringResource(if (selectedIds.isNotEmpty() && selectedIds == visibleIds)
+                    R.string.batch_none else R.string.batch_all)) }
+                androidx.compose.material3.IconButton(enabled = selectedIds.isNotEmpty(), onClick = { confirm = true }) {
+                    Icon(painterResource(R.drawable.ic_action_delete), stringResource(R.string.qx_delete))
+                }
+                return@QxScaffold
+            }
+            QxIconButton(R.drawable.ic_action_done, stringResource(R.string.batch_select), palette.accent) { selecting = true }
             QxIconButton(
                 icon = R.drawable.ic_baseline_speed_24,
                 contentDescription = stringResource(R.string.qx_speed_test),
@@ -191,7 +221,7 @@ fun QxNodesScreen(
                 }
             } else {
                 itemsIndexed(profiles, key = { _, item -> item.id }) { index, profile ->
-                    val selected = profile.id == state.selectedProxyId
+                    val selected = if (selecting) profile.id in selectedIds else profile.id == state.selectedProxyId
                     Column(modifier = Modifier.padding(horizontal = 16.dp)) {
                         Row(
                             modifier = Modifier
@@ -206,7 +236,10 @@ fun QxNodesScreen(
                                 )
                                 .background(palette.card)
                                 .background(if (selected) palette.accent.copy(alpha = .09f) else Color.Transparent)
-                                .clickable { callbacks.onSelectProfile(profile) }
+                                .clickable {
+                                    if (selecting) picked = if (selected) picked - profile.id else picked + profile.id
+                                    else callbacks.onSelectProfile(profile)
+                                }
                                 .padding(start = 14.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -219,7 +252,7 @@ fun QxNodesScreen(
                             ) {
                                 Icon(
                                     painterResource(if (selected) R.drawable.ic_mtrl_checked_circle else R.drawable.ic_baseline_layers_24),
-                                    if (selected) stringResource(R.string.dashboard_current) else null,
+                                    if (selecting && selected) stringResource(R.string.batch_count, 1) else if (selected) stringResource(R.string.dashboard_current) else null,
                                     tint = if (selected) palette.onAccent else palette.secondaryLabel,
                                     modifier = Modifier.size(18.dp),
                                 )
@@ -248,7 +281,7 @@ fun QxNodesScreen(
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Medium,
                             )
-                            Box {
+                            if (!selecting) Box {
                                 QxIconButton(
                                     icon = R.drawable.ic_baseline_more_vert_24,
                                     contentDescription = stringResource(R.string.dashboard_more),

@@ -1,0 +1,7 @@
+<resources>
+    <string name="batch_select">選擇節點</string>
+    <string name="batch_all">全選</string>
+    <string name="batch_none">取消全選</string>
+    <string name="batch_count">已選 %1$d 項</string>
+    <string name="batch_confirm">刪除所選的 %1$d 個節點？</string>
+</resources>

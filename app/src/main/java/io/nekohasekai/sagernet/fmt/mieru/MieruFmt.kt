@@ -19,16 +19,18 @@
 package io.nekohasekai.sagernet.fmt.mieru
 
 import io.nekohasekai.sagernet.ktx.toStringPretty
+import io.nekohasekai.sagernet.ktx.isIpAddress
 import org.json.JSONArray
 import org.json.JSONObject
 
 fun MieruBean.buildMieruConfig(port: Int): String {
     val serverInfo = JSONArray().apply {
         put(JSONObject().apply {
-            put("ipAddress", finalAddress)
+            put(if (finalAddress.isIpAddress()) "ipAddress" else "domainName", finalAddress)
             put("portBindings", JSONArray().apply {
                 put(JSONObject().apply {
-                    put("port", finalPort)
+                    val range = portRange?.takeIf { it.substringBefore('-').toIntOrNull() == finalPort }
+                    if (range == null) put("port", finalPort) else put("portRange", range)
                     put("protocol", protocol)
                 })
             })
@@ -40,7 +42,7 @@ fun MieruBean.buildMieruConfig(port: Int): String {
         // TODO: follow NekoBox logging level.
         put("loggingLevel", "INFO")
         put("profiles", JSONArray().apply {
-            put(JSONObject().apply {
+            put((profileOptions?.let { JSONObject(it) } ?: JSONObject()).apply {
                 put("profileName", "default")
                 put("user", JSONObject().apply {
                     put("name", username)

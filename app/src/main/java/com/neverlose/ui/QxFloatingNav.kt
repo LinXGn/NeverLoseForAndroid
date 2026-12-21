@@ -37,8 +37,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.LocalIndication
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -71,16 +69,10 @@ fun QxFloatingNav(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(66.dp)
-                .shadow(
-                    14.dp,
-                    RoundedCornerShape(24.dp),
-                    ambientColor = Color.Black.copy(alpha = 0.14f),
-                    spotColor = Color.Black.copy(alpha = 0.20f),
-                )
+                .height(60.dp)
                 .clip(RoundedCornerShape(24.dp))
                 .background(palette.card)
-                .border(1.dp, palette.separator, RoundedCornerShape(24.dp)),
+                .border(0.5.dp, palette.separator, RoundedCornerShape(24.dp)),
         ) {
             Box(
                 modifier = Modifier
@@ -89,7 +81,7 @@ fun QxFloatingNav(
                     .width(tabWidth - 8.dp)
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(19.dp))
-                    .background(palette.accent.copy(alpha = 0.12f)),
+                    .background(palette.accent.copy(alpha = 0.08f)),
             )
             Row(
                 modifier = Modifier.fillMaxSize(),

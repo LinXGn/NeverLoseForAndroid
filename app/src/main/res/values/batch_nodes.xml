@@ -1,0 +1,7 @@
+<resources>
+    <string name="batch_select">Select nodes</string>
+    <string name="batch_all">Select all</string>
+    <string name="batch_none">Deselect all</string>
+    <string name="batch_count">%1$d selected</string>
+    <string name="batch_confirm">Delete %1$d selected nodes?</string>
+</resources>

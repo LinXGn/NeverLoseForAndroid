@@ -117,7 +117,11 @@ suspend fun parseProxies(text: String): List<AbstractBean> {
             throw SubscriptionFoundException(this)
         }
 
-        if (startsWith("sn://")) {
+        if (startsWith("mieru://", true) || startsWith("mierus://", true)) {
+            runCatching { io.nekohasekai.sagernet.fmt.mieru.parseMieru(this) }
+                .onSuccess { entities.addAll(it) }
+                .onFailure { Logs.w("Invalid Mieru configuration link") }
+        } else if (startsWith("sn://")) {
             Logs.d("Try parse universal link: $this")
             runCatching {
                 entities.add(parseUniversal(this))

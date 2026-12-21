@@ -229,6 +229,10 @@ class ProfilesViewModel : ViewModel(),
         }
     }
 
+    fun deleteProfiles(groupId: Long, ids: Set<Long>) {
+        viewModelScope.launch(Dispatchers.IO) { ProfileManager.deleteProfiles(groupId, ids) }
+    }
+
     fun currentGroupOrder(): Int {
         val id = _uiState.value.selectedGroupId
         return _uiState.value.groups.firstOrNull { it.id == id }?.order ?: GroupOrder.ORIGIN

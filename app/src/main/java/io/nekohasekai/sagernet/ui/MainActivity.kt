@@ -390,8 +390,8 @@ class MainActivity : ThemedActivity(),
     }
 
     suspend fun importProfile(uri: Uri) {
-        val profile = try {
-            parseProxies(uri.toString()).getOrNull(0) ?: error(getString(R.string.no_proxies_found))
+        val profiles = try {
+            parseProxies(uri.toString()).ifEmpty { error(getString(R.string.no_proxies_found)) }
         } catch (e: Exception) {
             onMainDispatcher {
                 alert(e.readableMessage).show()
@@ -401,10 +401,10 @@ class MainActivity : ThemedActivity(),
 
         onMainDispatcher {
             MaterialAlertDialogBuilder(this@MainActivity).setTitle(R.string.profile_import)
-                .setMessage(getString(R.string.profile_import_message, profile.displayName()))
+                .setMessage(getString(R.string.profile_import_message, profiles.joinToString("\n") { it.displayName() }))
                 .setPositiveButton(R.string.yes) { _, _ ->
                     runOnDefaultDispatcher {
-                        finishImportProfile(profile)
+                        finishImportProfiles(profiles)
                     }
                 }
                 .setNegativeButton(android.R.string.cancel, null)
@@ -412,12 +412,12 @@ class MainActivity : ThemedActivity(),
         }
     }
 
-    private suspend fun finishImportProfile(profile: AbstractBean) {
+    private suspend fun finishImportProfiles(profiles: List<AbstractBean>) {
         val targetId = DataStore.selectedGroupForImport()
-        ProfileManager.createProfile(targetId, profile)
+        profiles.forEach { ProfileManager.createProfile(targetId, it) }
         onMainDispatcher {
             displayFragmentWithId(R.id.nav_configuration)
-            snackbar(resources.getQuantityString(R.plurals.added, 1, 1)).show()
+            snackbar(resources.getQuantityString(R.plurals.added, profiles.size, profiles.size)).show()
         }
     }
 

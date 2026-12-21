@@ -60,6 +60,10 @@ android {
 }
 
 dependencies {
+    implementation("com.google.protobuf:protobuf-java-util:3.25.5") {
+        exclude(group = "com.google.guava", module = "guava") // Use the Android variant declared below.
+    }
+    testImplementation("org.json:json:20240303")
     testImplementation("junit:junit:4.13.2")
     implementation(fileTree("libs"))
 
