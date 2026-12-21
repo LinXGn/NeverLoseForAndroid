@@ -399,16 +399,9 @@ private fun QxTrafficCard(runtime: QxRuntimeState, palette: QxPalette) {
                     }
                 }
         }
-        if (mode == 0 && runtime.samples.size > 1) {
-            Canvas(Modifier.fillMaxWidth().padding(horizontal = 20.dp).height(56.dp)) {
-                val peak = runtime.samples.maxOf { maxOf(it.first, it.second, 1L) }.toFloat()
-                runtime.samples.zipWithNext().forEachIndexed { index, (a, b) ->
-                    val x = size.width * index / 59
-                    val next = size.width * (index + 1) / 59
-                    fun y(rate: Long) = size.height * (1f - rate / peak)
-                    drawLine(palette.teal, Offset(x, y(a.first)), Offset(next, y(b.first)), 2.dp.toPx())
-                    drawLine(palette.purple, Offset(x, y(a.second)), Offset(next, y(b.second)), 2.dp.toPx())
-                }
+        if (mode == 0) {
+            androidx.compose.runtime.key(runtime.connectedSince) {
+                QxRateChart(runtime.samples, runtime.sampleNumber, palette)
             }
         }
         Row(Modifier.padding(start = 20.dp, end = 12.dp, top = 6.dp, bottom = 18.dp)) {
@@ -416,7 +409,8 @@ private fun QxTrafficCard(runtime: QxRuntimeState, palette: QxPalette) {
                 Column(Modifier.weight(1f)) {
                     Text((if (i == 0) "↓  " else "↑  ") + stringResource(label),
                         fontSize = 13.sp, color = if (i == 0) palette.teal else palette.purple)
-                    Text(value, color = palette.label, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+                    Text(value, color = palette.label, fontSize = 19.sp, fontWeight = FontWeight.Bold,
+                        style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"))
                 }
             }
         }

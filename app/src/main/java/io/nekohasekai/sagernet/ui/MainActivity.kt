@@ -490,7 +490,8 @@ class MainActivity : ThemedActivity(),
         val (grandTx, grandRx) = TrafficLedger.update(this, stats.txTotal, stats.rxTotal)
         qxRuntime.update {
             it.copy(
-                samples = if (it.serviceState.connected) it.samples.takeLast(59) +
+                sampleNumber = if (it.serviceState.connected) it.sampleNumber + 1 else it.sampleNumber,
+                samples = if (it.serviceState.connected) it.samples.takeLast(60) +
                     ((stats.rxRateProxy + stats.rxRateDirect) to (stats.txRateProxy + stats.txRateDirect)) else emptyList(),
                 txRate = stats.txRateProxy + stats.txRateDirect,
                 rxRate = stats.rxRateProxy + stats.rxRateDirect,
