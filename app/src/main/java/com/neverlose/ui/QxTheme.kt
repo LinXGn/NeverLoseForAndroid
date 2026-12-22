@@ -42,6 +42,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.graphics.luminance
@@ -75,10 +78,32 @@ data class QxPalette(
     val orange: Color,
     val red: Color,
     val panel: Color? = null,
+    val glass: Float = 0.55f,
 )
 
 val QxPalette.onAccent: Color
-    get() = if (accent.luminance() > 0.22f) Color(0xFF08262D) else Color.White
+    get() = if (accent.luminance() >= 0.179f) Color.Black else Color.White
+
+internal val QxPalette.navAccent: Color
+    get() {
+        val foreground = accent.luminance()
+        val surface = card.luminance()
+        val contrast = (maxOf(foreground, surface) + .05f) / (minOf(foreground, surface) + .05f)
+        return if (contrast >= 4.5f) accent else label
+    }
+
+internal fun Modifier.glassSurface(palette: QxPalette, shape: Shape, base: Color = palette.card): Modifier {
+    val strength = palette.glass
+    val clipped = clip(shape)
+    if (strength == 0f) return clipped.background(base)
+    val highlight = lerp(base, Color.White, .09f * strength)
+    val tint = lerp(base, palette.accent, .11f * strength)
+    return clipped.background(Brush.linearGradient(listOf(
+        highlight.copy(alpha = 1f - .04f * strength),
+        base.copy(alpha = 1f - .09f * strength),
+        tint.copy(alpha = 1f - .12f * strength),
+    )))
+}
 
 @Composable
 fun rememberQxPalette(): QxPalette {
@@ -87,7 +112,8 @@ fun rememberQxPalette(): QxPalette {
     val colors = PalettePreferences.get(context)
     val custom = colors.color(dark, PaletteSlot.Accent)
     val panel = colors.color(dark, PaletteSlot.Panel)
-    return remember(context, dark, custom, panel) {
+    val glass = colors.glassPercent / 100f
+    return remember(context, dark, custom, panel, glass) {
         val base = if (dark) {
             QxPalette(
                 background = Color(0xFF151916),
@@ -126,6 +152,7 @@ fun rememberQxPalette(): QxPalette {
             else -> Color(MaterialColors.getColor(context, androidx.appcompat.R.attr.colorPrimary, base.accent.toArgb()))
         }
         base.copy(
+            glass = glass,
             panel = panel?.let { Color(it) },
             accent = custom?.let { Color(it) } ?: accent,
             background = if (dark && DataStore.trueBlackEnabled) Color.Black else base.background,
@@ -216,8 +243,7 @@ fun QxCard(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(palette.card),
+            .glassSurface(palette, RoundedCornerShape(20.dp)),
         content = content,
     )
 }

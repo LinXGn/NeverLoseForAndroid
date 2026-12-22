@@ -5,4 +5,6 @@
     <string name="palette_blue">Blue</string>
     <string name="palette_reset">Restore theme color</string>
     <string name="palette_panel">Connection panel color</string>
+    <string name="glass_strength">Glass intensity</string>
+    <string name="glass_detail" formatted="false">0% gives a solid surface. Higher values increase tint and translucency.</string>
 </resources>

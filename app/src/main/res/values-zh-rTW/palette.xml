@@ -5,4 +5,6 @@
     <string name="palette_blue">藍</string>
     <string name="palette_reset">還原主題預設色</string>
     <string name="palette_panel">連線面板背景色</string>
+    <string name="glass_strength">玻璃質感</string>
+    <string name="glass_detail" formatted="false">0% 為純色，提高強度會增加透光感和主題色漸層。</string>
 </resources>

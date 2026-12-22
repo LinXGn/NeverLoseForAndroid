@@ -26,6 +26,12 @@ internal enum class PaletteSlot(val title: Int) {
 
 internal class PalettePreferences private constructor(context: Context) {
     private val prefs = context.getSharedPreferences("interface_colors", Context.MODE_PRIVATE)
+    var glassPercent by mutableIntStateOf(prefs.getInt("glass_percent", 55).coerceIn(0, 100))
+        private set
+
+    fun setGlassPreview(value: Int) { glassPercent = value.coerceIn(0, 100) }
+    fun saveGlass() { prefs.edit().putInt("glass_percent", glassPercent).apply() }
+
     private val overrides = mutableStateMapOf<String, Int>()
 
     init {

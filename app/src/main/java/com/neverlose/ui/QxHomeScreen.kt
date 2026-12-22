@@ -298,8 +298,8 @@ private fun QxConnectionPanel(
         else -> R.string.connect
     }
     Box(
-        Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(RoundedCornerShape(26.dp))
-            .background(surface),
+        Modifier.padding(horizontal = 16.dp).fillMaxWidth()
+            .glassSurface(palette, RoundedCornerShape(26.dp), surface),
     ) {
         Column(Modifier.padding(20.dp)) {
             Row(
@@ -435,8 +435,7 @@ private fun QxShortcuts(palette: QxPalette, callbacks: QxHomeCallbacks) {
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(palette.card)
+                    .glassSurface(palette, RoundedCornerShape(18.dp))
                     .clickable(onClick = action)
                     .padding(vertical = 14.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,

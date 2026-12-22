@@ -1,5 +1,8 @@
 package com.neverlose.ui
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import kotlin.math.roundToInt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -897,6 +900,21 @@ private fun QxAppearancePage(
         palette = palette,
         onBack = onBack,
     ) {
+        item(key = "glass") {
+            val title = stringResource(R.string.glass_strength)
+            QxCard(palette) {
+                Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                    Text("$title  ${colors.glassPercent}%", color = palette.label)
+                    androidx.compose.material3.Slider(
+                        value = colors.glassPercent.toFloat(), valueRange = 0f..100f,
+                        onValueChange = { colors.setGlassPreview(it.roundToInt()) },
+                        onValueChangeFinished = colors::saveGlass,
+                        modifier = Modifier.semantics { contentDescription = title },
+                    )
+                    Text(stringResource(R.string.glass_detail), color = palette.secondaryLabel, fontSize = 13.sp)
+                }
+            }
+        }
         item(key = "night_mode") {
             Column(modifier = Modifier.padding(horizontal = 2.dp)) {
                 QxSectionLabel(
