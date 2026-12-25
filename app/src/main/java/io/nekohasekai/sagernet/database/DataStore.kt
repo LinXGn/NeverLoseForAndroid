@@ -43,7 +43,7 @@ object DataStore : OnPreferenceDataStoreChangeListener {
 
     // main
 
-    var runningTest = false
+    val runningTest = java.util.concurrent.atomic.AtomicBoolean(false)
 
     fun currentGroupId(): Long {
         val currentSelected = configurationStore.getLong(Key.PROFILE_GROUP, -1)

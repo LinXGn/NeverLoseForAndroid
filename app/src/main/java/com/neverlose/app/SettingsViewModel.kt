@@ -3,14 +3,11 @@ package com.neverlose.app
 import android.content.Context
 import android.net.Uri
 import android.os.Build
-import android.os.Handler
-import android.os.Looper
 import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.preference.PreferenceDataStore
-import io.nekohasekai.sagernet.BuildConfig
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.SagerNet
 import io.nekohasekai.sagernet.database.DataStore
@@ -20,19 +17,8 @@ import io.nekohasekai.sagernet.utils.Theme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
-import org.json.JSONObject
 import java.io.File
 import java.io.IOException
-import java.net.URL
-import kotlin.concurrent.thread
-
-@Immutable
-data class UpdateCheckDialogState(
-    val remoteVersion: String,
-    val localVersion: String,
-    val downloadUrl: String,
-)
 
 @Immutable
 data class SettingsUiState(
@@ -134,8 +120,6 @@ data class SettingsUiState(
     val showWeatherCondition: Boolean = DataStore.showWeatherCondition,
     val hideWeatherCity: Boolean = DataStore.hideWeatherCity,
 
-    // Transient UI states
-    val isCheckingUpdate: Boolean = false,
 ) {
     companion object {
         fun fromDataStore(): SettingsUiState = SettingsUiState(
@@ -247,7 +231,6 @@ class SettingsViewModel : ViewModel(), OnPreferenceDataStoreChangeListener {
     private val _uiState = MutableStateFlow(SettingsUiState.fromDataStore())
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
 
-    private val mainHandler = Handler(Looper.getMainLooper())
 
     init {
         DataStore.initGlobal()
@@ -265,19 +248,7 @@ class SettingsViewModel : ViewModel(), OnPreferenceDataStoreChangeListener {
     }
 
     fun refreshFromDataStore() {
-        _uiState.update { current ->
-            SettingsUiState.fromDataStore().copy(isCheckingUpdate = current.isCheckingUpdate)
-        }
-    }
-
-    fun checkForUpdate(
-        context: Context,
-        onUpToDate: (String) -> Unit,
-        onUpdateAvailable: (UpdateCheckDialogState) -> Unit,
-        onError: (String) -> Unit,
-    ) {
-        // Permanent build: update checks are disabled.
-        onUpToDate("永久版 · 已是最新")
+        _uiState.value = SettingsUiState.fromDataStore()
     }
 
     fun clearAppCache(

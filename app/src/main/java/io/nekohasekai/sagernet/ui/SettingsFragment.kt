@@ -40,17 +40,14 @@ import io.nekohasekai.sagernet.utils.DPIController
 import io.nekohasekai.sagernet.utils.Theme
 import com.neverlose.ui.qxComposeView
 import com.neverlose.app.QxConfirmDialog
-import com.neverlose.app.QxUpdateDialog
 import com.neverlose.app.SettingsScreenCallbacks
 import com.neverlose.app.SettingsViewModel
-import com.neverlose.app.UpdateCheckDialogState
 import java.io.File
 
 class SettingsFragment : ToolbarFragment() {
 
     private val viewModel: SettingsViewModel by viewModels()
 
-    private var pendingUpdateDialog by mutableStateOf<UpdateCheckDialogState?>(null)
     private var showLocationRationaleDialog by mutableStateOf(false)
 
     private val pickSheetBannerImage =
@@ -261,7 +258,7 @@ class SettingsFragment : ToolbarFragment() {
                 },
                 onSetConnectionTestConfig = { url, concurrent ->
                     DataStore.connectionTestURL = url
-                    DataStore.connectionTestConcurrent = concurrent
+                    DataStore.connectionTestConcurrent = concurrent.coerceIn(1, 16)
                 },
                 onSetEnableClashApi = { enabled ->
                     DataStore.enableClashAPI = enabled
@@ -298,15 +295,6 @@ class SettingsFragment : ToolbarFragment() {
                         onError = { msg ->
                             Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
                         },
-                    )
-                },
-                onCheckUpdate = {
-                    snackbar(getString(R.string.check_update_checking)).show()
-                    viewModel.checkForUpdate(
-                        context = requireContext(),
-                        onUpToDate = { msg -> snackbar(msg).show() },
-                        onUpdateAvailable = { state -> pendingUpdateDialog = state },
-                        onError = { msg -> snackbar(msg).show() },
                     )
                 },
                 onSetAppTheme = { themeId ->
@@ -475,20 +463,6 @@ class SettingsFragment : ToolbarFragment() {
                 callbacks = callbacks,
                 onBack = null,
             )
-
-            pendingUpdateDialog?.let { updateState ->
-                QxUpdateDialog(
-                    state = updateState,
-                    onUpdateNow = { url ->
-                        try {
-                            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                        } catch (_: Exception) {
-                            snackbar(getString(R.string.error_open_link)).show()
-                        }
-                    },
-                    onDismiss = { pendingUpdateDialog = null },
-                )
-            }
 
             if (showLocationRationaleDialog) {
                 QxConfirmDialog(

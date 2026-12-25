@@ -1,0 +1,12 @@
+<resources>
+    <string name="route_compare">智慧選線</string>
+    <string name="route_hint">複測清單中延遲最低的三個節點及清單內的目前節點，確認後再切換。</string>
+    <string name="route_first">點擊測速目前群組，完成後再點此比較線路。</string>
+    <string name="route_testing">正在複測 %1$d 條線路，每條三輪…</string>
+    <string name="route_busy">已有測速工作，請等它結束後再試。</string>
+    <string name="route_changed">網路或節點已變更，請重新測試。</string>
+    <string name="route_none">沒有節點通過全部三輪測試，請檢查網路和測速網址。</string>
+    <string name="route_keep">建議保留目前節點 %1$s\n延遲中位數 %2$d ms · 極差 %3$d ms</string>
+    <string name="route_best">推薦節點 %1$s\n延遲中位數 %2$d ms · 極差 %3$d ms</string>
+    <string name="route_switch">切換節點</string>
+</resources>

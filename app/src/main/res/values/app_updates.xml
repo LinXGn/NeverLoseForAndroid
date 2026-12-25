@@ -1,0 +1,17 @@
+<resources>
+    <string name="updates_title">Software update</string>
+    <string name="updates_installed">Installed</string>
+    <string name="updates_latest">Latest stable release</string>
+    <string name="updates_time">Last checked %1$s</string>
+    <string name="updates_limited">GitHub rate limit reached. Try later.</string>
+    <string name="updates_failed">Check failed. Cached details may be outdated.</string>
+    <string name="updates_empty">No public release found</string>
+    <string name="updates_unchecked">Not checked yet</string>
+    <string name="updates_current">No newer release</string>
+    <string name="updates_auto">Check automatically</string>
+    <string name="updates_schedule">Checks GitHub every 6 hours in the foreground and every 2 minutes on this page.</string>
+    <string name="updates_download">Download APK</string>
+    <string name="updates_noapk">No matching APK. View all assets.</string>
+    <string name="updates_notes">Release notes</string>
+    <string name="updates_notice">New version %1$s available</string>
+</resources>

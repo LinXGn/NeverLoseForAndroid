@@ -45,6 +45,9 @@ import moe.matsuri.nb4a.proxy.config.ConfigSettingActivity
 import moe.matsuri.nb4a.proxy.neko.*
 import moe.matsuri.nb4a.proxy.shadowtls.ShadowTLSSettingsActivity
 
+// A delayed test must not overwrite traffic counters or edited credentials.
+data class ProbeResult(val id: Long, val status: Int, val ping: Int, val error: String?)
+
 @Entity(
     tableName = "proxy_entities", indices = [Index("groupId", name = "groupId")]
 )
@@ -557,6 +560,9 @@ data class ProxyEntity(
 
         @Delete
         fun deleteProxy(proxies: List<ProxyEntity>): Int
+
+        @Update(entity = ProxyEntity::class)
+        fun updateProbes(results: List<ProbeResult>): Int
 
         @Update
         fun updateProxy(proxy: ProxyEntity): Int

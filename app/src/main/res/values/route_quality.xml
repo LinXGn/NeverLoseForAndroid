@@ -1,0 +1,12 @@
+<resources>
+    <string name="route_compare">Compare routes</string>
+    <string name="route_hint">Retest up to three fastest matches and the current match. Confirm before switching.</string>
+    <string name="route_first">Tap to test this group first, then return here to compare routes.</string>
+    <string name="route_testing">Testing %1$d routes, three rounds each…</string>
+    <string name="route_busy">Another test is running. Try again when it finishes.</string>
+    <string name="route_changed">The network or route changed. Please test again.</string>
+    <string name="route_none">No route passed all three rounds. Check the network and test URL.</string>
+    <string name="route_keep">Keep %1$s\nMedian %2$d ms · Range %3$d ms</string>
+    <string name="route_best">Recommended: %1$s\nMedian %2$d ms · Range %3$d ms</string>
+    <string name="route_switch">Switch route</string>
+</resources>

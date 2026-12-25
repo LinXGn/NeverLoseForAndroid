@@ -58,6 +58,12 @@ import io.nekohasekai.sagernet.group.GroupInterfaceAdapter
 import io.nekohasekai.sagernet.group.GroupUpdater
 import io.nekohasekai.sagernet.ktx.*
 import io.nekohasekai.sagernet.utils.showBlur
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.neverlose.app.AppUpdates
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import moe.matsuri.nb4a.utils.Util
@@ -114,6 +120,19 @@ class MainActivity : ThemedActivity(),
         }
 
         setupQxFloatingNav()
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    AppUpdates.check()
+                    AppUpdates.newNotice()?.let { tag ->
+                        snackbar(getString(R.string.updates_notice, tag))
+                            .setAction(R.string.updates_title) { displayFragmentWithId(R.id.nav_settings) }
+                            .show()
+                    }
+                    delay(6 * 3_600_000L)
+                }
+            }
+        }
 
         changeState(BaseService.State.Idle)
         connection.connect(this, this)

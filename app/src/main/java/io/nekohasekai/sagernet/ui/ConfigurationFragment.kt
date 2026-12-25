@@ -76,6 +76,7 @@ import io.nekohasekai.sagernet.bg.proto.UrlTest
 import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.GroupManager
 import io.nekohasekai.sagernet.database.ProfileManager
+import io.nekohasekai.sagernet.database.ProbeResult
 import io.nekohasekai.sagernet.database.ProxyEntity
 import io.nekohasekai.sagernet.database.ProxyGroup
 import io.nekohasekai.sagernet.database.SagerDatabase
@@ -95,6 +96,7 @@ import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -836,13 +838,36 @@ class ConfigurationFragment @JvmOverloads constructor(
         val dialogStatus = AtomicInteger(0) // 1: hidden 2: cancelled
         var notification: ConnectionTestNotification? = null
 
-        val results: MutableSet<ProxyEntity> = ConcurrentHashMap.newKeySet()
+        val results: MutableSet<ProbeResult> = ConcurrentHashMap.newKeySet()
         var proxyN = 0
         val finishedN = AtomicInteger(0)
 
+        fun finish(mainJob: Job, groupId: Long, dialog: android.app.Dialog) {
+            if (dialogStatus.getAndSet(2) == 2) return
+            notification?.updateNotification(0, 0, true)
+            dialog.dismiss()
+            runOnDefaultDispatcher {
+                try {
+                    mainJob.cancelAndJoin()
+                    if (results.isNotEmpty()) {
+                        SagerDatabase.proxyDao.updateProbes(results.toList())
+                        GroupManager.postReload(groupId)
+                    }
+                } catch (e: Exception) {
+                    Logs.w(e)
+                } finally {
+                    DataStore.runningTest.set(false)
+                }
+            }
+        }
+
         fun update(profile: ProxyEntity) {
             if (dialogStatus.get() != 2) {
-                results.add(profile)
+                results.add(ProbeResult(
+                    profile.id, profile.status,
+                    if (profile.status == 1) profile.ping else 0,
+                    if (profile.status == 1) null else profile.error,
+                ))
             }
             runOnMainDispatcher {
                 val context = context ?: return@runOnMainDispatcher
@@ -917,7 +942,7 @@ class ConfigurationFragment @JvmOverloads constructor(
     @OptIn(DelicateCoroutinesApi::class)
     @Suppress("EXPERIMENTAL_API_USAGE")
     fun pingTest(icmpPing: Boolean) {
-        if (DataStore.runningTest) return else DataStore.runningTest = true
+        if (!DataStore.runningTest.compareAndSet(false, true)) return
         val test = TestDialog()
         val dialog = test.builder.showBlur()
         val testJobs = mutableListOf<Job>()
@@ -939,7 +964,7 @@ class ConfigurationFragment @JvmOverloads constructor(
                 }
                 test.proxyN = profilesList.size
                 val profiles = ConcurrentLinkedQueue(profilesList)
-                repeat(DataStore.connectionTestConcurrent) {
+                repeat(minOf(profilesList.size, DataStore.connectionTestConcurrent.coerceIn(1, 16))) {
                     testJobs.add(launch(Dispatchers.IO) {
                         while (isActive) {
                             val profile = profiles.poll() ?: break
@@ -981,7 +1006,7 @@ class ConfigurationFragment @JvmOverloads constructor(
                                         )
                                         if (!isActive) break
                                         profile.status = 1
-                                        profile.ping = (SystemClock.elapsedRealtime() - start).toInt()
+                                        profile.ping = (SystemClock.elapsedRealtime() - start).toInt().coerceAtLeast(1)
                                         test.update(profile)
                                     } finally {
                                         socket.closeQuietly()
@@ -1026,37 +1051,18 @@ class ConfigurationFragment @JvmOverloads constructor(
 
                 testJobs.joinAll()
 
-                runOnMainDispatcher {
+                withContext(Dispatchers.Main) {
                     test.cancel()
                 }
             } finally {
                 withContext(NonCancellable) {
                     if (test.dialogStatus.get() != 2) {
-                        DataStore.runningTest = false
+                        DataStore.runningTest.set(false)
                     }
                 }
             }
         }
-        test.cancel = {
-            test.dialogStatus.set(2)
-            dialog.dismiss()
-            runOnDefaultDispatcher {
-                try {
-                    mainJob.cancel()
-                    testJobs.forEach { it.cancel() }
-                    test.results.forEach {
-                        try {
-                            ProfileManager.updateProfile(it)
-                        } catch (e: Exception) {
-                            Logs.w(e)
-                        }
-                    }
-                    GroupManager.postReload(DataStore.currentGroupId())
-                } finally {
-                    DataStore.runningTest = false
-                }
-            }
-        }
+        test.cancel = { test.finish(mainJob, group.id, dialog) }
         test.minimize = {
             test.dialogStatus.set(1)
             test.notification = ConnectionTestNotification(
@@ -1069,7 +1075,7 @@ class ConfigurationFragment @JvmOverloads constructor(
 
     @OptIn(DelicateCoroutinesApi::class)
     fun urlTest() {
-        if (DataStore.runningTest) return else DataStore.runningTest = true
+        if (!DataStore.runningTest.compareAndSet(false, true)) return
         val test = TestDialog()
         val dialog = test.builder.showBlur()
         val testJobs = mutableListOf<Job>()
@@ -1080,7 +1086,7 @@ class ConfigurationFragment @JvmOverloads constructor(
                 val profilesList = SagerDatabase.proxyDao.getByGroup(group.id)
                 test.proxyN = profilesList.size
                 val profiles = ConcurrentLinkedQueue(profilesList)
-                repeat(DataStore.connectionTestConcurrent) {
+                repeat(minOf(profilesList.size, DataStore.connectionTestConcurrent.coerceIn(1, 16))) {
                     testJobs.add(launch(Dispatchers.IO) {
                         val urlTest = UrlTest() // note: this is NOT in bg process
                         while (isActive) {
@@ -1106,37 +1112,18 @@ class ConfigurationFragment @JvmOverloads constructor(
 
                 testJobs.joinAll()
 
-                runOnMainDispatcher {
+                withContext(Dispatchers.Main) {
                     test.cancel()
                 }
             } finally {
                 withContext(NonCancellable) {
                     if (test.dialogStatus.get() != 2) {
-                        DataStore.runningTest = false
+                        DataStore.runningTest.set(false)
                     }
                 }
             }
         }
-        test.cancel = {
-            test.dialogStatus.set(2)
-            dialog.dismiss()
-            runOnDefaultDispatcher {
-                try {
-                    mainJob.cancel()
-                    testJobs.forEach { it.cancel() }
-                    test.results.forEach {
-                        try {
-                            ProfileManager.updateProfile(it)
-                        } catch (e: Exception) {
-                            Logs.w(e)
-                        }
-                    }
-                    GroupManager.postReload(DataStore.currentGroupId())
-                } finally {
-                    DataStore.runningTest = false
-                }
-            }
-        }
+        test.cancel = { test.finish(mainJob, group.id, dialog) }
         test.minimize = {
             test.dialogStatus.set(1)
             test.notification = ConnectionTestNotification(

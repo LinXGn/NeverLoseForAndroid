@@ -1,6 +1,5 @@
 package io.nekohasekai.sagernet.bg.proto
 
-import io.nekohasekai.sagernet.BuildConfig
 import io.nekohasekai.sagernet.SagerNet
 import io.nekohasekai.sagernet.bg.GuardedProcessPool
 import io.nekohasekai.sagernet.database.ProxyEntity
@@ -41,7 +40,6 @@ class TestInstance(profile: ProxyEntity, val link: String, private val timeout: 
     override suspend fun loadConfig() {
         SagerNet.application.awaitAssetsReady()
         super.loadConfig()
-        if (BuildConfig.DEBUG) Logs.d(config.config)
         box = Libcore.newTestBox(config.config)
     }
 

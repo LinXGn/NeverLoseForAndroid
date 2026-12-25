@@ -71,6 +71,10 @@ fun QxNodesScreen(
     var selecting by rememberSaveable(state.selectedGroupId) { mutableStateOf(false) }
     var picked by remember(state.selectedGroupId) { mutableStateOf(emptySet<Long>()) }
     var confirm by remember(state.selectedGroupId) { mutableStateOf(false) }
+    var comparing by remember(profiles, state.selectedProxyId) { mutableStateOf(false) }
+    if (comparing) {
+        RouteComparison(profiles, state.selectedProxyId, { comparing = false }, callbacks.onSelectProfile)
+    }
     val visibleIds = remember(profiles) { profiles.map { it.id }.toSet() }
     val selectedIds = picked.intersect(visibleIds)
     fun finishSelection() { selecting = false; picked = emptySet(); confirm = false }
@@ -189,6 +193,20 @@ fun QxNodesScreen(
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
                         onSelect = { order = it },
                     )
+                }
+            }
+            if (order == 1 && !selecting && !state.isLoading && profiles.isNotEmpty()) {
+                item(key = "compare") {
+                    val measured = profiles.first().hasLatency
+                    QxCard(palette, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                        QxRow(
+                            title = stringResource(R.string.route_compare),
+                            subtitle = stringResource(if (measured) R.string.route_hint else R.string.route_first),
+                            palette = palette,
+                            onClick = { if (measured) comparing = true else callbacks.onSpeedTest() },
+                            trailing = { QxChevron(palette) },
+                        )
+                    }
                 }
             }
             if (state.isLoading) {

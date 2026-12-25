@@ -1,0 +1,17 @@
+<resources>
+    <string name="updates_title">軟體更新</string>
+    <string name="updates_installed">目前版本</string>
+    <string name="updates_latest">最新正式版</string>
+    <string name="updates_time">上次成功檢查 %1$s</string>
+    <string name="updates_limited">GitHub 請求受限，請稍後重試</string>
+    <string name="updates_failed">檢查失敗，快取資訊可能已過期</string>
+    <string name="updates_empty">未找到公開正式版</string>
+    <string name="updates_unchecked">尚未檢查</string>
+    <string name="updates_current">暫無更新</string>
+    <string name="updates_auto">自動檢查更新</string>
+    <string name="updates_schedule">前景每 6 小時檢查 GitHub，停留在本頁時每 2 分鐘重新整理。</string>
+    <string name="updates_download">下載安裝包</string>
+    <string name="updates_noapk">暫無適用的安裝包，查看全部附件</string>
+    <string name="updates_notes">更新內容</string>
+    <string name="updates_notice">發現新版本 %1$s</string>
+</resources>

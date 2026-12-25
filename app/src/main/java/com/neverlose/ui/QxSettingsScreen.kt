@@ -192,9 +192,11 @@ fun QxSettingsScreen(
             state = state,
             palette = palette,
             callbacks = callbacks,
+            onUpdate = { page = "updates" },
             onOpenAbout = { page = "about" },
             onBack = { page = "root" },
         )
+        "updates" -> QxUpdates(palette) { page = "root" }
         "about" -> QxAboutPage(palette = palette, onBack = { page = "root" })
         else -> QxSettingsRootPage(
             state = state,
@@ -263,6 +265,20 @@ private fun QxSettingsRootPage(
         palette = palette,
         onBack = onBack,
     ) {
+        item(key = "updates") {
+            val update by com.neverlose.app.AppUpdates.state.collectAsStateWithLifecycle()
+            QxCard(palette) {
+                QxRow(
+                    title = stringResource(R.string.updates_title),
+                    leading = { QxIconTile(R.drawable.ic_baseline_update_24, palette.navAccent) },
+                    value = if (update.available) update.release?.tag else null,
+                    subtitle = if (update.available) stringResource(R.string.update_available_title) else null,
+                    palette = palette,
+                    onClick = { onOpenPage("updates") },
+                    trailing = { QxChevron(palette) },
+                )
+            }
+        }
         item(key = "categories") {
             QxCard(palette = palette) {
                 QxRow(
@@ -993,6 +1009,7 @@ private fun QxOtherPage(
     state: SettingsUiState,
     palette: QxPalette,
     callbacks: SettingsScreenCallbacks,
+    onUpdate: () -> Unit,
     onOpenAbout: () -> Unit,
     onBack: () -> Unit,
 ) {
@@ -1013,7 +1030,7 @@ private fun QxOtherPage(
                 QxRow(
                     title = stringResource(R.string.qx_check_update),
                     palette = palette,
-                    onClick = callbacks.onCheckUpdate,
+                    onClick = onUpdate,
                     trailing = { QxChevron(palette) },
                 )
                 QxDivider(palette)

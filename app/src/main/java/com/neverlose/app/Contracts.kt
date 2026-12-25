@@ -126,7 +126,6 @@ data class SettingsScreenCallbacks(
     val onClearCache: () -> Unit,
 
     // Appearance callbacks
-    val onCheckUpdate: () -> Unit,
     val onSetAppTheme: (Int) -> Unit,
     val onSetDynamicTheme: (Boolean) -> Unit,
     val onSetNightTheme: (Int) -> Unit,
