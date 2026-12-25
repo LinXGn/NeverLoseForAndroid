@@ -3,7 +3,6 @@
 <div align="center">
 
 [![Android CI](https://github.com/LinXGn/NeverLoseForAndroid/actions/workflows/android-ci.yml/badge.svg?branch=master)](https://github.com/LinXGn/NeverLoseForAndroid/actions/workflows/android-ci.yml)
-
 [![Release](https://img.shields.io/github/v/release/LinXGn/NeverLoseForAndroid?style=flat-square&color=397bff&label=RELEASE)](https://github.com/LinXGn/NeverLoseForAndroid/releases/latest)
 ![Android 7.0+](https://img.shields.io/badge/ANDROID-7.0%2B-12a48b?style=flat-square)
 ![Core](https://img.shields.io/badge/CORE-sing--box-4459ba?style=flat-square)
@@ -11,46 +10,37 @@
 
 </div>
 
-**Never Lose for Android** 把 [sing-box](https://github.com/SagerNet/sing-box) 的分流能力接入 Android VPN。你可以按应用和域名分配流量，比较线路的延迟与波动，再用单项测速检查实际吞吐量。普通 VPN 模式无需 Root 或 Shizuku。
+# Never Lose for Android
 
-[**下载正式版 ↗**](https://github.com/LinXGn/NeverLoseForAndroid/releases/latest)　·　[快速连接](#快速连接)　·　[流量路径](#流量路径)　·　[测速读数](#测速读数)　·　[隐私边界](#隐私边界)　·　[排查故障](#排查故障)　·　[开发指南](docs/build.md)
+用 Android VPN 接管应用流量，在手机上管理订阅、比较线路、配置 DNS 和分流规则。网络内核采用 [sing-box](https://github.com/SagerNet/sing-box)，常规 VPN 模式无需 Root 或 Shizuku。连接前请准备自己的节点或订阅。
+
+**[下载 v2.5.4 ARM64 ↗](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.5.4/NeverLose-2.5.4-arm64-v8a.apk)**　·　[其他架构与升级](#安装与升级)　·　[发布记录](https://github.com/LinXGn/NeverLoseForAndroid/releases/latest)
+
+[快速连接](#快速连接)　/　[流量路径](#流量路径)　/　[智能选线](#智能选线)　/　[国旗识别](#线路识别)　/　[测速读数](#测速读数)　/　[隐私边界](#隐私边界)　/　[排查故障](#排查故障)　/　[开发与验证](#开发与验证)
 
 > [!TIP]
-> **[v2.5.4](https://github.com/LinXGn/NeverLoseForAndroid/releases/tag/v2.5.4)**　离线 IP 国旗 · 自适应导入面板 · 16 KB 原生库对齐
-
-## 线路识别
-
-```mermaid
-flowchart LR
-    A[节点地址] --> B{IP 或域名}
-    B -->|IPv4 / IPv6| C[本地 GeoIP]
-    B -->|域名| D[复用 TCP 测试结果]
-    D -->|已有 IP| C
-    D -->|尚未解析| E[保留原名]
-    C -->|命中| F[首页 · 节点 · 地区筛选]
-    C -->|未知| E
-    style C fill:#0b2c43,color:#73ffe1,stroke:#36d8c3
-    style F fill:#11264e,color:#c6deff,stroke:#609eff
-```
-
-**国旗代表服务器 IP 的归属记录。** 例如，配置地址指向香港中转、最终由日本出口转发时，列表可能显示 🇭🇰。请通过目标站点查看出口地址。线路名称、订阅内容和路由规则均保持原样。
-
-| 场景 | 客户端行为 |
-| --- | --- |
-| 首次打开列表 | 先显示原名，等待 500 ms 后在后台按需加载数据库 |
-| 多个节点共用同一 IP | 在进程内复用查询结果，最多缓存 4096 个结果 |
-| 节点填的是域名 | 执行 TCP 测试后复用首个解析地址，最多缓存 2048 个域名，重启应用后清空 |
-| 网络切换或 CDN 调度 | 重新进行 TCP 测试以刷新记录，查询国旗本身不发起 DNS 请求 |
-| 内网 IP 或无匹配 | 保留原名及已有旗帜，不按名称猜测 |
-
-> [!IMPORTANT]
-> **禁止 Claude 自动读取与训练** · 维护者禁止在其管理的工作区使用 Claude 或 Claude Code 读取、索引、上传项目内容或用于训练，并明确拒绝 Anthropic 爬虫采集。此声明不改变 GPL 或其他上游许可已授予的权利。[完整政策与适用范围](CLAUDE.md)
+> **v2.5.4**　添加服务器面板适配窄屏与大字体，节点列表支持离线 IP 地区识别，原生库与 APK 均通过 16 KB 对齐检查。[查看完整变更](https://github.com/LinXGn/NeverLoseForAndroid/releases/tag/v2.5.4)
 
 ## 快速连接
 
-1. 打开「节点」，通过右上角的添加入口导入自己的节点或订阅，选择要使用的节点。
-2. 返回首页，点击连接。在 VPN 模式下，首次连接需要确认 Android 的 VPN 授权。
-3. 在首页查看连接状态、当前节点和实时流量。可在「设置」中调整网络、DNS、规则及外观。
+1. **导入配置**　打开「节点」右上角的添加入口。二维码选扫码，已有分享链接选剪贴板，本地配置选文件。手动填写时，先选择服务端使用的协议。
+2. **选择节点**　确认分组里已经出现可用节点，点选其中一个。若要比较多条线路，先对当前分组测速，再使用[智能选线](#智能选线)。
+3. **建立连接**　返回首页，确认当前节点名称，点击连接。首次使用 VPN 模式时，确认 Android 的 VPN 授权。
+4. **验证路径**　用需要代理的应用访问目标站点，同时观察首页流量。若已连接但目标站点无法访问，先检查应用是否被排除，再检查目标域名匹配的规则。
+
+<details>
+<summary>手动配置支持哪些协议？展开查看 19 个入口</summary>
+
+| 类型 | 面板选项 |
+| --- | --- |
+| 常用代理 | VLESS、VMess、Shadowsocks、Trojan、Trojan Go、Snell |
+| 其他传输与代理 | Hysteria、TUIC、AnyTLS、ShadowTLS、Naïve、Mieru、Juicity |
+| 隧道与通用协议 | WireGuard、SOCKS、HTTP、SSH |
+| 自定义 | 自定义配置 |
+
+入口仅用于创建配置。请按服务端提供的参数核对地址、端口、认证方式和 TLS 设置。若应用提示需要插件，请先确认插件来源和设备架构。
+
+</details>
 
 | 底栏 | 常用操作 | 适合解决的问题 |
 | --- | --- | --- |
@@ -64,11 +54,11 @@ flowchart LR
 
 支持 Android 7.0（API 24）及以上。**v2.5.4** 版本码为 **70**。在 Release 的 Assets 中下载对应架构的 APK。
 
-| 设备 | 安装包文件名后缀 |
+| 设备 | v2.5.4 直接下载 |
 | --- | --- |
-| 大多数近年的 Android 手机、平板 | `arm64-v8a.apk` |
-| 仅支持 32 位 ARM 的旧设备 | `armeabi-v7a.apk` |
-| x86_64 模拟器或 Intel 设备 | `x86_64.apk` |
+| 大多数近年的 Android 手机、平板 | [`arm64-v8a.apk`](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.5.4/NeverLose-2.5.4-arm64-v8a.apk) |
+| 仅支持 32 位 ARM 的旧设备 | [`armeabi-v7a.apk`](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.5.4/NeverLose-2.5.4-armeabi-v7a.apk) |
+| x86_64 模拟器或 Intel 设备 | [`x86_64.apk`](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.5.4/NeverLose-2.5.4-x86_64.apk) |
 
 不确定时，可用 `adb shell getprop ro.product.cpu.abilist` 查看设备支持的架构，优先选列表中靠前的匹配项。下载后按 Android 提示确认安装。部分设备需要临时允许浏览器安装应用。
 
@@ -79,18 +69,34 @@ flowchart LR
 
 ### 核验安装包
 
-从同一 Release 下载 `SHA256SUMS.txt`，核对对应文件的 SHA-256。也可以用 Android SDK 的 `apksigner verify --print-certs 文件名.apk` 验证签名。自 v2.3.1 起使用的正式签名证书 SHA-256 为
+从同一 Release 下载 [`SHA256SUMS.txt`](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.5.4/SHA256SUMS.txt)，核对对应文件的 SHA-256。也可以用 Android SDK 的 `apksigner verify --print-certs 文件名.apk` 验证签名。自 v2.3.1 起使用的正式签名证书 SHA-256 为
 
 ```text
 74ea1e2a01f1d4211e47ecc7e0c34d465386169f9800e0f20702122daba4e5b8
 ```
+
+<details>
+<summary>校验示例 · 文件完整性与签名身份</summary>
+
+以 ARM64 为例，在下载目录运行以下命令。第一步将输出与校验清单中同名文件的摘要逐字符比较，第二步检查签名验证是否通过，并核对上方证书指纹。两种摘要对应不同对象。
+
+```bash
+# Linux
+sha256sum NeverLose-2.5.4-arm64-v8a.apk
+# Android SDK Build Tools
+apksigner verify --print-certs NeverLose-2.5.4-arm64-v8a.apk
+```
+
+Windows PowerShell 可用 `Get-FileHash .\NeverLose-2.5.4-arm64-v8a.apk -Algorithm SHA256`，macOS 可用 `shasum -a 256 NeverLose-2.5.4-arm64-v8a.apk`。任一校验不符请停止安装，重新从正式发布页下载。
+
+</details>
 
 ## 流量路径
 
 下面展示默认配置下的主要决策点。自定义配置、应用排除列表和局域网绕过都会改变实际路径。
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[应用流量] --> B{接入方式}
     B -->|VPN 范围内| C[Android TUN]
     B -->|手动设置代理| D[本地代理端口]
@@ -125,6 +131,49 @@ flowchart LR
 - **确认后才切换**。测速反映访问测试地址的表现，无法代表所有网站的下载速度。切换 Wi-Fi 或移动网络后，建议先重新测速。
 
 「设置 → 通用 → 连接稳定性检测」可单独开关。连接曾经正常时，首次失败后会加快复查。同一网络、节点和测试地址连续失败三次后重建隧道，已有连接可能中断。此操作不会自动换节点。
+
+#### 为什么最快的一次没有胜出？
+
+下面用三组示例说明[评分逻辑](app/src/main/java/com/neverlose/android/ui/RouteQuality.kt)。每行是同一节点的三轮 URL 测试，单位为毫秒。任一轮失败，该节点退出本次比较。
+
+**评分 = 中位数 + ⌊(最大值 − 最小值) ÷ 2⌋**，分数越低越好。
+
+| 线路 | 三轮样本（ms） | 中位数 | 极差 | 评分 |
+| --- | --- | ---: | ---: | ---: |
+| 当前线路 | 68 · 72 · 84 | 72 | 16 | 80 |
+| A · 单次最快 | 24 · 52 · 110 | 52 | 86 | 95 |
+| B · 波动较小 | 52 · 55 · 58 | 55 | 6 | **58** |
+
+A 最快的一轮只有 24 ms，但三轮相差 86 ms。B 相比当前线路改善 **22 ms（27.5%）**，同时达到两个门槛，因此会推荐 B。若候选只从 80 降到 69，改善比例虽超过 10%，但只快了 11 ms，仍保留当前线路。
+
+## 线路识别
+
+**节点没有国旗？** 如果地址是域名，先执行一次 TCP 测试，再返回列表。应用复用测试中解析到的首个 IP，不会为填充国旗批量查询域名。匹配成功只改变显示，订阅刷新时无需手动给节点改名。
+
+```mermaid
+flowchart TD
+    A[节点地址] --> B{IP 或域名}
+    B -->|IPv4 / IPv6| C[本地 GeoIP]
+    B -->|域名| D[复用 TCP 测试结果]
+    D -->|已有 IP| C
+    D -->|尚未解析| E[保留原名]
+    C -->|命中| F[首页 · 节点 · 地区筛选]
+    C -->|未知| E
+    style C fill:#0b2c43,color:#73ffe1,stroke:#36d8c3
+    style F fill:#11264e,color:#c6deff,stroke:#609eff
+```
+
+**国旗代表服务器 IP 的归属记录。** 例如，配置地址指向香港中转、最终由日本出口转发时，列表可能显示 🇭🇰。请通过目标站点查看出口地址。
+
+| 场景 | 客户端行为 |
+| --- | --- |
+| 首次打开列表 | 先显示原名，等待 500 ms 后在后台按需加载数据库 |
+| 多个节点共用同一 IP | 在进程内复用查询结果，最多缓存 4096 个结果 |
+| 节点填的是域名 | 执行 TCP 测试后复用首个解析地址，最多缓存 2048 个域名，重启应用后清空 |
+| 网络切换或 CDN 调度 | 重新进行 TCP 测试以刷新记录，查询国旗本身不发起 DNS 请求 |
+| 内网 IP 或无匹配 | 保留原名及已有旗帜，不按名称猜测 |
+
+[界面缓存](app/src/main/java/com/neverlose/android/ui/NodeRegion.kt) → [原生查询](libcore/geoip.go) → [数据库来源与许可](NOTICE.md)。优先使用规则资源中的 `geoip.db`，文件不存在时使用随包提供的 DB-IP Country Lite。自定义数据库存在但记录不匹配时，请先检查规则资源。
 
 ## 测速读数
 
@@ -273,6 +322,9 @@ bash gradlew :app:assembleStandardDebug
 </details>
 
 ## 来源与许可
+
+> [!IMPORTANT]
+> **禁止 Claude 自动读取与训练** · 维护者禁止在其管理的工作区使用 Claude 或 Claude Code 读取、索引、上传项目内容或用于训练，并明确拒绝 Anthropic 爬虫采集。此声明不改变 GPL 或其他上游许可已授予的权利。[完整政策与适用范围](CLAUDE.md)
 
 Never Lose 是独立维护的衍生项目，与上游项目没有官方隶属关系。上游名称用于注明来源和兼容接口。参见 [GPL 正文](COPYING)、[第三方署名与改动记录](NOTICE.md) 和 [网络内核许可](sing-box/LICENSE)。正式 APK 的对应源码和构建脚本可通过 [版本标签](https://github.com/LinXGn/NeverLoseForAndroid/tags) 获取。分发修改版时请保留相关版权与许可声明、标注改动与日期，并向接收者提供对应源码。
 
