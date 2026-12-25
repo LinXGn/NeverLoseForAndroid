@@ -7,7 +7,7 @@
 - 桌面显示名称：**Never Lose For Android**
 - 应用内 / 内部名称：**Never Lose**（启动页、首页标题、关于页）
 - 包名：`com.neverlose.android`（debug 为 `com.neverlose.android.debug`）
-- 版本：`2.3.1`（versionCode 40）
+- 版本：`2.4.0`（versionCode 45）
 - 根工程名：`NeverLose`
 
 ## 构建
@@ -26,7 +26,7 @@ Set-Location D:\NeverLoseForAndroid
 .\gradlew.bat --no-daemon :app:assembleStandardDebug --console=plain
 ```
 
-产物：`app/build/outputs/apk/standard/debug/NeverLose-2.3.1-<abi>-debug.apk`（arm64-v8a / armeabi-v7a / x86_64）。
+产物：`app/build/outputs/apk/standard/debug/NeverLose-2.4.0-<abi>-debug.apk`（arm64-v8a / armeabi-v7a / x86_64）。
 
 ## 已知事项
 

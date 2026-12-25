@@ -129,7 +129,7 @@ fun QxNodesScreen(
         },
     ) {
         if (state.searchExpanded) {
-            QxSearchField(state.searchQuery, R.string.dashboard_search, palette, viewModel::updateSearchQuery)
+            QxSearchField(state.searchQuery, R.string.dashboard_search, palette, onChange = viewModel::updateSearchQuery)
         }
         LazyColumn(
             state = listState,
@@ -174,7 +174,7 @@ fun QxNodesScreen(
                             Text(
                                 text = group.count.toString(),
                                 color = if (selected) palette.onAccent.copy(alpha = 0.8f) else palette.secondaryLabel,
-                                fontSize = 11.sp,
+                                fontSize = 12.sp,
                             )
                         }
                     }
@@ -228,10 +228,10 @@ fun QxNodesScreen(
                                 .fillMaxWidth()
                                 .clip(
                                     RoundedCornerShape(
-                                        topStart = if (index == 0) 12.dp else 0.dp,
-                                        topEnd = if (index == 0) 12.dp else 0.dp,
-                                        bottomStart = if (index == profiles.lastIndex) 12.dp else 0.dp,
-                                        bottomEnd = if (index == profiles.lastIndex) 12.dp else 0.dp,
+                                        topStart = if (index == 0) 16.dp else 0.dp,
+                                        topEnd = if (index == 0) 16.dp else 0.dp,
+                                        bottomStart = if (index == profiles.lastIndex) 16.dp else 0.dp,
+                                        bottomEnd = if (index == profiles.lastIndex) 16.dp else 0.dp,
                                     )
                                 )
                                 .background(palette.card)
@@ -262,7 +262,7 @@ fun QxNodesScreen(
                                 Text(
                                     text = profile.displayName(),
                                     color = if (selected) palette.teal else palette.label,
-                                    fontSize = 15.sp,
+                                    fontSize = 16.sp,
                                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
@@ -270,7 +270,7 @@ fun QxNodesScreen(
                                 Text(
                                     text = if (state.alwaysShowAddress) "${profile.displayType()} · ${profile.displayAddress()}" else profile.displayType(),
                                     color = palette.secondaryLabel,
-                                    fontSize = 11.sp,
+                                    fontSize = 12.sp,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )

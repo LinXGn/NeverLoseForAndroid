@@ -130,7 +130,7 @@ fun QxHomeScreen(
                     Text(
                         stringResource(R.string.qx_internal_name),
                         modifier = Modifier.weight(1f), color = palette.label,
-                        fontWeight = FontWeight.Bold, fontSize = 26.sp, letterSpacing = (-0.8).sp,
+                        fontWeight = FontWeight.Bold, fontSize = 32.sp, letterSpacing = (-0.8).sp,
                     )
                     QxIconButton(R.drawable.ic_baseline_grid_3x3_24,
                         stringResource(R.string.qx_atoms_title), palette.secondaryLabel, callbacks.onOpenAtoms)
@@ -364,7 +364,7 @@ private fun QxConnectionPanel(
                         color = palette.label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                Text("›", color = palette.label, fontSize = 24.sp)
+                QxChevron(palette)
             }
         }
     }
@@ -383,22 +383,13 @@ private fun QxTrafficCard(runtime: QxRuntimeState, palette: QxPalette) {
         }
     }
     QxCard(palette, Modifier.padding(horizontal = 16.dp)) {
-        Row(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
-            listOf(R.string.dashboard_live, R.string.dashboard_session, R.string.dashboard_all)
-                .forEachIndexed { index, title ->
-                    val active = mode == index
-                    Box(
-                        Modifier.weight(1f).clip(RoundedCornerShape(14.dp))
-                            .background(if (active) palette.accent.copy(alpha = .12f) else Color.Transparent)
-                            .selectable(active, role = Role.Tab, onClick = { mode = index })
-                            .padding(vertical = 11.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(stringResource(title), fontSize = 13.sp, fontWeight = FontWeight.Medium,
-                            color = if (active) palette.accent else palette.secondaryLabel)
-                    }
-                }
-        }
+        QxSegmented(
+            options = listOf(R.string.dashboard_live, R.string.dashboard_session, R.string.dashboard_all)
+                .map { stringResource(it) },
+            selectedIndex = mode,
+            palette = palette,
+            modifier = Modifier.padding(12.dp),
+        ) { mode = it }
         if (mode == 0) {
             androidx.compose.runtime.key(runtime.connectedSince) {
                 QxRateChart(runtime.samples, runtime.sampleNumber, palette)

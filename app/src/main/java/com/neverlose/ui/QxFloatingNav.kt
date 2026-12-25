@@ -44,8 +44,8 @@ fun QxFloatingNav(
 ) {
     val palette = rememberQxPalette()
     val dark = isSystemInDarkTheme()
-    val selectedColor = if (dark) palette.navAccent else Color(0xFF2196F3)
-    val idleColor = if (dark) palette.label else Color(0xFF333333)
+    val selectedColor = if (dark) palette.navAccent else Color(0xFF0070E0)
+    val idleColor = palette.label
     val highlight = selectedColor.copy(alpha = if (dark) 0.16f else 0.09f)
     val items = listOf(
         R.drawable.ic_baseline_home_24 to R.string.qx_nav_home,
@@ -106,11 +106,11 @@ fun QxFloatingNav(
                     painter = painterResource(id = iconRes),
                     contentDescription = null,
                     tint = tint,
-                    modifier = Modifier.size(26.dp),
+                    modifier = Modifier.size(25.dp),
                 )
                 Text(
-                    label, color = tint, fontSize = 13.sp, lineHeight = 17.sp,
-                    fontWeight = FontWeight.Bold,
+                    label, color = tint, fontSize = 12.sp, lineHeight = 17.sp,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                 )
             }

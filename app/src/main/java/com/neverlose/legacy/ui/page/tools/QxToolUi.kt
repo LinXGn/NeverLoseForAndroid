@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.neverlose.ui.onAccent
 import com.neverlose.ui.QxCard
 import com.neverlose.ui.QxPalette
 import com.neverlose.ui.QxScaffold
@@ -71,10 +72,10 @@ fun QxToolField(
         colors = OutlinedTextFieldDefaults.colors(
             focusedTextColor = palette.label,
             unfocusedTextColor = palette.label,
-            focusedContainerColor = palette.background,
-            unfocusedContainerColor = palette.background,
+            focusedContainerColor = palette.card,
+            unfocusedContainerColor = palette.card,
             focusedBorderColor = palette.accent,
-            unfocusedBorderColor = palette.separator,
+            unfocusedBorderColor = Color.Transparent,
             cursorColor = palette.accent,
         ),
     )
@@ -92,18 +93,18 @@ fun QxToolButton(
     Button(
         onClick = onClick,
         enabled = enabled && !loading,
-        modifier = modifier.height(46.dp),
+        modifier = modifier.height(50.dp),
         shape = RoundedCornerShape(14.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = palette.accent,
-            contentColor = Color.White,
+            contentColor = palette.onAccent,
         ),
     ) {
         if (loading) {
             CircularProgressIndicator(
                 modifier = Modifier.size(18.dp),
                 strokeWidth = 2.dp,
-                color = Color.White,
+                color = palette.onAccent,
             )
             Spacer(Modifier.width(8.dp))
         }

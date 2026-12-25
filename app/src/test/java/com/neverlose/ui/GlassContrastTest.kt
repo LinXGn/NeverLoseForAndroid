@@ -1,7 +1,9 @@
 package com.neverlose.ui
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GlassContrastTest {
@@ -20,5 +22,19 @@ class GlassContrastTest {
 
     @Test fun mediumGrayButtonsUseDarkText() {
         assertEquals(Color.Black, palette(Color.White, Color.Black, Color(0xFF808080)).onAccent)
+    }
+
+    @Test fun defaultTextAndActionsHaveReadableContrastInBothThemes() {
+        for (dark in listOf(false, true)) {
+            val colors = defaultQxPalette(dark)
+            for (surface in listOf(colors.card, colors.background)) {
+                for (ink in listOf(colors.label, colors.secondaryLabel, colors.accent)) {
+                    val a = ink.luminance()
+                    val b = surface.luminance()
+                    val contrast = (maxOf(a, b) + .05f) / (minOf(a, b) + .05f)
+                    assertTrue("$ink on $surface has contrast $contrast", contrast >= 4.5f)
+                }
+            }
+        }
     }
 }

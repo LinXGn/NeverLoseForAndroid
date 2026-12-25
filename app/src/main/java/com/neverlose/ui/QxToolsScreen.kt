@@ -1,11 +1,9 @@
 package com.neverlose.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -18,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -29,9 +26,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -123,12 +118,7 @@ fun QxToolsScreen(
                             }
                         } else null,
                         leading = {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_hardware_router),
-                                contentDescription = null,
-                                tint = palette.accent,
-                                modifier = Modifier.size(20.dp),
-                            )
+                            QxIconTile(R.drawable.ic_hardware_router, palette.navAccent)
                         },
                         trailing = { if (bundled) QxChevron(palette) },
                     )
@@ -239,30 +229,24 @@ private fun QxToolCard(
     Column(
         modifier = modifier
             .fillMaxHeight()
-            .clip(RoundedCornerShape(20.dp))
-            .background(palette.card)
+            .glassSurface(palette, RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
             .padding(14.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .size(42.dp)
-                .clip(RoundedCornerShape(13.dp))
-                .background(palette.accent.copy(alpha = 0.12f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                painter = painterResource(tool.icon),
-                contentDescription = null,
-                tint = palette.accent,
-                modifier = Modifier.size(22.dp),
-            )
+        val tileColor = when (tool.icon) {
+            R.drawable.ic_domain -> palette.purple
+            R.drawable.ic_ip_info -> palette.teal
+            R.drawable.ic_wifi -> palette.green
+            R.drawable.ic_baseline_security_24 -> palette.orange
+            R.drawable.ic_baseline_speed_24 -> palette.pink
+            else -> palette.navAccent
         }
+        QxIconTile(tool.icon, tileColor)
         Spacer(Modifier.height(10.dp))
         Text(
             text = tool.label,
             color = palette.label,
-            fontSize = 14.sp,
+            fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

@@ -1,7 +1,6 @@
 package com.neverlose.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,7 +20,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -33,10 +31,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -62,7 +58,7 @@ private data class QxAtom(
     val onClick: () -> Unit,
 )
 
-/** OriginOS style control-center panel: searchable grid of quick in-app functions. */
+/** Searchable grid of quick in-app functions. */
 @Composable
 fun QxAtomsScreen(callbacks: QxAtomCallbacks) {
     val palette = rememberQxPalette()
@@ -95,7 +91,7 @@ fun QxAtomsScreen(callbacks: QxAtomCallbacks) {
             Text(
                 text = stringResource(R.string.qx_atoms_title),
                 color = palette.label,
-                fontSize = 24.sp,
+                fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f),
             )
@@ -107,42 +103,7 @@ fun QxAtomsScreen(callbacks: QxAtomCallbacks) {
                 )
             }
         }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp)
-                .clip(RoundedCornerShape(50))
-                .background(palette.card)
-                .border(1.dp, palette.separator, RoundedCornerShape(50))
-                .padding(horizontal = 14.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_search_black_24),
-                contentDescription = null,
-                tint = palette.secondaryLabel,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.width(8.dp))
-            BasicTextField(
-                value = query,
-                onValueChange = { query = it },
-                singleLine = true,
-                textStyle = TextStyle(color = palette.label, fontSize = 14.sp),
-                cursorBrush = SolidColor(palette.accent),
-                modifier = Modifier.weight(1f),
-                decorationBox = { inner ->
-                    if (query.isEmpty()) {
-                        Text(
-                            text = stringResource(R.string.qx_atoms_search),
-                            color = palette.secondaryLabel,
-                            fontSize = 14.sp,
-                        )
-                    }
-                    inner()
-                },
-            )
-        }
+        QxSearchField(query, R.string.qx_atoms_search, palette, autoFocus = false) { query = it }
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -183,9 +144,7 @@ fun QxAtomsScreen(callbacks: QxAtomCallbacks) {
                     Box(
                         modifier = Modifier
                             .size(64.dp)
-                            .clip(RoundedCornerShape(20.dp))
-                            .background(palette.card)
-                            .border(1.dp, palette.separator, RoundedCornerShape(20.dp))
+                            .glassSurface(palette, RoundedCornerShape(16.dp))
                             .clickable {
                                 atom.onClick()
                             },
@@ -202,7 +161,7 @@ fun QxAtomsScreen(callbacks: QxAtomCallbacks) {
                     Text(
                         text = atom.label,
                         color = palette.label,
-                        fontSize = 11.sp,
+                        fontSize = 13.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
