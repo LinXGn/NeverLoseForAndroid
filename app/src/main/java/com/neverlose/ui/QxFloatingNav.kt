@@ -3,7 +3,14 @@ package com.neverlose.ui
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material3.Text
@@ -36,6 +43,10 @@ fun QxFloatingNav(
     onSelect: (Int) -> Unit,
 ) {
     val palette = rememberQxPalette()
+    val dark = isSystemInDarkTheme()
+    val selectedColor = if (dark) palette.navAccent else Color(0xFF2196F3)
+    val idleColor = if (dark) palette.label else Color(0xFF333333)
+    val highlight = selectedColor.copy(alpha = if (dark) 0.16f else 0.09f)
     val items = listOf(
         R.drawable.ic_baseline_home_24 to R.string.qx_nav_home,
         R.drawable.ic_baseline_view_list_24 to R.string.qx_nav_nodes,
@@ -45,9 +56,14 @@ fun QxFloatingNav(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .glassSurface(palette, androidx.compose.ui.graphics.RectangleShape)
             .navigationBarsPadding()
-            .height(60.dp),
+            .padding(horizontal = 12.dp)
+            .padding(top = 8.dp, bottom = 12.dp)
+            .shadow(5.dp, CircleShape)
+            .background(palette.card, CircleShape)
+            .height(64.dp)
+            .padding(4.dp)
+            .selectableGroup(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         items.forEachIndexed { index, (iconRes, labelRes) ->
@@ -60,8 +76,12 @@ fun QxFloatingNav(
                 label = "navPressScale",
             )
             val tint by animateColorAsState(
-                targetValue = if (active) palette.navAccent else palette.secondaryLabel,
+                targetValue = if (active) selectedColor else idleColor,
                 label = "navTint",
+            )
+            val background by animateColorAsState(
+                targetValue = if (active) highlight else highlight.copy(alpha = 0f),
+                label = "navHighlight",
             )
             val label = stringResource(labelRes)
             Column(
@@ -72,6 +92,7 @@ fun QxFloatingNav(
                         scaleX = scale
                         scaleY = scale
                     }
+                    .background(background, CircleShape)
                     .selectable(
                         selected = active,
                         role = Role.Tab,
@@ -79,17 +100,17 @@ fun QxFloatingNav(
                         indication = null,
                     ) { onSelect(index) },
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
+                verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
             ) {
                 Icon(
                     painter = painterResource(id = iconRes),
                     contentDescription = null,
                     tint = tint,
-                    modifier = Modifier.size(21.dp),
+                    modifier = Modifier.size(26.dp),
                 )
                 Text(
-                    label, color = tint, fontSize = 11.sp, lineHeight = 15.sp,
-                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                    label, color = tint, fontSize = 13.sp, lineHeight = 17.sp,
+                    fontWeight = FontWeight.Bold,
                     maxLines = 1,
                 )
             }
