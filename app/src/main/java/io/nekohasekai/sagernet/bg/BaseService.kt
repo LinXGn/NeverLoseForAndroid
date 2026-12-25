@@ -367,13 +367,16 @@ class BaseService {
                 try {
                     data.notification = createNotification(ServiceNotification.genTitle(profile))
 
-                    Executable.killAll()    // clean up old processes
+                    val begin = android.os.SystemClock.elapsedRealtime()
+                    withContext(Dispatchers.IO) { Executable.killAll() }
                     preInit()
+                    val prepared = android.os.SystemClock.elapsedRealtime()
                     // Building the config and starting the core (box.New, the
                     // gVisor stack, rule-set compilation) block for a while;
                     // keep them off the main thread so receivers and binder
                     // callbacks stay responsive.
                     withContext(Dispatchers.IO) { proxy.init() }
+                    val configured = android.os.SystemClock.elapsedRealtime()
                     DataStore.currentProfile = profile.id
 
                     proxy.processes = GuardedProcessPool {
@@ -382,6 +385,10 @@ class BaseService {
                     }
 
                     withContext(Dispatchers.IO) { startProcesses() }
+                    if (DataStore.logLevel >= 3) {
+                        val end = android.os.SystemClock.elapsedRealtime()
+                        Logs.d("VPN startup ms: prepare=${prepared - begin} init=${configured - prepared} start=${end - configured} total=${end - begin}")
+                    }
                     data.changeState(State.Connected)
 
                     lateInit()

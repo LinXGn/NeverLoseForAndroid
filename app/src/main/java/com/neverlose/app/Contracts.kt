@@ -98,6 +98,8 @@ data class SettingsScreenCallbacks(
     val onSetHideFromRecentApps: (Boolean) -> Unit,
     val onSetLogLevel: (Int) -> Unit,
     val onSetLogBufSize: (Int) -> Unit,
+    val onPrivacyPreset: () -> Unit,
+    val onVpnProtection: () -> Unit,
     val onSetProxyApps: (Boolean) -> Unit,
     val onSetBypassLan: (Boolean) -> Unit,
     val onSetBypassLanInCore: (Boolean) -> Unit,

@@ -44,7 +44,9 @@ import com.neverlose.app.SettingsScreenCallbacks
 import com.neverlose.app.SettingsViewModel
 import java.io.File
 
-class SettingsFragment : ToolbarFragment() {
+class ExtensionsFragment : SettingsFragment()
+
+open class SettingsFragment : ToolbarFragment() {
 
     private val viewModel: SettingsViewModel by viewModels()
 
@@ -104,6 +106,57 @@ class SettingsFragment : ToolbarFragment() {
             DataStore.showWeatherInfo = granted
             viewModel.refreshFromDataStore()
         }
+
+    private fun confirmPrivacyPreset() {
+        val saved = DataStore.privacySnapshot
+        val restore = saved >= 0
+        androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            .setTitle(R.string.privacy_preset)
+            .setMessage(if (restore) R.string.privacy_restore else R.string.privacy_details)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.apply) { _, _ ->
+                if (restore) {
+                    DataStore.logLevel = saved shr 3
+                    DataStore.allowAccess = saved and 1 != 0
+                    DataStore.enableClashAPI = saved and 2 != 0
+                    DataStore.globalAllowInsecure = saved and 4 != 0
+                    DataStore.privacySnapshot = -1
+                } else {
+                    DataStore.privacySnapshot = (DataStore.logLevel shl 3) or
+                        (if (DataStore.allowAccess) 1 else 0) or
+                        (if (DataStore.enableClashAPI) 2 else 0) or
+                        (if (DataStore.globalAllowInsecure) 4 else 0)
+                    DataStore.logLevel = 0
+                    DataStore.allowAccess = false
+                    DataStore.enableClashAPI = false
+                    DataStore.globalAllowInsecure = false
+                }
+                viewModel.refreshFromDataStore()
+                needRestart()
+            }.show()
+    }
+
+    private fun showVpnProtection() {
+        val vpn = DataStore.vpnService
+        val status = if (android.os.Build.VERSION.SDK_INT >= 29 && vpn != null) {
+            runCatching {
+                when {
+                    vpn.isLockdownEnabled -> R.string.privacy_locked
+                    vpn.isAlwaysOn -> R.string.privacy_always
+                    else -> R.string.privacy_unlocked
+                }
+            }.getOrDefault(R.string.privacy_unknown)
+        } else R.string.privacy_unknown
+        androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            .setTitle(R.string.privacy_vpn)
+            .setMessage(getString(status) + "\n\n" + getString(R.string.privacy_vpn_details))
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.privacy_open) { _, _ ->
+                runCatching {
+                    startActivity(Intent(android.provider.Settings.ACTION_VPN_SETTINGS))
+                }.onFailure { snackbar(R.string.privacy_manual).show() }
+            }.show()
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -188,6 +241,8 @@ class SettingsFragment : ToolbarFragment() {
                     DataStore.logBufSize = sizeKb
                     needRestart()
                 },
+                onPrivacyPreset = { confirmPrivacyPreset() },
+                onVpnProtection = { showVpnProtection() },
                 onSetProxyApps = { enabled ->
                     DataStore.proxyApps = enabled
                     if (enabled) DataStore.dirty = true
@@ -460,6 +515,7 @@ class SettingsFragment : ToolbarFragment() {
 
             com.neverlose.ui.QxSettingsScreen(
                 viewModel = viewModel,
+                extensions = this@SettingsFragment is ExtensionsFragment,
                 callbacks = callbacks,
                 onBack = null,
             )

@@ -51,6 +51,7 @@ fun QxFloatingNav(
         R.drawable.ic_baseline_home_24 to R.string.qx_nav_home,
         R.drawable.ic_baseline_view_list_24 to R.string.qx_nav_nodes,
         R.drawable.baseline_construction_24 to R.string.dashboard_tools,
+        R.drawable.ic_baseline_security_24 to R.string.extensions_title,
         R.drawable.ic_action_settings to R.string.qx_nav_settings,
     )
     Row(

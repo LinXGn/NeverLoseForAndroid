@@ -68,11 +68,20 @@ class GroupViewModel : ViewModel(), GroupManager.Listener {
     private val _uiState = MutableStateFlow(GroupUiState())
     val uiState: StateFlow<GroupUiState> = _uiState.asStateFlow()
 
-    private var cachedGroups: List<ProxyGroup> = emptyList()
+    private val refreshes = kotlinx.coroutines.channels.Channel<Unit>(
+        kotlinx.coroutines.channels.Channel.CONFLATED
+    )
 
     init {
         GroupManager.addListener(this)
-        reload()
+        viewModelScope.launch(Dispatchers.IO) {
+            for (signal in refreshes) {
+                // Collapse bursts of subscription progress into one database read.
+                delay(40)
+                refreshes.tryReceive()
+                refreshGroups()
+            }
+        }
     }
 
     override fun onCleared() {
@@ -81,68 +90,66 @@ class GroupViewModel : ViewModel(), GroupManager.Listener {
     }
 
     fun reload() {
-        viewModelScope.launch(Dispatchers.IO) {
-            val all = SagerDatabase.groupDao.allGroups().toMutableList()
-            val ungrouped = all.find { it.ungrouped }
-            if (all.size > 1 && ungrouped != null && SagerDatabase.proxyDao.countByGroup(ungrouped.id) == 0L) {
-                all.removeAll { it.ungrouped }
-            }
-            cachedGroups = all
+        refreshes.trySend(Unit)
+    }
 
-            var subCount = 0
-            var totalNodes = 0
-            var attentionCount = 0
-
-            val mapped = all.map { group ->
-                val count = SagerDatabase.proxyDao.countByGroup(group.id).toInt()
-                totalNodes += count
-                val metrics = parseSubMetrics(group)
-                if (group.type == GroupType.SUBSCRIPTION) {
-                    subCount++
-                    if (metrics.health == SubHealth.WARN || metrics.health == SubHealth.ERR) {
-                        attentionCount++
-                    }
+    private fun refreshGroups() {
+        val all = SagerDatabase.groupDao.allGroups().toMutableList()
+        val ungrouped = all.find { it.ungrouped }
+        if (all.size > 1 && ungrouped != null && SagerDatabase.proxyDao.countByGroup(ungrouped.id) == 0L) {
+            all.removeAll { it.ungrouped }
+        }
+        var subCount = 0
+        var totalNodes = 0
+        var attentionCount = 0
+        val mapped = all.map { group ->
+            val count = SagerDatabase.proxyDao.countByGroup(group.id).toInt()
+            totalNodes += count
+            val metrics = parseSubMetrics(group)
+            if (group.type == GroupType.SUBSCRIPTION) {
+                subCount++
+                if (metrics.health == SubHealth.WARN || metrics.health == SubHealth.ERR) {
+                    attentionCount++
                 }
-                val isUpdating = group.id in GroupUpdater.updating
-                val progressObj = GroupUpdater.progress[group.id]
-                val progressFraction = if (isUpdating && progressObj != null && progressObj.max > 0) {
-                    (progressObj.progress.toFloat() / progressObj.max.toFloat()).coerceIn(0f, 1f)
-                } else {
-                    null
-                }
-                GroupItemUi(
-                    id = group.id,
-                    name = group.displayName(),
-                    isSubscription = group.type == GroupType.SUBSCRIPTION,
-                    ungrouped = group.ungrouped,
-                    username = group.subscription?.username.orEmpty(),
-                    nodeCount = count,
-                    lastUpdatedSec = group.subscription?.lastUpdated ?: 0,
-                    hasQuota = metrics.hasQuota,
-                    usedBytes = metrics.usedBytes,
-                    totalBytes = metrics.totalBytes,
-                    percent = metrics.percent,
-                    daysLeft = metrics.daysLeft,
-                    health = metrics.health,
-                    isUpdating = isUpdating,
-                    updateProgress = progressFraction,
-                    universalLink = if (group.type == GroupType.SUBSCRIPTION) group.toUniversalLink() else "",
-                )
             }
-
-            _uiState.update {
-                GroupUiState(
-                    groups = mapped,
-                    subCount = subCount,
-                    totalNodes = totalNodes,
-                    attentionCount = attentionCount,
-                )
+            val isUpdating = group.id in GroupUpdater.updating
+            val progressObj = GroupUpdater.progress[group.id]
+            val progressFraction = if (isUpdating && progressObj != null && progressObj.max > 0) {
+                (progressObj.progress.toFloat() / progressObj.max.toFloat()).coerceIn(0f, 1f)
+            } else {
+                null
             }
+            GroupItemUi(
+                id = group.id,
+                name = group.displayName(),
+                isSubscription = group.type == GroupType.SUBSCRIPTION,
+                ungrouped = group.ungrouped,
+                username = group.subscription?.username.orEmpty(),
+                nodeCount = count,
+                lastUpdatedSec = group.subscription?.lastUpdated ?: 0,
+                hasQuota = metrics.hasQuota,
+                usedBytes = metrics.usedBytes,
+                totalBytes = metrics.totalBytes,
+                percent = metrics.percent,
+                daysLeft = metrics.daysLeft,
+                health = metrics.health,
+                isUpdating = isUpdating,
+                updateProgress = progressFraction,
+                universalLink = if (group.type == GroupType.SUBSCRIPTION) group.toUniversalLink() else "",
+            )
+        }
+        _uiState.update {
+            GroupUiState(
+                groups = mapped,
+                subCount = subCount,
+                totalNodes = totalNodes,
+                attentionCount = attentionCount,
+            )
         }
     }
 
     fun findGroup(groupId: Long): ProxyGroup? {
-        return cachedGroups.firstOrNull { it.id == groupId } ?: SagerDatabase.groupDao.getById(groupId)
+        return SagerDatabase.groupDao.getById(groupId)
     }
 
     fun updateGroup(groupId: Long) {
@@ -165,19 +172,18 @@ class GroupViewModel : ViewModel(), GroupManager.Listener {
 
     fun moveGroup(groupId: Long, delta: Int) {
         viewModelScope.launch(Dispatchers.IO) {
-            val current = cachedGroups.toMutableList()
-            val index = current.indexOfFirst { it.id == groupId }
-            val targetIndex = index + delta
-            if (index == -1 || targetIndex !in current.indices) return@launch
-
-            val first = current[index]
-            val second = current[targetIndex]
-            val swappedOrder = first.userOrder
-            first.userOrder = second.userOrder
-            second.userOrder = swappedOrder
-
-            SagerDatabase.groupDao.updateGroup(first)
-            SagerDatabase.groupDao.updateGroup(second)
+            SagerDatabase.instance.runInTransaction {
+                val all = SagerDatabase.groupDao.allGroups()
+                val current = all.filter {
+                    !it.ungrouped || all.size == 1 || SagerDatabase.proxyDao.countByGroup(it.id) > 0
+                }
+                val index = current.indexOfFirst { it.id == groupId }
+                if (index < 0) return@runInTransaction
+                val other = current.getOrNull(index + delta) ?: return@runInTransaction
+                SagerDatabase.groupDao.setPosition(groupId, other.userOrder)
+                SagerDatabase.groupDao.setPosition(other.id, current[index].userOrder)
+            }
+            GroupManager.postUpdate(groupId)
             reload()
         }
     }
@@ -214,8 +220,8 @@ class GroupViewModel : ViewModel(), GroupManager.Listener {
     }
 
     override suspend fun groupAdd(group: ProxyGroup) {
-        delay(300L)
         reload()
+        delay(300L)
         if (group.type == GroupType.SUBSCRIPTION && group.id !in GroupUpdater.updating) {
             withContext(Dispatchers.Main) {
                 GroupUpdater.startUpdate(group, true)

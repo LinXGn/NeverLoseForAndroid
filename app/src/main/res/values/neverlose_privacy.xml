@@ -1,0 +1,24 @@
+<resources>
+    <string name="privacy_preset">Privacy preset</string>
+    <string name="privacy_summary">Disable logs, LAN sharing and the Clash API</string>
+    <string name="privacy_saved">Settings saved. Restart the app to apply.</string>
+    <string name="privacy_details">Disable logging, LAN proxy sharing, the Clash API and the global TLS verification bypass. Dependent clients or untrusted servers may stop working.\n\nRoutes, DNS, app selection, existing logs and node overrides are preserved. Restart the app and reconnect.</string>
+    <string name="privacy_vpn">System lockdown</string>
+    <string name="privacy_proxy">Proxy mode. Switch to VPN in General.</string>
+    <string name="privacy_apps">Per-app routing may exclude some apps.</string>
+    <string name="privacy_lan">VPN configured with LAN bypass.</string>
+    <string name="privacy_tun">VPN configured. Direct rules still apply.</string>
+    <string name="privacy_locked">Android blocks connections without VPN.</string>
+    <string name="privacy_always">Always-on VPN is enabled without lockdown.</string>
+    <string name="privacy_unlocked">Always-on VPN and lockdown are off.</string>
+    <string name="privacy_unknown">Lockdown status unavailable. Check Android settings.</string>
+    <string name="privacy_vpn_details">For broader coverage, select VPN in General and turn off per-app routing and LAN bypass in Network. This may increase tunnel load.\n\nAfter connecting, select this app in Android VPN settings. Enable Always-on VPN and Block connections without VPN. This may block excluded apps, LAN access and all traffic during outages. Direct rules inside the tunnel still apply.</string>
+    <string name="privacy_open">Open VPN settings</string>
+    <string name="privacy_manual">Open VPN manually in Android settings</string>
+    <string name="extensions_title">Extensions</string>
+    <string name="privacy_changed">Settings changed manually. Switch off to restore the original values.</string>
+    <string name="privacy_restore">Restore all four original settings, including any previous log, sharing, API and insecure TLS options? This replaces manual changes. Restart and reconnect afterwards.</string>
+    <string name="privacy_mode">Transparent proxy (VPN)</string>
+    <string name="privacy_mode_on">Switch to Android VPN? The current service will stop. Reconnect to route eligible apps through the VPN. Existing rules apply.</string>
+    <string name="privacy_mode_off">Switch to local proxy? The current service will stop. Apps without proxy settings may connect directly or be blocked by Android lockdown.</string>
+</resources>

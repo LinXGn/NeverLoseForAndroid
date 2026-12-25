@@ -122,6 +122,12 @@ data class ProxyGroup(
         @Query("SELECT * FROM proxy_groups ORDER BY userOrder")
         fun allGroups(): List<ProxyGroup>
 
+        @Query("UPDATE proxy_groups SET userOrder = :position WHERE id = :groupId")
+        fun setPosition(groupId: Long, position: Long)
+
+        @Query("SELECT g.id, COUNT(p.id) AS total FROM proxy_groups g LEFT JOIN proxy_entities p ON p.groupId = g.id GROUP BY g.id ORDER BY g.userOrder, g.id")
+        fun observeCounts(): kotlinx.coroutines.flow.Flow<List<GroupCount>>
+
         @Query("SELECT * FROM proxy_groups WHERE type = ${GroupType.SUBSCRIPTION}")
         suspend fun subscriptions(): List<ProxyGroup>
 
@@ -169,3 +175,5 @@ data class ProxyGroup(
     }
 
 }
+
+data class GroupCount(val id: Long, val total: Long)

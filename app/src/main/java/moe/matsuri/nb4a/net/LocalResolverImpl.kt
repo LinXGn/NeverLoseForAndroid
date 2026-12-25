@@ -16,6 +16,11 @@ import java.net.InetAddress
 import java.net.UnknownHostException
 
 object LocalResolverImpl : LocalDNSTransport {
+    private fun reportTime(start: Long) {
+        if (io.nekohasekai.sagernet.database.DataStore.logLevel >= 3) {
+            Logs.d("System DNS ms: ${android.os.SystemClock.elapsedRealtime() - start}")
+        }
+    }
 
     // new local
 
@@ -27,15 +32,18 @@ object LocalResolverImpl : LocalDNSTransport {
 
     @RequiresApi(Build.VERSION_CODES.Q)
     override fun exchange(ctx: ExchangeContext, message: ByteArray) {
+        val start = android.os.SystemClock.elapsedRealtime()
         val signal = CancellationSignal()
         ctx.onCancel(signal::cancel)
 
         val callback = object : DnsResolver.Callback<ByteArray> {
             override fun onAnswer(answer: ByteArray, rcode: Int) {
+                reportTime(start)
                 ctx.rawSuccess(answer)
             }
 
             override fun onError(error: DnsResolver.DnsException) {
+                reportTime(start)
                 val cause = error.cause
                 if (cause is ErrnoException) {
                     ctx.errnoCode(cause.errno)
@@ -57,12 +65,14 @@ object LocalResolverImpl : LocalDNSTransport {
     }
 
     override fun lookup(ctx: ExchangeContext, network: String, domain: String) {
+        val start = android.os.SystemClock.elapsedRealtime()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val signal = CancellationSignal()
             ctx.onCancel(signal::cancel)
 
             val callback = object : DnsResolver.Callback<Collection<InetAddress>> {
                 override fun onAnswer(answer: Collection<InetAddress>, rcode: Int) {
+                    reportTime(start)
                     try {
                         if (rcode == 0) {
                             ctx.success(answer.mapNotNull { it.hostAddress }.joinToString("\n"))
@@ -76,6 +86,7 @@ object LocalResolverImpl : LocalDNSTransport {
                 }
 
                 override fun onError(error: DnsResolver.DnsException) {
+                    reportTime(start)
                     try {
                         val cause = error.cause
                         if (cause is ErrnoException) {
@@ -126,6 +137,7 @@ object LocalResolverImpl : LocalDNSTransport {
                     } catch (e: UnknownHostException) {
                         null
                     } ?: InetAddress.getAllByName(domain)
+                    reportTime(start)
                     if (answer != null) {
                         ctx.success(answer.mapNotNull { it.hostAddress }.joinToString("\n"))
                     } else {

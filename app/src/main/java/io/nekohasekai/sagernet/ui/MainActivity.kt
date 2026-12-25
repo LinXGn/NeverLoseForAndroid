@@ -213,7 +213,7 @@ class MainActivity : ThemedActivity(),
                 qxNavVisible.value = true
             }
             is SettingsFragment -> {
-                qxNavSelected.value = 3
+                qxNavSelected.value = if (fragment is ExtensionsFragment) 3 else 4
                 qxNavVisible.value = true
             }
             else -> qxNavVisible.value = false
@@ -251,7 +251,8 @@ class MainActivity : ThemedActivity(),
                         0 -> displayFragmentWithId(R.id.nav_qx_home)
                         1 -> displayFragmentWithId(R.id.nav_configuration)
                         2 -> displayFragmentWithId(R.id.nav_tools)
-                        3 -> displayFragmentWithId(R.id.nav_settings)
+                        3 -> displayFragment(ExtensionsFragment())
+                        4 -> displayFragmentWithId(R.id.nav_settings)
                     }
                 }
             }

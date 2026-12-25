@@ -60,12 +60,71 @@ private typealias QxInput = (String, String, (String) -> Unit) -> Unit
 
 @Composable
 fun QxSettingsScreen(
+    extensions: Boolean = false,
     viewModel: SettingsViewModel,
     callbacks: SettingsScreenCallbacks,
     onBack: (() -> Unit)? = null,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val palette = rememberQxPalette()
+    if (extensions) {
+        val vpnMode = state.serviceMode == io.nekohasekai.sagernet.Key.MODE_VPN
+        var requestedMode by remember { mutableStateOf<Boolean?>(null) }
+        requestedMode?.let { enable ->
+            com.neverlose.app.QxConfirmDialog(
+                title = stringResource(R.string.privacy_mode),
+                message = stringResource(if (enable) R.string.privacy_mode_on else R.string.privacy_mode_off),
+                confirmText = stringResource(R.string.apply),
+                dismissText = stringResource(android.R.string.cancel),
+                onConfirm = {
+                    requestedMode = null
+                    callbacks.onSetServiceMode(if (enable) io.nekohasekai.sagernet.Key.MODE_VPN
+                        else io.nekohasekai.sagernet.Key.MODE_PROXY)
+                },
+                onDismiss = { requestedMode = null },
+            )
+        }
+        QxSettingsPage(stringResource(R.string.extensions_title), palette, null) {
+            item(key = "privacy") {
+                val configured = state.logLevel == 0 && !state.allowAccess &&
+                    !state.enableClashAPI && !state.globalAllowInsecure
+                QxCard(palette = palette) {
+                    QxSwitchRow(
+                        title = stringResource(R.string.privacy_preset),
+                        checked = state.privacySnapshot >= 0,
+                        subtitle = stringResource(when {
+                            state.privacySnapshot < 0 -> R.string.privacy_summary
+                            configured -> R.string.privacy_saved
+                            else -> R.string.privacy_changed
+                        }),
+                        palette = palette,
+                        onCheckedChange = { callbacks.onPrivacyPreset() },
+                    )
+                    QxDivider(palette)
+                    QxSwitchRow(
+                        title = stringResource(R.string.privacy_mode),
+                        checked = vpnMode,
+                        onCheckedChange = { requestedMode = it },
+                        subtitle = stringResource(when {
+                            !vpnMode -> R.string.privacy_proxy
+                            state.proxyApps -> R.string.privacy_apps
+                            state.bypassLan -> R.string.privacy_lan
+                            else -> R.string.privacy_tun
+                        }),
+                        palette = palette,
+                    )
+                    QxDivider(palette)
+                    QxRow(
+                        title = stringResource(R.string.privacy_vpn),
+                        palette = palette,
+                        onClick = callbacks.onVpnProtection,
+                        trailing = { QxChevron(palette) },
+                    )
+                }
+            }
+        }
+        return
+    }
     val context = LocalContext.current
     val resources = context.resources
     var page by rememberSaveable { mutableStateOf("root") }

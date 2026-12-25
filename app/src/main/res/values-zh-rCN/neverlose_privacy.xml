@@ -1,0 +1,24 @@
+<resources>
+    <string name="privacy_preset">隐私配置</string>
+    <string name="privacy_summary">关闭日志、局域网共享和 Clash API</string>
+    <string name="privacy_saved">已按建议配置，重启应用后生效</string>
+    <string name="privacy_details">关闭运行日志、局域网代理共享、Clash API 和全局跳过证书验证。依赖这些功能的客户端或不受信任的节点可能无法连接。\n\n保留当前线路、DNS、分流和分应用设置。不会清除历史日志或修改节点自定义配置。请在重启应用后重新连接。</string>
+    <string name="privacy_vpn">系统断线保护</string>
+    <string name="privacy_proxy">当前为代理模式。可在通用设置中切换到 VPN</string>
+    <string name="privacy_apps">已配置分应用代理，部分应用可能不经过 VPN</string>
+    <string name="privacy_lan">VPN 模式已配置，局域网流量绕过隧道</string>
+    <string name="privacy_tun">VPN 模式已配置，直连规则仍然生效</string>
+    <string name="privacy_locked">系统已启用无 VPN 时阻止连接。</string>
+    <string name="privacy_always">始终开启 VPN 已启用，断线阻止未开启。</string>
+    <string name="privacy_unlocked">系统未开启始终开启 VPN 或断线阻止。</string>
+    <string name="privacy_unknown">暂时无法读取断线保护状态，请在系统中确认。</string>
+    <string name="privacy_vpn_details">需要扩大接管范围时，在通用中选择 VPN，在网络中关闭分应用代理和局域网绕过。更多流量经过隧道可能增加负载。\n\n首次连接后，在系统 VPN 设置中选择本应用，开启「始终开启 VPN」和「阻止未使用 VPN 的连接」。断线时可能无法上网，被排除的应用和局域网也可能受影响。隧道内的直连规则仍可直连。</string>
+    <string name="privacy_open">打开系统 VPN 设置</string>
+    <string name="privacy_manual">请手动打开系统设置中的 VPN</string>
+    <string name="extensions_title">扩展</string>
+    <string name="privacy_changed">部分设置已更改，关闭开关可恢复原配置</string>
+    <string name="privacy_restore">恢复开启前的四项配置？这会覆盖后续手动修改，并可能重新开启日志、局域网共享、Clash API 或跳过证书验证。请重启应用后重新连接。</string>
+    <string name="privacy_mode">透明代理（VPN）</string>
+    <string name="privacy_mode_on">切换到 Android VPN 将停止当前服务。重新连接后，符合现有分应用和路由设置的流量由 VPN 接管。</string>
+    <string name="privacy_mode_off">切换到本地代理将停止当前服务。未设置代理的应用可能直接联网，或被系统断线保护阻止。</string>
+</resources>

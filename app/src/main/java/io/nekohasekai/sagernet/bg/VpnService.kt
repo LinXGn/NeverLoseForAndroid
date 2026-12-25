@@ -176,7 +176,7 @@ class VpnService : BaseVpnService(),
                 bypass = false
             }
 
-            val added = mutableListOf<String>()
+            var added = 0
 
             individual.apply {
                 // Allow Matsuri itself using VPN.
@@ -189,16 +189,16 @@ class VpnService : BaseVpnService(),
                     } else {
                         builder.addAllowedApplication(it)
                     }
-                    added.add(it)
+                    added++
                 } catch (ex: PackageManager.NameNotFoundException) {
-                    Logs.w(ex)
+                    Logs.w("VPN app no longer installed")
                 }
             }
 
             if (bypass) {
-                Logs.d("Add bypass: ${added.joinToString(", ")}")
+                Logs.d("Add bypass: $added apps")
             } else {
-                Logs.d("Add allow: ${added.joinToString(", ")}")
+                Logs.d("Add allow: $added apps")
             }
         }
 

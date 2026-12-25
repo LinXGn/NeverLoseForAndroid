@@ -592,7 +592,7 @@ fun buildConfig(
         }
 
         // apply user rules
-        for (rule in extraRules) {
+        for (rule in (if (forExport) extraRules else compactDomainRules(extraRules))) {
             if (rule.packages.isNotEmpty()) {
                 PackageCache.awaitLoadSync()
             }

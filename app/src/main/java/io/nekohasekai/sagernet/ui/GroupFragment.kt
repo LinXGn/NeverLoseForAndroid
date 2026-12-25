@@ -6,7 +6,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.getValue
 import androidx.fragment.app.viewModels
 import io.nekohasekai.sagernet.R
@@ -60,7 +64,7 @@ class GroupFragment : ToolbarFragment() {
         savedInstanceState: Bundle?,
     ): View {
         return qxComposeView {
-            val state by viewModel.uiState.collectAsState()
+            val state by viewModel.uiState.collectAsStateWithLifecycle()
             QxGroupsScreen(
                 state = state,
                 callbacks = GroupScreenCallbacks(
@@ -133,8 +137,14 @@ class GroupFragment : ToolbarFragment() {
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        viewModel.reload()
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
+                SagerDatabase.groupDao.observeCounts().distinctUntilChanged().collect {
+                    viewModel.reload()
+                }
+            }
+        }
     }
 }

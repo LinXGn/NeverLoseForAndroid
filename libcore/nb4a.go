@@ -24,13 +24,18 @@ var (
 
 const nekoLogMaxBytes int64 = 512 * 1024
 
-func initNekoLog(cachePath string, allowTrim bool) {
+func initNekoLog(cachePath string, allowTrim, enabled bool) {
 	nekoLogMu.Lock()
 	defer nekoLogMu.Unlock()
 	if nekoLogFile != nil {
 		return
 	}
 	nekoLogPath = filepath.Join(cachePath, "neko.log")
+	// Keep the path so the user can still clear logs from earlier sessions.
+	if !enabled {
+		log.SetOutput(io.Discard)
+		return
+	}
 	if allowTrim {
 		if info, err := os.Stat(nekoLogPath); err == nil && info.Size() > nekoLogMaxBytes {
 			_ = os.Truncate(nekoLogPath, 0)
@@ -75,7 +80,7 @@ func Setup(process, cachePath, internalAssets, externalAssets string,
 	tmp := filepath.Join(cachePath, "../no_backup")
 	os.MkdirAll(tmp, 0755)
 	os.Chdir(tmp)
-	initNekoLog(cachePath, isBgProcess)
+	initNekoLog(cachePath, isBgProcess, logEnable)
 
 	// Initialize libbox
 	logMaxLines := int(maxLogSizeKb)

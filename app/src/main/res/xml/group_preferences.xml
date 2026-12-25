@@ -102,7 +102,7 @@
             app:icon="@drawable/ic_baseline_link_24"
             app:key="subscriptionLink"
             app:title="@string/group_subscription_link"
-            app:useSimpleSummaryProvider="true" />
+            app:useSimpleSummaryProvider="false" />
         <SwitchPreference
             android:layout="@layout/nl_mid_switch"
             android:widgetLayout="@layout/nl_switch"
