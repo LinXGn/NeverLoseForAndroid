@@ -16,6 +16,9 @@
 > [!TIP]
 > **v2.5.4** 重新链接原生内核并增加 16 KB 对齐校验。应用内部命名空间完成迁移，正式安装包名和签名不变。[查看升级说明](https://github.com/LinXGn/NeverLoseForAndroid/releases/tag/v2.5.4)
 
+> [!IMPORTANT]
+> **禁止 Claude 自动读取与训练** · 维护者禁止在其管理的工作区使用 Claude 或 Claude Code 读取、索引、上传项目内容或用于训练，并明确拒绝 Anthropic 爬虫采集。此声明不改变 GPL 或其他上游许可已授予的权利。[完整政策与适用范围](CLAUDE.md)
+
 ## 快速连接
 
 1. 打开「节点」，通过右上角的添加入口导入自己的节点或订阅，选择要使用的节点。
