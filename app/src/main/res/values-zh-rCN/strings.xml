@@ -340,10 +340,10 @@
     <string name="hysteria_stream_receive_window">QUIC 流接收窗口</string>
     <string name="hysteria_connection_receive_window">QUIC 连接接收窗口</string>
     <string name="hysteria_disable_mtu_discovery">禁用路径最大传输单元发现</string>
-    <string name="group_order">排一排</string>
-    <string name="group_order_origin">原样</string>
-    <string name="group_order_by_name">按名字</string>
-    <string name="group_order_by_delay">按快慢</string>
+    <string name="group_order">节点排序</string>
+    <string name="group_order_origin">默认顺序</string>
+    <string name="group_order_by_name">按名称</string>
+    <string name="group_order_by_delay">按延迟</string>
     <string name="plugin_exists_but_on_shit_system" formatted="false">配置 %s 需要插件\n%s, 但你的专有设备供应商（通常也是监视资本主义巨头和恶意软件制造商）篡改了你的安卓系统, 使该插件无法使用.</string>
     <string name="shadowsocks_plugin_v2ray">V2Ray （Shadowsocks Android 插件）</string>
     <string name="shadowsocks_plugin_simple_obfs">Simple Obfs （Shadowsocks Android 插件）</string>
@@ -436,8 +436,8 @@
     <string name="xtls_flow">Flow（VLESS 子协议）</string>
     <string name="log_level">日志话痨度</string>
     <string name="need_restart">重新启动应用程序以应用更改</string>
-    <string name="use_selector">启用 selector（不用重载就能换线路）</string>
-    <string name="use_load_balance">启用负载均衡</string>
+    <string name="use_selector">快速切换线路</string>
+    <string name="use_load_balance">负载均衡</string>
     <string name="load_balance_strategy">负载均衡策略</string>
     <string name="load_balance_round_robin">轮询</string>
     <string name="load_balance_consistent_hashing">一致性哈希</string>
@@ -995,4 +995,7 @@
     <string name="qx_export_file">导出到文件</string>
     <string name="qx_move_up">上移</string>
     <string name="qx_move_down">下移</string>
+    <string name="group_routing_section">线路切换</string>
+    <string name="group_chain_section">代理链</string>
+    <string name="group_selector_hint">切换节点时无需重载服务</string>
 </resources>

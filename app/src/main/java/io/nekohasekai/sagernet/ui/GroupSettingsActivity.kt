@@ -15,7 +15,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
-import androidx.core.view.ViewCompat
 import androidx.preference.*
 import com.github.shadowsocks.plugin.Empty
 import com.github.shadowsocks.plugin.fragment.AlertDialogFragment
@@ -29,7 +28,6 @@ import io.nekohasekai.sagernet.ktx.Logs
 import io.nekohasekai.sagernet.ktx.applyDefaultValues
 import io.nekohasekai.sagernet.ktx.onMainDispatcher
 import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
-import io.nekohasekai.sagernet.widget.ListListener
 import io.nekohasekai.sagernet.widget.OutboundPreference
 import kotlinx.parcelize.Parcelize
 import com.takisoft.preferencex.SimpleMenuPreference
@@ -116,11 +114,16 @@ class GroupSettingsActivity(
     ) {
         addPreferencesFromResource(R.xml.group_preferences)
 
-        val styleValue = DataStore.categoryStyle
-        preferenceScreen?.let { screen ->
-            updateAllCategoryStyles(styleValue, screen)
+        fun styleRows(group: PreferenceGroup) {
+            for (index in 0 until group.preferenceCount) {
+                val row = group.getPreference(index)
+                row.layoutResource = R.layout.qx_group_row
+                row.widgetLayoutResource = 0
+                if (row is PreferenceGroup) styleRows(row)
+            }
         }
-        
+        styleRows(preferenceScreen)
+
         frontProxyPreference = findPreference(Key.GROUP_FRONT_PROXY)!!
         frontProxyPreference.apply {
             setEntries(R.array.front_proxy_entry)
@@ -167,12 +170,25 @@ class GroupSettingsActivity(
             true
         }
 
-        findPreference<SwitchPreference>(Key.GROUP_IS_SELECTOR)?.setOnPreferenceChangeListener { _, newValue ->
-            if (newValue as Boolean) DataStore.groupIsLoadBalance = false
+        val selector = findPreference<SwitchPreference>(Key.GROUP_IS_SELECTOR)!!
+        val balance = findPreference<SwitchPreference>(Key.GROUP_IS_LOAD_BALANCE)!!
+        val options = listOf(
+            Key.GROUP_LOAD_BALANCE_STRATEGY, Key.GROUP_LOAD_BALANCE_URL,
+            Key.GROUP_LOAD_BALANCE_INTERVAL, Key.GROUP_LOAD_BALANCE_IDLE_TIMEOUT,
+            Key.GROUP_LOAD_BALANCE_INTERRUPT_EXIST_CONNECTIONS,
+        ).map { findPreference<Preference>(it)!! }
+        fun showOptions(show: Boolean) = options.forEach { it.isVisible = show }
+        showOptions(balance.isChecked)
+        selector.setOnPreferenceChangeListener { _, value ->
+            if (value == true) {
+                balance.isChecked = false
+                showOptions(false)
+            }
             true
         }
-        findPreference<SwitchPreference>(Key.GROUP_IS_LOAD_BALANCE)?.setOnPreferenceChangeListener { _, newValue ->
-            if (newValue as Boolean) DataStore.groupIsSelector = false
+        balance.setOnPreferenceChangeListener { _, value ->
+            if (value == true) selector.isChecked = false
+            showOptions(value == true)
             true
         }
 
@@ -181,7 +197,7 @@ class GroupSettingsActivity(
         val subscriptionAutoUpdateDelay =
             findPreference<EditTextPreference>(Key.SUBSCRIPTION_AUTO_UPDATE_DELAY)!!
 
-        subscriptionAutoUpdateDelay.isEnabled = subscriptionAutoUpdate.isChecked
+        subscriptionAutoUpdateDelay.isVisible = subscriptionAutoUpdate.isChecked
         subscriptionAutoUpdateDelay.setOnPreferenceChangeListener { _, newValue ->
             val delay = (newValue as String).toIntOrNull()
             if (delay == null) {
@@ -191,7 +207,7 @@ class GroupSettingsActivity(
             }
         }
         subscriptionAutoUpdate.setOnPreferenceChangeListener { _, newValue ->
-            subscriptionAutoUpdateDelay.isEnabled = (newValue as Boolean)
+            subscriptionAutoUpdateDelay.isVisible = (newValue as Boolean)
             true
         }
     }
@@ -233,15 +249,6 @@ class GroupSettingsActivity(
     @SuppressLint("CommitTransaction")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setQxContent {
-            QxPreferenceHost(
-                title = getString(R.string.group_settings),
-                onBack = { onBackPressed() },
-                onSave = { runOnDefaultDispatcher { saveAndExit() } },
-                onDelete = { confirmDelete() },
-                fragmentManager = supportFragmentManager,
-            ) { MyPreferenceFragmentCompat() }
-        }
         if (savedInstanceState == null) {
             val editingId = intent.getLongExtra(EXTRA_GROUP_ID, 0L)
             DataStore.editingId = editingId
@@ -258,9 +265,26 @@ class GroupSettingsActivity(
                 }
                 onMainDispatcher {
                     DataStore.dirty = false
-                    DataStore.profileCacheStore.registerChangeListener(this@GroupSettingsActivity)
+                    showEditor()
                 }
             }
+        } else {
+            showEditor()
+        }
+    }
+
+    private fun showEditor() {
+        if (isFinishing || isDestroyed) return
+        DataStore.profileCacheStore.registerChangeListener(this)
+        setQxContent {
+            QxPreferenceHost(
+                title = getString(R.string.group_settings),
+                onBack = { onBackPressed() },
+                onSave = { runOnDefaultDispatcher { saveAndExit() } },
+                grouped = true,
+                onDelete = if (intent.getLongExtra(EXTRA_GROUP_ID, 0L) != 0L) ::confirmDelete else null,
+                fragmentManager = supportFragmentManager,
+            ) { MyPreferenceFragmentCompat() }
         }
     }
 
@@ -361,7 +385,15 @@ class GroupSettingsActivity(
         override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
             super.onViewCreated(view, savedInstanceState)
 
-            ViewCompat.setOnApplyWindowInsetsListener(listView, ListListener)
+            setDivider(null)
+            listView.itemAnimator = null
+            listView.clipToPadding = false
+            val density = resources.displayMetrics.density
+            listView.setPadding(0, (8 * density).toInt(), 0, (32 * density).toInt())
+        }
+
+        override fun onCreateAdapter(preferenceScreen: PreferenceScreen): androidx.recyclerview.widget.RecyclerView.Adapter<*> {
+            return com.neverlose.ui.GroupPreferenceAdapter(preferenceScreen)
         }
 
         fun handleOptionClick(itemId: Int) {
@@ -423,32 +455,6 @@ class GroupSettingsActivity(
             DataStore.landingProxy = profile.id
             onMainDispatcher {
                 landingProxyPreference.value = "3"
-            }
-        }
-    }
-
-    private fun updateAllCategoryStyles(styleValue: String?, group: PreferenceGroup) {
-        val newLayout = when (styleValue) {
-            "style1" -> R.layout.nl_preference_category_1
-            "style2" -> R.layout.nl_preference_category_2
-            "style3" -> R.layout.nl_preference_category_3
-            "style4" -> R.layout.nl_preference_category_4
-            "style5" -> R.layout.nl_preference_category_5
-            "style6" -> R.layout.nl_preference_category_6
-            "style7" -> R.layout.nl_preference_category_7
-            "style8" -> R.layout.nl_preference_category_8
-            "style9" -> R.layout.nl_preference_category_9
-            "style10" -> R.layout.nl_preference_category_10
-            else -> R.layout.nl_preference_category_1
-        }
-
-        for (i in 0 until group.preferenceCount) {
-            val preference = group.getPreference(i)
-            if (preference is PreferenceCategory) {
-                preference.layoutResource = newLayout
-            }
-            if (preference is PreferenceGroup) {
-                updateAllCategoryStyles(styleValue, preference)
             }
         }
     }

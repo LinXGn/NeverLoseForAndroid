@@ -1082,4 +1082,7 @@ Please grant this permission in System Settings."</string>
     <string name="qx_export_file">Export to file</string>
     <string name="qx_move_up">Move up</string>
     <string name="qx_move_down">Move down</string>
+    <string name="group_routing_section">Routing</string>
+    <string name="group_chain_section">Proxy chain</string>
+    <string name="group_selector_hint">Switch nodes without reloading the service</string>
 </resources>

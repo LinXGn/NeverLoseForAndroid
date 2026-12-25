@@ -1,6 +1,7 @@
 package com.neverlose.ui
 
 import android.view.View
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,6 +31,7 @@ fun QxPreferenceHost(
     onSave: () -> Unit,
     onDelete: (() -> Unit)? = null,
     fragmentManager: FragmentManager,
+    grouped: Boolean = false,
     fragmentFactory: () -> Fragment,
 ) {
     val palette = rememberQxPalette()
@@ -60,7 +62,8 @@ fun QxPreferenceHost(
         },
     ) {
         AndroidView(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp)
+            modifier = if (grouped) Modifier.fillMaxSize().navigationBarsPadding().padding(horizontal = 16.dp)
+            else Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp)
                 .clip(RoundedCornerShape(16.dp)).background(palette.card),
             factory = { context ->
                 val container = FragmentContainerView(context)

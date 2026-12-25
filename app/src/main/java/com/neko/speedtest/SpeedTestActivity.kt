@@ -2,7 +2,6 @@ package com.neko.speedtest
 
 import android.content.Context
 import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import android.os.Bundle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,7 +27,6 @@ import com.neverlose.legacy.ui.page.tools.SpeedTestScreen
 import com.neverlose.legacy.ui.page.tools.SpeedTestUiState
 import java.io.IOException
 import java.util.concurrent.TimeUnit
-import kotlin.math.abs
 
 class SpeedTestActivity : ThemedActivity() {
 
@@ -49,7 +47,7 @@ class SpeedTestActivity : ThemedActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        uiState = defaultUiState()
+        uiState = SpeedTestUiState()
 
         setQxContent {
             SpeedTestScreen(
@@ -72,53 +70,47 @@ class SpeedTestActivity : ThemedActivity() {
     override fun onDestroy() {
         super.onDestroy()
         testJob?.cancel()
+        client.dispatcher.cancelAll()
         scope.cancel()
     }
 
-    private fun defaultUiState() = SpeedTestUiState(
-        liveMbps = 0f,
-        isRunning = false,
-        downloadText = getString(R.string.st_test_download),
-        uploadText = getString(R.string.st_test_upload),
-        pingText = getString(R.string.st_test_ping),
-        jitterText = getString(R.string.st_test_jitter),
-    )
-
-    private fun isInternetAvailable(): Boolean {
+    private fun canStart(): Boolean {
+        if (uiState.isRunning) return false
         val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        val network = cm.activeNetwork
-        val capabilities = cm.getNetworkCapabilities(network)
-        return capabilities != null &&
-            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
-            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        if (cm.activeNetwork != null) return true
+        uiState = uiState.copy(message = "未连接网络，请检查 Wi-Fi 或移动数据")
+        return false
     }
+
+    private fun speedText(speed: Double): String =
+        if (speed > 0 && speed.isFinite()) getString(R.string.st_format_mbps, speed) else "Error"
 
     private fun stopSpeedTest() {
         testJob?.cancel("Test stopped by user")
+        client.dispatcher.cancelAll()
         testJob = null
-        uiState = defaultUiState()
+        uiState = SpeedTestUiState()
     }
 
     private fun resetIdleGauge() {
         if (isFinishing) return
-        uiState = uiState.copy(isRunning = false, liveMbps = 0f)
+        val pending = setOf(getString(R.string.st_status_testing), getString(R.string.st_status_waiting),
+            getString(R.string.st_status_running))
+        fun finish(value: String) = if (value in pending) "Error" else value
+        uiState = uiState.copy(isRunning = false, liveMbps = 0f,
+            downloadText = finish(uiState.downloadText), uploadText = finish(uiState.uploadText),
+            pingText = finish(uiState.pingText), jitterText = finish(uiState.jitterText))
     }
 
     private suspend fun performLatencyCheck(iterations: Int = 10): List<Long> = withContext(Dispatchers.IO) {
         val targetUrl = "https://www.gstatic.com/generate_204"
         val results = mutableListOf<Long>()
 
-        try {
-            val warmup = Request.Builder()
-                .url(targetUrl)
-                .header("Connection", "keep-alive")
-                .build()
-            client.newCall(warmup).execute().close()
-        } catch (_: Exception) {
-        }
-
+        // Cap the latency phase even when the probe host cannot be reached.
+        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(6)
         for (i in 0 until iterations) {
-            if (!isActive) break
+            val remaining = deadline - System.nanoTime()
+            if (!isActive || remaining <= 0) break
             val start = System.nanoTime()
             try {
                 val request = Request.Builder()
@@ -126,7 +118,9 @@ class SpeedTestActivity : ThemedActivity() {
                     .header("Connection", "keep-alive")
                     .header("Cache-Control", "no-cache")
                     .build()
-                client.newCall(request).execute().use { response ->
+                val call = client.newCall(request)
+                call.timeout().timeout(minOf(remaining, TimeUnit.SECONDS.toNanos(2)), TimeUnit.NANOSECONDS)
+                call.execute().use { response ->
                     val end = System.nanoTime()
                     if (response.isSuccessful || response.code == 204) {
                         results.add((end - start) / 1_000_000)
@@ -137,25 +131,14 @@ class SpeedTestActivity : ThemedActivity() {
             delay(50)
         }
 
-        if (results.size > 4) {
-            results.sort()
-            return@withContext results.dropLast(1)
-        }
+        // Jitter compares adjacent samples in arrival order.
         return@withContext results
     }
 
-    private fun calculateJitter(latencies: List<Long>): Long {
-        if (latencies.size < 2) return 0L
-        var diffSum = 0L
-        for (i in 0 until latencies.size - 1) {
-            diffSum += abs(latencies[i] - latencies[i + 1])
-        }
-        return diffSum / (latencies.size - 1)
-    }
-
     private fun runPingOnlyTest() {
-        if (!isInternetAvailable()) return
+        if (!canStart()) return
         uiState = uiState.copy(
+            message = null,
             isRunning = true,
             liveMbps = 0f,
             pingText = getString(R.string.st_status_testing),
@@ -167,16 +150,17 @@ class SpeedTestActivity : ThemedActivity() {
                     pingText = if (latencies.isNotEmpty()) "${latencies.average().toLong()} ms" else "Error",
                 )
             } catch (_: Exception) {
-                if (!isFinishing) uiState = uiState.copy(pingText = "Error")
+                if (isActive && !isFinishing) uiState = uiState.copy(pingText = "Error")
             } finally {
-                resetIdleGauge()
+                if (isActive) resetIdleGauge()
             }
         }
     }
 
     private fun runJitterOnlyTest() {
-        if (!isInternetAvailable()) return
+        if (!canStart()) return
         uiState = uiState.copy(
+            message = null,
             isRunning = true,
             liveMbps = 0f,
             jitterText = getString(R.string.st_status_testing),
@@ -188,46 +172,46 @@ class SpeedTestActivity : ThemedActivity() {
                     jitterText = if (latencies.size >= 2) "${calculateJitter(latencies)} ms" else "N/A",
                 )
             } catch (_: Exception) {
-                if (!isFinishing) uiState = uiState.copy(jitterText = "Error")
+                if (isActive && !isFinishing) uiState = uiState.copy(jitterText = "Error")
             } finally {
-                resetIdleGauge()
+                if (isActive) resetIdleGauge()
             }
         }
     }
 
     private fun runIndividualTest(isDownload: Boolean) {
-        if (!isInternetAvailable()) return
-        uiState = uiState.copy(isRunning = true, liveMbps = 0f)
+        if (!canStart()) return
+        uiState = uiState.copy(isRunning = true, liveMbps = 0f, message = null)
         testJob = scope.launch {
             try {
                 if (isDownload) {
                     uiState = uiState.copy(downloadText = getString(R.string.st_status_running))
                     val downloadSpeed = measureDownloadSpeed()
                     uiState = uiState.copy(
-                        downloadText = getString(R.string.st_format_mbps, downloadSpeed),
+                        downloadText = speedText(downloadSpeed),
                         liveMbps = downloadSpeed.toFloat(),
                     )
                 } else {
                     uiState = uiState.copy(uploadText = getString(R.string.st_status_running))
                     val uploadSpeed = measureUploadSpeed()
                     uiState = uiState.copy(
-                        uploadText = getString(R.string.st_format_mbps, uploadSpeed),
+                        uploadText = speedText(uploadSpeed),
                         liveMbps = uploadSpeed.toFloat(),
                     )
                 }
             } catch (_: Exception) {
             } finally {
-                resetIdleGauge()
+                if (isActive) resetIdleGauge()
             }
         }
     }
 
     private fun startFullSpeedTest() {
-        if (!isInternetAvailable()) return
+        if (!canStart()) return
         uiState = SpeedTestUiState(
             liveMbps = 0f,
             isRunning = true,
-            downloadText = getString(R.string.st_status_testing),
+            downloadText = getString(R.string.st_status_waiting),
             uploadText = getString(R.string.st_status_waiting),
             pingText = getString(R.string.st_status_testing),
             jitterText = getString(R.string.st_status_testing),
@@ -239,37 +223,33 @@ class SpeedTestActivity : ThemedActivity() {
                 uiState = if (latencies.isNotEmpty()) {
                     uiState.copy(
                         pingText = "${latencies.average().toLong()} ms",
-                        jitterText = "${calculateJitter(latencies)} ms",
+                        jitterText = if (latencies.size >= 2) "${calculateJitter(latencies)} ms" else "N/A",
                     )
                 } else {
                     uiState.copy(pingText = "N/A", jitterText = "N/A")
                 }
 
-                delay(500)
 
                 uiState = uiState.copy(downloadText = getString(R.string.st_status_running))
                 val downloadSpeed = measureDownloadSpeed()
                 uiState = uiState.copy(
-                    downloadText = getString(R.string.st_format_mbps, downloadSpeed),
+                    downloadText = speedText(downloadSpeed),
                     liveMbps = downloadSpeed.toFloat(),
                 )
 
-                delay(1000)
                 uiState = uiState.copy(liveMbps = 0f)
-                delay(800)
 
                 uiState = uiState.copy(uploadText = getString(R.string.st_status_running))
                 val uploadSpeed = measureUploadSpeed()
                 uiState = uiState.copy(
-                    uploadText = getString(R.string.st_format_mbps, uploadSpeed),
+                    uploadText = speedText(uploadSpeed),
                     liveMbps = uploadSpeed.toFloat(),
                 )
 
-                delay(1000)
             } catch (_: CancellationException) {
             } catch (_: Exception) {
             } finally {
-                resetIdleGauge()
+                if (isActive) resetIdleGauge()
             }
         }
     }
@@ -316,7 +296,7 @@ class SpeedTestActivity : ThemedActivity() {
                         if (now - lastUpdateTime > 200) {
                             speedMbps = (totalBytes * 8) / (innerElapsed * 1_000_000.0)
                             withContext(Dispatchers.Main) {
-                                if (!isFinishing) uiState = uiState.copy(liveMbps = speedMbps.toFloat())
+                                if (isActive && !isFinishing) uiState = uiState.copy(liveMbps = speedMbps.toFloat())
                             }
                             lastUpdateTime = now
                         }
@@ -327,7 +307,8 @@ class SpeedTestActivity : ThemedActivity() {
                 delay(100)
             }
         }
-        return@withContext speedMbps
+        val duration = (System.nanoTime() - startTime) / 1_000_000_000.0
+        return@withContext measuredMbps(totalBytes, duration)
     }
 
     private suspend fun measureUploadSpeed(): Double = withContext(Dispatchers.IO) {
@@ -371,7 +352,7 @@ class SpeedTestActivity : ThemedActivity() {
                     if (currentElapsed > 0) {
                         speedMbps = (totalBytesUploaded * 8) / (currentElapsed * 1_000_000.0)
                         withContext(Dispatchers.Main) {
-                            if (!isFinishing) uiState = uiState.copy(liveMbps = speedMbps.toFloat())
+                            if (isActive && !isFinishing) uiState = uiState.copy(liveMbps = speedMbps.toFloat())
                         }
                         lastUpdateTime = now
                     }
@@ -381,6 +362,7 @@ class SpeedTestActivity : ThemedActivity() {
                 delay(100)
             }
         }
-        return@withContext speedMbps
+        val duration = (System.nanoTime() - startTime) / 1_000_000_000.0
+        return@withContext measuredMbps(totalBytesUploaded, duration)
     }
 }
