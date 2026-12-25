@@ -977,6 +977,7 @@ class ConfigurationFragment @JvmOverloads constructor(
                                         ?: InetAddress.getAllByName(address)
                                     if (resolved.isNotEmpty()) {
                                         address = resolved[0].hostAddress ?: address
+                                        RegionCache.record(profile.requireBean().serverAddress, address)
                                     }
                                 } catch (ignored: UnknownHostException) {
                                 }
@@ -1050,6 +1051,7 @@ class ConfigurationFragment @JvmOverloads constructor(
                 }
 
                 testJobs.joinAll()
+                RegionCache.revision.value++
 
                 withContext(Dispatchers.Main) {
                     test.cancel()

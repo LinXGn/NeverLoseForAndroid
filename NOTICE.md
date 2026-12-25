@@ -38,3 +38,11 @@ changes. Original attribution and licensing terms have been retained.
 
 The APK includes this notice, the GPL, authors and upstream notices under
 assets/licenses/. External plugins are separately distributed and licensed.
+
+## IP Geolocation by DB-IP
+
+The unmodified DB-IP Country Lite database (December 2026, decompressed MMDB)
+is distributed under Creative Commons Attribution 4.0 International.
+https://db-ip.com/db/download/ip-to-country-lite
+https://creativecommons.org/licenses/by/4.0/
+Source: https://download.db-ip.com/free/dbip-country-lite-2026-12.mmdb.gz

@@ -1,0 +1,8 @@
+<resources>
+    <string name="profile_sheet_title">加入伺服器</string>
+    <string name="profile_sheet_scan">掃碼匯入</string>
+    <string name="profile_sheet_clipboard">剪貼簿</string>
+    <string name="profile_sheet_file">檔案匯入</string>
+    <string name="profile_sheet_close">關閉</string>
+    <string name="profile_sheet_manual">手動設定</string>
+</resources>

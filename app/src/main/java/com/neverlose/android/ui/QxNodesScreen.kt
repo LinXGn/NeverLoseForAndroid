@@ -61,6 +61,7 @@ fun QxNodesScreen(
     onBack: (() -> Unit)? = null,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val flags = rememberRegionFlags(state.profiles)
     val palette = rememberQxPalette()
     var menuFor by remember { mutableStateOf<Long?>(null) }
 
@@ -278,7 +279,7 @@ fun QxNodesScreen(
                             Spacer(Modifier.width(10.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = profile.displayName(),
+                                    text = NodeRegion.label(profile.displayName(), flags[profile.id]),
                                     color = if (selected) palette.teal else palette.label,
                                     fontSize = 16.sp,
                                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,

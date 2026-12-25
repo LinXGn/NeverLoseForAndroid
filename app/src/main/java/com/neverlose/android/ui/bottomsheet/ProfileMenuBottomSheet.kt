@@ -35,6 +35,7 @@ class ProfileMenuBottomSheet : BottomSheetDialogFragment() {
         savedInstanceState: Bundle?,
     ): View = qxComposeView {
         ProfileMenuSheetContent(
+            onDismiss = { dismiss() },
             onActionClick = { id ->
                 mListener?.onOptionClicked(id)
                 dismiss()

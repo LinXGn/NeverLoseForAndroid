@@ -85,15 +85,14 @@ fun QxHomeScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val palette = rememberQxPalette()
     val selectedProfile = state.profiles.firstOrNull { it.id == state.selectedProxyId }
+    val rawName = selectedProfile?.displayName() ?: state.selectedProxyName
+    val flags = rememberRegionFlags(state.profiles)
+    val selectedName = NodeRegion.label(rawName, flags[state.selectedProxyId])
     val context = LocalContext.current
     val prefs = remember(context) { context.getSharedPreferences("dashboard", 0) }
     var favorites by remember(prefs) { mutableStateOf(prefs.getStringSet("favorites", emptySet()).orEmpty().toSet()) }
     var favoritesOnly by rememberSaveable { mutableStateOf(false) }
     var region by rememberSaveable(state.selectedGroupId) { mutableStateOf("") }
-    val flags = remember(state.profiles) {
-        val flag = Regex("[🇦-🇿]{2}")
-        state.profiles.associate { it.id to flag.find(it.displayName())?.value }
-    }
     val activeRegion = region.takeIf { it in flags.values }.orEmpty()
     val orderKey = "profile_order_${state.selectedGroupId}"
     var order by remember(prefs, orderKey) { mutableIntStateOf(prefs.getInt(orderKey, 0)) }
@@ -140,7 +139,7 @@ fun QxHomeScreen(
             }
             item(key = "connection") {
                 QxConnectionPanel(
-                    runtime, selectedProfile?.displayName() ?: state.selectedProxyName,
+                    runtime, selectedName,
                     state.isLoading, callbacks,
                 )
             }
@@ -253,6 +252,7 @@ fun QxHomeScreen(
                 items(visible, key = { it.id }) { profile ->
                     QxProfileRow(
                         profile = profile,
+                        flag = flags[profile.id],
                         selected = profile.id == state.selectedProxyId,
                         palette = palette,
                         favorite = profile.id.toString() in favorites,
@@ -447,6 +447,7 @@ private fun QxShortcuts(palette: QxPalette, callbacks: QxHomeCallbacks) {
 @Composable
 private fun QxProfileRow(
     profile: ProxyEntity,
+    flag: String?,
     selected: Boolean,
     favorite: Boolean,
     toggleFavorite: () -> Unit,
@@ -471,7 +472,7 @@ private fun QxProfileRow(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = profile.displayName(),
+                    text = NodeRegion.label(profile.displayName(), flag),
                     color = if (selected) palette.accent else palette.label,
                     fontSize = 15.sp,
                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,

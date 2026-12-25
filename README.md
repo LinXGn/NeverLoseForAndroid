@@ -1,6 +1,6 @@
 ![Never Lose for Android · VPN / DNS / Routing](docs/network-banner.svg)
 
-# Never Lose for Android
+<div align="center">
 
 [![Android CI](https://github.com/LinXGn/NeverLoseForAndroid/actions/workflows/android-ci.yml/badge.svg?branch=master)](https://github.com/LinXGn/NeverLoseForAndroid/actions/workflows/android-ci.yml)
 
@@ -9,12 +9,39 @@
 ![Core](https://img.shields.io/badge/CORE-sing--box-4459ba?style=flat-square)
 [![License](https://img.shields.io/badge/LICENSE-GPL--3.0%2B-41536a?style=flat-square)](LICENSE)
 
-**管理订阅、选择线路、验证连接。** Never Lose 把 [sing-box](https://github.com/SagerNet/sing-box) 的分流能力接入 Android VPN。你可以按应用和域名分配流量，比较线路的延迟与波动，再用单项测速检查实际吞吐量。普通 VPN 模式无需 Root 或 Shizuku。
+</div>
+
+**Never Lose for Android** 把 [sing-box](https://github.com/SagerNet/sing-box) 的分流能力接入 Android VPN。你可以按应用和域名分配流量，比较线路的延迟与波动，再用单项测速检查实际吞吐量。普通 VPN 模式无需 Root 或 Shizuku。
 
 [**下载正式版 ↗**](https://github.com/LinXGn/NeverLoseForAndroid/releases/latest)　·　[快速连接](#快速连接)　·　[流量路径](#流量路径)　·　[测速读数](#测速读数)　·　[隐私边界](#隐私边界)　·　[排查故障](#排查故障)　·　[开发指南](docs/build.md)
 
 > [!TIP]
-> **v2.5.4** 重新链接原生内核并增加 16 KB 对齐校验。应用内部命名空间完成迁移，正式安装包名和签名不变。[查看升级说明](https://github.com/LinXGn/NeverLoseForAndroid/releases/tag/v2.5.4)
+> **[v2.5.4](https://github.com/LinXGn/NeverLoseForAndroid/releases/tag/v2.5.4)**　离线 IP 国旗 · 自适应导入面板 · 16 KB 原生库对齐
+
+## 线路识别
+
+```mermaid
+flowchart LR
+    A[节点地址] --> B{IP 或域名}
+    B -->|IPv4 / IPv6| C[本地 GeoIP]
+    B -->|域名| D[复用 TCP 测试结果]
+    D -->|已有 IP| C
+    D -->|尚未解析| E[保留原名]
+    C -->|命中| F[首页 · 节点 · 地区筛选]
+    C -->|未知| E
+    style C fill:#0b2c43,color:#73ffe1,stroke:#36d8c3
+    style F fill:#11264e,color:#c6deff,stroke:#609eff
+```
+
+**国旗代表服务器 IP 的归属记录。** 例如，配置地址指向香港中转、最终由日本出口转发时，列表可能显示 🇭🇰。请通过目标站点查看出口地址。线路名称、订阅内容和路由规则均保持原样。
+
+| 场景 | 客户端行为 |
+| --- | --- |
+| 首次打开列表 | 先显示原名，等待 500 ms 后在后台按需加载数据库 |
+| 多个节点共用同一 IP | 在进程内复用查询结果，最多缓存 4096 个结果 |
+| 节点填的是域名 | 执行 TCP 测试后复用首个解析地址，最多缓存 2048 个域名，重启应用后清空 |
+| 网络切换或 CDN 调度 | 重新进行 TCP 测试以刷新记录，查询国旗本身不发起 DNS 请求 |
+| 内网 IP 或无匹配 | 保留原名及已有旗帜，不按名称猜测 |
 
 > [!IMPORTANT]
 > **禁止 Claude 自动读取与训练** · 维护者禁止在其管理的工作区使用 Claude 或 Claude Code 读取、索引、上传项目内容或用于训练，并明确拒绝 Anthropic 爬虫采集。此声明不改变 GPL 或其他上游许可已授予的权利。[完整政策与适用范围](CLAUDE.md)
@@ -35,7 +62,7 @@
 
 ## 安装与升级
 
-支持 Android 7.0（API 24）及以上。当前版本 **v2.5.4**，版本码 **70**。在 Release 的 Assets 中下载对应架构的 APK。
+支持 Android 7.0（API 24）及以上。**v2.5.4** 版本码为 **70**。在 Release 的 Assets 中下载对应架构的 APK。
 
 | 设备 | 安装包文件名后缀 |
 | --- | --- |
@@ -195,6 +222,12 @@ bash gradlew :app:assembleStandardDebug
 <summary>展开 v2.5.0 至 v2.5.4 的变化</summary>
 
 ### v2.5.4 原生库与升级兼容
+
+添加服务器时可选择扫码、剪贴板、文件或手动填写。窄屏和大字体下协议列表自动切换为单列。
+
+**节点国旗如何判断？** 首页和节点列表用服务器 IP 查询本地 GeoIP 数据库。域名节点复用 TCP 测试得到的首个地址，结果仅缓存在当前进程中。打开列表不会额外解析域名，也不会把地址发给定位服务。未命中时保留原名，匹配成功仅改变显示。中转、CDN 和多出口线路的旗帜可能与实际出口不同。
+
+优先使用本机规则资源中的 `geoip.db`，缺省使用 [IP Geolocation by DB-IP](https://db-ip.com) 的 [Country Lite](https://db-ip.com/db/download/ip-to-country-lite)（2026-12，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。
 
 统一命名空间，保留原数据库和订阅任务兼容。重新链接 Go 内核，修正 16 KB 对齐。因标准安装包不再压缩原生库，下载体积有所增加。新增四组构建任务和安装包许可检查。
 

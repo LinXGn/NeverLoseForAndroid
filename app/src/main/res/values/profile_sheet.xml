@@ -1,0 +1,9 @@
+<resources>
+    <string name="profile_vless" translatable="false">VLESS</string>
+    <string name="profile_sheet_title">Add server</string>
+    <string name="profile_sheet_scan">Scan QR</string>
+    <string name="profile_sheet_clipboard">Clipboard</string>
+    <string name="profile_sheet_file">File</string>
+    <string name="profile_sheet_close">Close</string>
+    <string name="profile_sheet_manual">Manual setup</string>
+</resources>

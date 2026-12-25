@@ -1,0 +1,8 @@
+<resources>
+    <string name="profile_sheet_title">添加服务器</string>
+    <string name="profile_sheet_scan">扫码导入</string>
+    <string name="profile_sheet_clipboard">剪贴板</string>
+    <string name="profile_sheet_file">文件导入</string>
+    <string name="profile_sheet_close">关闭</string>
+    <string name="profile_sheet_manual">手动配置</string>
+</resources>
