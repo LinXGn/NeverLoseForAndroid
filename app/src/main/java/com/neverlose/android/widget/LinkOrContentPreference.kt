@@ -1,0 +1,73 @@
+package com.neverlose.android.widget
+
+import android.content.Context
+import android.net.Uri
+import android.util.AttributeSet
+import androidx.core.content.res.TypedArrayUtils
+import androidx.core.widget.addTextChangedListener
+import androidx.preference.EditTextPreference
+import com.google.android.material.textfield.TextInputLayout
+import com.neverlose.android.R
+import com.neverlose.android.ktx.app
+import okhttp3.HttpUrl.Companion.toHttpUrl
+
+class LinkOrContentPreference
+@JvmOverloads
+constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = TypedArrayUtils.getAttr(
+        context, R.attr.editTextPreferenceStyle,
+        android.R.attr.editTextPreferenceStyle
+    ),
+    defStyleRes: Int = 0
+) : EditTextPreference(context, attrs, defStyleAttr, defStyleRes) {
+
+    init {
+        summaryProvider = androidx.preference.Preference.SummaryProvider<EditTextPreference> { pref ->
+            if (pref.text.isNullOrBlank()) null else "••••••••"
+        }
+        dialogLayoutResource = R.layout.layout_urltest_preference_dialog
+
+        setOnBindEditTextListener {
+            val linkLayout = it.rootView.findViewById<TextInputLayout>(R.id.input_layout)
+            it.inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+            it.transformationMethod = android.text.method.PasswordTransformationMethod.getInstance()
+            linkLayout.endIconMode = TextInputLayout.END_ICON_PASSWORD_TOGGLE
+            it.setSelection(it.length())
+            fun validate() {
+                val link = it.text
+                if (link.isBlank()) {
+                    linkLayout.isErrorEnabled = false
+                    return
+                }
+
+                try {
+                    if (Uri.parse(link.toString()).scheme == "content") {
+                        linkLayout.isErrorEnabled = false
+                        return
+                    }
+                    val url = link.toString().toHttpUrl()
+                    if ("http".equals(url.scheme, true)) {
+                        linkLayout.error = app.getString(R.string.cleartext_http_warning)
+                        linkLayout.isErrorEnabled = true
+                    } else {
+                        linkLayout.isErrorEnabled = false
+                    }
+                    if (link.contains("\n")) {
+                        linkLayout.error = "Unexpected new line"
+                    }
+                } catch (e: Exception) {
+                    linkLayout.error = app.getString(R.string.invalid_server)
+                    linkLayout.isErrorEnabled = true
+                }
+
+            }
+            validate()
+            it.addTextChangedListener {
+                validate()
+            }
+        }
+    }
+
+}

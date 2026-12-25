@@ -32,7 +32,7 @@
                     android:orientation="vertical"
                     android:layout_width="fill_parent"
                     android:layout_height="wrap_content">
-                    <com.neko.elasticview.ElasticView
+                    <com.neverlose.android.components.elasticview.ElasticView
                         android:layout_width="fill_parent"
                         android:layout_height="150.0dip"
                         android:layout_marginTop="12.0dip"
@@ -55,7 +55,7 @@
                             android:layout_width="fill_parent"
                             android:layout_height="fill_parent"
                             android:alpha="0.2" />
-                        <com.neko.particlesdrawable.ParticlesView
+                        <com.neverlose.android.components.particlesdrawable.ParticlesView
                             android:id="@+id/ParticlesView"
                             android:background="#00000000"
                             android:layout_width="fill_parent"
@@ -88,7 +88,7 @@
                                     android:layout_marginBottom="16.0dip"
                                     android:layout_marginStart="16.0dip"
                                     android:layout_marginEnd="5.0dip">
-                                    <com.neko.widget.ProfileBannerImageView
+                                    <com.neverlose.android.components.widget.ProfileBannerImageView
                                         android:layout_width="60.0dip"
                                         android:layout_height="60.0dip"
                                         android:src="@drawable/neverlose_logo"
@@ -107,7 +107,7 @@
                                         android:orientation="vertical"
                                         android:layout_width="fill_parent"
                                         android:layout_height="wrap_content">
-                                        <com.neko.marquee.text.UserNameTextView
+                                        <com.neverlose.android.components.marquee.text.UserNameTextView
                                             android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleMedium"
                                             android:textSize="17.0sp"
                                             android:textColor="@android:color/white"
@@ -130,7 +130,7 @@
                                 </RelativeLayout>
                             </LinearLayout>
                         </LinearLayout>
-                    </com.neko.elasticview.ElasticView>
+                    </com.neverlose.android.components.elasticview.ElasticView>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
             <LinearLayout
@@ -162,7 +162,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8.0dip">
-                        <com.neko.widget.DynamicShapeImageView
+                        <com.neverlose.android.components.widget.DynamicShapeImageView
                             android:layout_width="45.0dip"
                             android:layout_height="45.0dip"
                             android:scaleType="centerCrop" />
@@ -248,7 +248,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8.0dip">
-                        <com.neko.widget.DynamicShapeImageView
+                        <com.neverlose.android.components.widget.DynamicShapeImageView
                             android:layout_width="45.0dip"
                             android:layout_height="45.0dip"
                             android:scaleType="centerCrop" />

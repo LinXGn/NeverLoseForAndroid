@@ -29,8 +29,9 @@ fi
 # NOTE: sagernet/gomobile v0.1.13 (installed by init.sh) has no `-cache` flag;
 # passing it aborts with "flag provided but not defined: -cache". gomobile
 # falls back to the default GOCACHE, so caching still works.
+# Align ELF PT_LOAD segments for both 4 KiB and 16 KiB Android devices.
 "$GOPATH"/bin/gomobile bind -v -androidapi 21 -trimpath \
-  -ldflags="-s -w -checklinkname=0 -X github.com/sagernet/sing-box/constant.Version=${SING_BOX_VERSION}" \
+  -ldflags="-s -w -extldflags=-Wl,-z,max-page-size=16384 -checklinkname=0 -X github.com/sagernet/sing-box/constant.Version=${SING_BOX_VERSION}" \
   -tags='with_gvisor,with_quic,with_wireguard,with_utls,with_clash_api,badlinkname,tfogo_checklinkname0' \
   -o libcore.aar \
   . github.com/sagernet/sing-box/experimental/libbox || exit 1

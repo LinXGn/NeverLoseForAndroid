@@ -3,7 +3,7 @@ package com.danielstone.materialaboutlibrary.util;
 import android.content.Context;
 import android.view.View;
 
-import io.nekohasekai.sagernet.R;
+import com.neverlose.android.R;
 import com.danielstone.materialaboutlibrary.holders.MaterialAboutItemViewHolder;
 import com.danielstone.materialaboutlibrary.items.MaterialAboutItem;
 

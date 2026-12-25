@@ -2,7 +2,7 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-    <moe.matsuri.nb4a.ui.CustomBannerEditTextPreference
+    <com.neverlose.android.core.ui.CustomBannerEditTextPreference
         android:layout="@layout/nl_top"
         app:icon="@drawable/ic_social_emoji_symbols"
         app:key="profileName"

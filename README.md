@@ -2,6 +2,8 @@
 
 # Never Lose for Android
 
+[![Android CI](https://github.com/LinXGn/NeverLoseForAndroid/actions/workflows/android-ci.yml/badge.svg?branch=master)](https://github.com/LinXGn/NeverLoseForAndroid/actions/workflows/android-ci.yml)
+
 [![Release](https://img.shields.io/github/v/release/LinXGn/NeverLoseForAndroid?style=flat-square&color=397bff&label=RELEASE)](https://github.com/LinXGn/NeverLoseForAndroid/releases/latest)
 ![Android 7.0+](https://img.shields.io/badge/ANDROID-7.0%2B-12a48b?style=flat-square)
 ![Core](https://img.shields.io/badge/CORE-sing--box-4459ba?style=flat-square)
@@ -12,7 +14,7 @@
 [**下载正式版 ↗**](https://github.com/LinXGn/NeverLoseForAndroid/releases/latest)　·　[快速连接](#快速连接)　·　[流量路径](#流量路径)　·　[测速读数](#测速读数)　·　[隐私边界](#隐私边界)　·　[排查故障](#排查故障)　·　[开发指南](docs/build.md)
 
 > [!TIP]
-> **v2.5.3** 重新设计了分组设置与测速页。轻点下载、上传、延迟或抖动即可单独测试。测速会消耗流量，使用移动数据时建议先测延迟。[查看完整发布说明](https://github.com/LinXGn/NeverLoseForAndroid/releases/tag/v2.5.3)
+> **v2.5.4** 重新链接原生内核并增加 16 KB 对齐校验。应用内部命名空间完成迁移，正式安装包名和签名不变。[查看升级说明](https://github.com/LinXGn/NeverLoseForAndroid/releases/tag/v2.5.4)
 
 ## 快速连接
 
@@ -30,7 +32,7 @@
 
 ## 安装与升级
 
-支持 Android 7.0（API 24）及以上。当前版本 **v2.5.3**，版本码 **65**。在 Release 的 Assets 中下载对应架构的 APK。
+支持 Android 7.0（API 24）及以上。当前版本 **v2.5.4**，版本码 **70**。在 Release 的 Assets 中下载对应架构的 APK。
 
 | 设备 | 安装包文件名后缀 |
 | --- | --- |
@@ -107,7 +109,7 @@ flowchart LR
 
 例如三次延迟为 `30 → 70 → 40 ms`，相邻差值为 40 和 30，平均抖动为 **35 ms**。即使平均延迟相近，抖动较高的线路也更容易出现间歇卡顿。
 
-延迟阶段的时间预算为 6 秒，上传、下载各以约 15 秒为目标。请求超时可能延长实际耗时。测试会访问外部服务，延迟探测使用 Google 的 204 地址，上传使用生成的测试数据。具体目标见 [测速实现](app/src/main/java/com/neko/speedtest/SpeedTestActivity.kt)。
+延迟阶段的时间预算为 6 秒，上传、下载各以约 15 秒为目标。请求超时可能延长实际耗时。测试会访问外部服务，延迟探测使用 Google 的 204 地址，上传使用生成的测试数据。具体目标见 [测速实现](app/src/main/java/com/neverlose/android/components/speedtest/SpeedTestActivity.kt)。
 
 ### 如何比较两条线路
 
@@ -148,7 +150,9 @@ flowchart LR
 
 **连通性测试普遍失败怎么办？** 先确认网络与测试地址可用，再检查节点配置。大分组测速卡顿时，尝试调低「设置 → 网络 → 连通性测试并发数」，支持 1–16，默认 4。
 
-**安装时提示 16 KB 兼容性怎么办？** 部分采用 16 KB 内存页的设备（如 vivo Android 17）在首次安装调试包时可能提示原生库对齐问题，涉及 `libgojni.so` 和 `libandroidx.graphics.path.so`。如无法启动，请反馈设备型号、系统版本与安装包架构，避免附带私有链接或未经脱敏的日志。
+**安装时提示 16 KB 兼容性怎么办？** 请核对安装包版本与签名。v2.5.4 起，标准构建对原生库同时检查 ELF 加载段和 APK 内的存储偏移。手机连接 ADB 后可用 `adb shell getconf PAGE_SIZE` 查看实际页大小。若返回 16384 且仍有警告，请附系统版本、架构和提示中的库名。单独安装的插件需要由其发布者提供兼容构建。
+
+**升级后桌面快捷方式或快捷设置磁贴失效怎么办？** Android 可能保留指向旧类名的组件记录。先从应用列表启动一次，再移除失效的旧入口并重新添加，无需卸载应用。
 
 ### 软件更新
 
@@ -161,9 +165,17 @@ flowchart LR
 
 ## 开发与验证
 
+[Android CI](.github/workflows/android-ci.yml) 在推送到 master、拉取请求或手动触发时执行。原生库构建一次，按下表复用。每个组合运行单元测试，检查三种 ABI 的 ELF 加载段、APK 对齐与随包许可文件。普通 CI 不使用发布密钥。
+
+| 变体 | Debug | Release |
+| --- | --- | --- |
+| Standard | ARM64 · ARMv7 · x86_64 | ARM64 · ARMv7 · x86_64 |
+| Preview | ARM64 · ARMv7 · x86_64 | ARM64 · ARMv7 · x86_64 |
+
+
 | 目录 | 主要职责 |
 | --- | --- |
-| [Android 应用](app/src/main/java/) | 页面、分组管理、配置生成和 VPN 生命周期 |
+| [Android 应用](app/src/main/java/com/neverlose/android/) | 页面、分组管理、配置生成和 VPN 生命周期 |
 | [原生桥接](libcore/) | 连接 Android 与 Go 网络内核 |
 | [单元测试](app/src/test/) | 规则转换、线路评分、测速计算等回归检查 |
 
@@ -177,7 +189,11 @@ bash gradlew :app:assembleStandardDebug
 ## 版本记录
 
 <details>
-<summary>展开 v2.5.0 至 v2.5.3 的变化</summary>
+<summary>展开 v2.5.0 至 v2.5.4 的变化</summary>
+
+### v2.5.4 原生库与升级兼容
+
+统一命名空间，保留原数据库和订阅任务兼容。重新链接 Go 内核，修正 16 KB 对齐。因标准安装包不再压缩原生库，下载体积有所增加。新增四组构建任务和安装包许可检查。
 
 ### v2.5.3 分组设置与网速测试
 
@@ -221,5 +237,7 @@ bash gradlew :app:assembleStandardDebug
 </details>
 
 ## 来源与许可
+
+Never Lose 是独立维护的衍生项目，与上游项目没有官方隶属关系。上游名称用于注明来源和兼容接口。参见 [GPL 正文](COPYING)、[第三方署名与改动记录](NOTICE.md) 和 [网络内核许可](sing-box/LICENSE)。正式 APK 的对应源码和构建脚本可通过 [版本标签](https://github.com/LinXGn/NeverLoseForAndroid/tags) 获取。分发修改版时请保留相关版权与许可声明、标注改动与日期，并向接收者提供对应源码。
 
 项目按 [GNU GPL v3 或更高版本](LICENSE) 分发，参见 [作者列表](AUTHORS)。界面布局为独立实现，不包含 Quantumult X 的代码、图标或素材。开屏图标 `neverlose_logo.jpg` 为项目自定义素材。

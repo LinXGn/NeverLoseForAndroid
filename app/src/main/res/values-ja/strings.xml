@@ -447,7 +447,7 @@
     <string name="domain_strategy_for_remote">リモートのドメイン戦略</string>
     <string name="domain_strategy_for_direct">Directのドメイン戦略</string>
     <string name="domain_strategy_for_server">サーバーアドレスのドメイン戦略</string>
-    <string name="show_bottom_bar">SagerNetのようにボトムバーを表示</string>
+    <string name="show_bottom_bar">ボトムバーを表示</string>
     <string name="utls_fingerprint">uTLS フィンガープリント</string>
     <string name="custom_outbound_json">カスタムアウトバウンド JSON</string>
     <string name="custom_config_json">カスタム設定 JSON</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.SagerNet.Dialog.Dynamic" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Dynamic" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/m3_sys_color_dynamic_light_background</item>
         <item name="colorError">@color/material_dynamic_color_light_error</item>
         <item name="colorErrorContainer">@color/material_dynamic_color_light_error_container</item>
@@ -48,7 +48,7 @@
         <item name="colorTertiaryFixedDim">@color/m3_sys_color_dynamic_tertiary_fixed_dim</item>
         <item name="isMaterial3DynamicColorApplied">true</item>
     </style>
-    <style name="Theme.SagerNet.Dynamic" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Dynamic" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/m3_sys_color_dynamic_light_background</item>
         <item name="colorError">@color/material_dynamic_color_light_error</item>
         <item name="colorErrorContainer">@color/material_dynamic_color_light_error_container</item>

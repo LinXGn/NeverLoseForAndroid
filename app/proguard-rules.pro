@@ -1,8 +1,7 @@
 -repackageclasses ''
 -allowaccessmodification
 
--keep class io.nekohasekai.sagernet.** { *;}
--keep class moe.matsuri.nb4a.** { *;}
+-keep class com.neverlose.android.** { *;}
 -keep class com.yalantis.ucrop.UCropActivity { *; }
 
 # Clean Kotlin

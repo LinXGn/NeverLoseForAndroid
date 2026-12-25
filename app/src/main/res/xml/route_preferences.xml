@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     
-    <moe.matsuri.nb4a.ui.CustomBannerEditTextPreference
+    <com.neverlose.android.core.ui.CustomBannerEditTextPreference
         android:layout="@layout/nl_top"
         app:icon="@drawable/ic_social_emoji_symbols"
         app:key="routeName"
@@ -12,13 +12,13 @@
     
     <PreferenceCategory
         app:title="@string/cag_route">
-        <moe.matsuri.nb4a.ui.EditConfigPreference
+        <com.neverlose.android.core.ui.EditConfigPreference
             android:layout="@layout/nl_top"
             app:icon="@drawable/ic_baseline_layers_24"
             app:key="serverConfig"
             app:title="@string/custom_config"
             app:useSimpleSummaryProvider="true" />
-        <io.nekohasekai.sagernet.widget.AppListPreference
+        <com.neverlose.android.widget.AppListPreference
             android:layout="@layout/nl_mid"
             app:icon="@drawable/ic_baseline_legend_toggle_24"
             app:key="routePackages"
@@ -69,7 +69,7 @@
             app:key="routeProtocol"
             app:title="protocol"
             app:useSimpleSummaryProvider="true" />
-        <io.nekohasekai.sagernet.widget.OutboundPreference
+        <com.neverlose.android.widget.OutboundPreference
             android:layout="@layout/nl_bot"
             app:icon="@drawable/ic_hardware_router"
             app:key="routeOutbound"

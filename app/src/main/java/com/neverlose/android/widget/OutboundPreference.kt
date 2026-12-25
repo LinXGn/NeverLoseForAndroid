@@ -1,0 +1,39 @@
+package com.neverlose.android.widget
+
+import android.content.Context
+import android.util.AttributeSet
+import com.neverlose.android.R
+import com.neverlose.android.database.DataStore
+import com.neverlose.android.database.ProfileManager
+import com.takisoft.preferencex.SimpleMenuPreference
+
+class OutboundPreference : SimpleMenuPreference {
+
+    constructor(context: Context?) : super(context)
+    constructor(context: Context?, attrs: AttributeSet?) : super(context, attrs)
+    constructor(context: Context?, attrs: AttributeSet?, defStyle: Int) : super(
+        context, attrs, defStyle
+    )
+
+    constructor(
+        context: Context?, attrs: AttributeSet?, defStyleAttr: Int, defStyleRes: Int
+    ) : super(context, attrs, defStyleAttr, defStyleRes)
+    
+    init {
+        setEntries(R.array.outbound_entry)
+        setEntryValues(R.array.outbound_value)
+    }
+
+    override fun getSummary(): CharSequence? {
+        if (value == "3") {
+            val routeOutbound = DataStore.profileCacheStore.getLong(key + "Long") ?: 0
+            if (routeOutbound > 0) {
+                ProfileManager.getProfile(routeOutbound)?.displayName()?.let {
+                    return it
+                }
+            }
+        }
+        return super.getSummary()
+    }
+
+}

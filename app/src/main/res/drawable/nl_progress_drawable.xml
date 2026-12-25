@@ -24,7 +24,7 @@
             <item
                 android:gravity="fill_horizontal|center"
                 android:id="@android:id/progress">
-                <com.neko.widget.RoundedCornerProgressDrawable
+                <com.neverlose.android.components.widget.RoundedCornerProgressDrawable
                     android:drawable="@drawable/nl_progress_full_drawable" />
             </item>
             <item
@@ -65,7 +65,7 @@
             <item
                 android:gravity="fill_horizontal|center"
                 android:id="@android:id/progress">
-                <com.neko.widget.RoundedCornerProgressDrawable
+                <com.neverlose.android.components.widget.RoundedCornerProgressDrawable
                     android:drawable="@drawable/nl_progress_full_drawable" />
             </item>
             <item

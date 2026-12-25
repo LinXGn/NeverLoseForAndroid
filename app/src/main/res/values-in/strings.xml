@@ -172,7 +172,7 @@
     <string name="ws_path">Path WebSocket</string>
     <string name="http_host">Host HTTP</string>
     <string name="http_path">Path HTTP</string>
-    <string name="show_bottom_bar">Tampilin bilah bawah kayak SagerNet</string>
+    <string name="show_bottom_bar">Tampilkan bilah bawah</string>
     <string name="utls_fingerprint">Sidik jari uTLS</string>
     <string name="grpc_service_name">Nama Layanan gRPC</string>
     <string name="alpn">Negosiasi Protokol Lapisan Aplikasi (ALPN)</string>

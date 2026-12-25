@@ -482,7 +482,7 @@
     <string name="domain_strategy_for_remote">網域策略（遠端）</string>
     <string name="domain_strategy_for_direct">網域策略（直連）</string>
     <string name="domain_strategy_for_server">網域策略（伺服器位址）</string>
-    <string name="show_bottom_bar">像 SagerNet 一樣顯示底部欄</string>
+    <string name="show_bottom_bar">顯示底部欄</string>
     <string name="utls_fingerprint">uTLS 指紋</string>
     <string name="custom_outbound_json">自訂出站 JSON</string>
     <string name="custom_config_json">自訂設定 JSON</string>

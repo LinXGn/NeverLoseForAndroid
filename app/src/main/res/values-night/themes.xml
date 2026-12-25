@@ -8,7 +8,7 @@
         <item name="android:backgroundTint">?colorSurfaceContainerHigh</item>
     </style>
     
-    <style name="Theme.SagerNet" parent="@style/Theme.Material3Expressive.DayNight.NoActionBar">
+    <style name="Theme.NeverLose" parent="@style/Theme.Material3Expressive.DayNight.NoActionBar">
         <item name="android:colorBackground">@color/magenta_background</item>
         <item name="android:windowBackground">?colorBg</item>
         <item name="android:homeAsUpIndicator">@drawable/baseline_arrow_back_24</item>
@@ -22,8 +22,8 @@
         <item name="actionBarStyle">@style/Widget.MaterialComponents.ActionBar.Solid</item>
         <item name="actionBarTheme">@style/AppTheme.AppBarOverlay</item>
         <item name="actionModeCloseDrawable">@drawable/ic_navigation_close</item>
-        <item name="alertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet</item>
-        <item name="chipStyle">@style/Widget.MaterialComponents.Chip.Choice.SagerNet</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.NeverLose</item>
+        <item name="chipStyle">@style/Widget.MaterialComponents.Chip.Choice.NeverLose</item>
         <item name="colorAccent">?colorPrimary</item>
         <item name="colorButtonNormal">?colorAccent</item>
         <item name="colorError">@color/magenta_error</item>
@@ -56,8 +56,8 @@
         <item name="elevation">0.0dip</item>
         <item name="fabColorBackground">?colorPrimary</item>
         <item name="itemShapeAppearance">@style/ShapeAppearance.MaterialComponents.MediumComponent</item>
-        <item name="bottomSheetDialogTheme">@style/Theme.SagerNet.BottomSheetDialog</item>
-        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet</item>
+        <item name="bottomSheetDialogTheme">@style/Theme.NeverLose.BottomSheetDialog</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.NeverLose</item>
         <item name="popupMenuBackground">@drawable/nl_bg_popup</item>
         <item name="popupMenuStyle">@style/AppTheme.PopupMenu</item>
         <item name="preferenceTheme">@style/AppTheme.Preference</item>
@@ -95,10 +95,10 @@
         <item name="colorTertiaryFixedDim">@color/magenta_tertiaryFixedDim</item>
         <item name="colorIcon">@color/black</item>
 		<item name="android:scrollbarSize">0.0dip</item>
-		<item name="collapsingToolbarLayoutStyle">@style/Theme.SagerNet.CollapsingToolbar</item>
+		<item name="collapsingToolbarLayoutStyle">@style/Theme.NeverLose.CollapsingToolbar</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog" parent="@style/Theme.Material3Expressive.DayNight.Dialog.Alert">
+    <style name="Theme.NeverLose.Dialog" parent="@style/Theme.Material3Expressive.DayNight.Dialog.Alert">
         <item name="android:colorBackground">@color/magenta_background</item>
         <item name="android:statusBarColor">?colorPrimary</item>
         <item name="android:navigationBarColor">?colorPrimary</item>
@@ -108,8 +108,8 @@
         <item name="actionBarStyle">@style/Widget.MaterialComponents.ActionBar.Solid</item>
         <item name="actionBarTheme">@style/AppTheme.AppBarOverlay</item>
         <item name="actionModeCloseDrawable">@drawable/ic_navigation_close</item>
-        <item name="alertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet</item>
-        <item name="chipStyle">@style/Widget.MaterialComponents.Chip.Choice.SagerNet</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.NeverLose</item>
+        <item name="chipStyle">@style/Widget.MaterialComponents.Chip.Choice.NeverLose</item>
         <item name="colorAccent">?colorPrimary</item>
         <item name="colorButtonNormal">?colorAccent</item>
         <item name="colorError">@color/magenta_error</item>
@@ -142,7 +142,7 @@
         <item name="elevation">0.0dip</item>
         <item name="fabColorBackground">?colorPrimary</item>
         <item name="itemShapeAppearance">@style/ShapeAppearance.MaterialComponents.MediumComponent</item>
-        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.NeverLose</item>
         <item name="popupMenuBackground">@drawable/nl_bg_popup</item>
         <item name="primaryOrTextPrimary">?colorPrimary</item>
         <item name="primaryOrTextSecondary">?colorPrimary</item>

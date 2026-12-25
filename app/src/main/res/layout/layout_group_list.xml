@@ -30,7 +30,7 @@
         android:layout_height="190dp"
         android:layout_alignParentTop="true">
 
-        <com.neko.blur.BlurImageViewGlide
+        <com.neverlose.android.components.blur.BlurImageViewGlide
             android:id="@+id/img_banner_home_blur"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -119,7 +119,7 @@
                     android:gravity="end|center_vertical"
                     android:orientation="vertical">
 
-                    <com.neko.marquee.text.Greetings
+                    <com.neverlose.android.components.marquee.text.Greetings
                         android:id="@+id/tv_greeting_sub"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -130,7 +130,7 @@
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:textStyle="bold" />
 
-                    <com.neko.marquee.text.UserNameTextView
+                    <com.neverlose.android.components.marquee.text.UserNameTextView
                         android:id="@+id/user_name"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -144,7 +144,7 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <com.neko.widget.ProfileBannerImageView
+                <com.neverlose.android.components.widget.ProfileBannerImageView
                     android:id="@+id/banner_profile"
                     android:layout_width="50dp"
                     android:layout_height="50dp"

@@ -452,7 +452,7 @@
     <string name="domain_strategy_for_remote">Uzak için alan adı stratejisi</string>
     <string name="domain_strategy_for_direct">Doğrudan için alan adı stratejisi</string>
     <string name="domain_strategy_for_server">Sunucu adresi için alan adı stratejisi</string>
-    <string name="show_bottom_bar">SagerNet gibi alt çubuğu göster</string>
+    <string name="show_bottom_bar">Alt çubuğu göster</string>
     <string name="utls_fingerprint">uTLS parmak izi</string>
     <string name="custom_outbound_json">Özel giden JSON</string>
     <string name="custom_config_json">Özel yapılandırma JSON</string>

@@ -16,22 +16,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-      - name: Source Status
-        id: status
-        run: |
-          find buildScript libcore/*.sh -type f | sort | xargs cat | sha1sum > golang_status
-          git ls-files -z libcore | sort -z | xargs -0 cat | sha1sum > libcore_status
-          # libcore builds against the sing-box submodule (go.mod replace), so a
-          # submodule bump must invalidate the cached aar even when libcore/ is
-          # untouched. Read the gitlink from the tree; no submodule checkout needed.
-          echo "sing_box=$(git rev-parse HEAD:sing-box)" >> "$GITHUB_OUTPUT"
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: LibCore Cache
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: app/libs/libcore.aar
-          key: libcore-go${{ env.GO_VERSION }}-${{ steps.status.outputs.sing_box }}-${{ hashFiles('.github/workflows/libcore.yml', 'golang_status', 'libcore_status') }}
+          key: libcore-${{ runner.os }}-go${{ env.GO_VERSION }}-${{ hashFiles('libcore/**', 'buildScript/**', 'sing-box/**', '.github/workflows/libcore.yml') }}
+      - uses: actions/setup-java@v5
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          distribution: temurin
+          java-version: '21'
       - name: Install Golang
         if: steps.cache.outputs.cache-hit != 'true'
         uses: actions/setup-go@v5
@@ -40,7 +38,11 @@ jobs:
           cache-dependency-path: libcore/go.sum
       - name: Native Build
         if: steps.cache.outputs.cache-hit != 'true'
-        run: ./run lib core
+        run: |
+          sdkmanager "platforms;android-36" "ndk;25.0.8775105"
+          ./run lib core
+      - name: Verify native ELF alignment including cached builds
+        run: python3 ci/check_android.py app/libs/libcore.aar
       - name: Upload LibCore Artifact
         uses: actions/upload-artifact@v4
         with:

@@ -44,15 +44,15 @@
     <style name="BoldTextThemeOverlay">
         <item name="android:textStyle">bold</item>
         <item name="titleTextAppearance">@style/Text.Font.BoldText</item>
-        <item name="collapsingToolbarLayoutStyle">@style/Theme.SagerNet.CollapsingToolbar.Font.BoldText</item>
+        <item name="collapsingToolbarLayoutStyle">@style/Theme.NeverLose.CollapsingToolbar.Font.BoldText</item>
     </style>
-    <style name="Theme.SagerNet.CollapsingToolbar.Font.BoldText" parent="@style/Base.Widget.Material3.CollapsingToolbar">
-        <item name="collapsedTitleTextAppearance">@style/Theme.SagerNet.CollapsingToolbarTitle.Collapsed.Font.BoldText</item>
-        <item name="expandedTitleTextAppearance">@style/Theme.SagerNet.CollapsingToolbarTitle.Expanded.Font.BoldText</item>
+    <style name="Theme.NeverLose.CollapsingToolbar.Font.BoldText" parent="@style/Base.Widget.Material3.CollapsingToolbar">
+        <item name="collapsedTitleTextAppearance">@style/Theme.NeverLose.CollapsingToolbarTitle.Collapsed.Font.BoldText</item>
+        <item name="expandedTitleTextAppearance">@style/Theme.NeverLose.CollapsingToolbarTitle.Expanded.Font.BoldText</item>
         <item name="expandedTitleTextColor">?android:textColorPrimaryInverse</item>
         <item name="collapsedTitleTextColor">?android:textColorPrimaryInverse</item>
     </style>
-    <style name="DialogFontBoldText" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet">
+    <style name="DialogFontBoldText" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog.NeverLose">
         <item name="android:textStyle">bold</item>
         <item name="materialAlertDialogTitleTextStyle">@style/Text.Font.BoldText.Dialog.Title</item>
         <item name="materialAlertDialogBodyTextStyle">@style/Text.Font.BoldText.Dialog.Body</item>
@@ -69,18 +69,18 @@
     <style name="Text.Font.BoldText.Dialog.Title" parent="MaterialAlertDialog.MaterialComponents.Title.Text">
         <item name="android:textStyle">bold</item>
     </style>
-    <style name="Theme.SagerNet.CollapsingToolbarTitle.Collapsed.Font.BoldText" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Title">
+    <style name="Theme.NeverLose.CollapsingToolbarTitle.Collapsed.Font.BoldText" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Title">
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">20.0sp</item>
         <item name="android:letterSpacing">-0.01665734</item>
     </style>
-    <style name="Theme.SagerNet.CollapsingToolbarTitle.Expanded.Font.BoldText" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Title">
+    <style name="Theme.NeverLose.CollapsingToolbarTitle.Expanded.Font.BoldText" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Title">
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">30.0sp</item>
         <item name="android:letterSpacing">-0.021954114</item>
     </style>
 	
-	<style name="Theme.SagerNet.BottomSheetDialog" parent="@style/ThemeOverlay.MaterialComponents.BottomSheetDialog">
+	<style name="Theme.NeverLose.BottomSheetDialog" parent="@style/ThemeOverlay.MaterialComponents.BottomSheetDialog">
         <item name="android:colorBackground">@drawable/nl_background_bottom_sheet</item>
         <item name="android:backgroundDimAmount">0.5</item>
         <item name="android:windowIsFloating">false</item>
@@ -88,17 +88,17 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">?attr/colorBg</item>
         <item name="android:windowElevation">0.0dip</item>
-        <item name="bottomSheetStyle">@style/Theme.SagerNet.BottomSheetStyle</item>
+        <item name="bottomSheetStyle">@style/Theme.NeverLose.BottomSheetStyle</item>
         <item name="paddingBottomSystemWindowInsets">true</item>
         <item name="paddingLeftSystemWindowInsets">false</item>
         <item name="paddingRightSystemWindowInsets">false</item>
     </style>
   
-    <style name="Theme.SagerNet.BottomSheetStyle" parent="@style/Widget.Design.BottomSheet.Modal">
+    <style name="Theme.NeverLose.BottomSheetStyle" parent="@style/Widget.Design.BottomSheet.Modal">
         <item name="backgroundTint">?attr/colorBg</item>
     </style>
 
-  <style name="Theme.SagerNet.True.Black" parent="@style/ThemeOverlay.Material3">
+  <style name="Theme.NeverLose.True.Black" parent="@style/ThemeOverlay.Material3">
         <item name="android:colorBackground">#ff000000</item>
         <item name="android:windowBackground">#ff000000</item>
         <item name="colorBg">#ff000000</item>
@@ -109,11 +109,11 @@
         <item name="colorSurfaceContainer">#ff161616</item>
         <item name="colorSurfaceContainerHigh">#ff1e1e1e</item>
         <item name="colorSurfaceContainerHighest">#ff242424</item>
-        <item name="alertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet.True.Black</item>
-        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet.True.Black</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.NeverLose.True.Black</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.NeverLose.True.Black</item>
     </style>
   
-    <style name="ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet.True.Black" parent="@style/ThemeOverlay.Material3Expressive.MaterialAlertDialog.Centered">
+    <style name="ThemeOverlay.MaterialComponents.MaterialAlertDialog.NeverLose.True.Black" parent="@style/ThemeOverlay.Material3Expressive.MaterialAlertDialog.Centered">
         <item name="shapeAppearance">@style/AppThemeAlertDialogShape</item>
         <item name="colorSurface">#ff161616</item>
         <item name="colorSurfaceContainerHigh">#ff161616</item>
@@ -130,7 +130,7 @@
         <item name="android:windowMinWidthMinor">91%</item>
     </style>
   
-    <style name="Theme.SagerNet" parent="@style/Theme.Material3Expressive.DayNight.NoActionBar">
+    <style name="Theme.NeverLose" parent="@style/Theme.Material3Expressive.DayNight.NoActionBar">
         <item name="android:colorBackground">@color/magenta_background</item>
         <item name="android:windowBackground">?colorBg</item>
         <item name="android:homeAsUpIndicator">@drawable/qx_chevron_back</item>
@@ -144,8 +144,8 @@
         <item name="actionBarStyle">@style/Widget.MaterialComponents.ActionBar.Solid</item>
         <item name="actionBarTheme">@style/AppTheme.AppBarOverlay</item>
         <item name="actionModeCloseDrawable">@drawable/ic_navigation_close</item>
-        <item name="alertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet</item>
-        <item name="chipStyle">@style/Widget.MaterialComponents.Chip.Choice.SagerNet</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.NeverLose</item>
+        <item name="chipStyle">@style/Widget.MaterialComponents.Chip.Choice.NeverLose</item>
         <item name="colorAccent">?colorPrimary</item>
         <item name="colorButtonNormal">?colorAccent</item>
         <item name="colorError">@color/magenta_error</item>
@@ -178,8 +178,8 @@
         <item name="elevation">0.0dip</item>
         <item name="fabColorBackground">?colorPrimary</item>
         <item name="itemShapeAppearance">@style/ShapeAppearance.MaterialComponents.MediumComponent</item>
-        <item name="bottomSheetDialogTheme">@style/Theme.SagerNet.BottomSheetDialog</item>
-        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet</item>
+        <item name="bottomSheetDialogTheme">@style/Theme.NeverLose.BottomSheetDialog</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.NeverLose</item>
         <item name="popupMenuBackground">@drawable/nl_bg_popup</item>
         <item name="popupMenuStyle">@style/AppTheme.PopupMenu</item>
         <item name="preferenceTheme">@style/AppTheme.Preference</item>
@@ -217,26 +217,26 @@
         <item name="colorTertiaryFixedDim">@color/magenta_tertiaryFixedDim</item>
         <item name="colorIcon">@color/white</item>
         <item name="android:scrollbarSize">0.0dip</item>
-        <item name="collapsingToolbarLayoutStyle">@style/Theme.SagerNet.CollapsingToolbar</item>
+        <item name="collapsingToolbarLayoutStyle">@style/Theme.NeverLose.CollapsingToolbar</item>
     </style>
     
-    <style name="Theme.SagerNet.CollapsingToolbar" parent="@style/Base.Widget.Material3.CollapsingToolbar">
-        <item name="collapsedTitleTextAppearance">@style/Theme.SagerNet.CollapsingToolbarTitle.Collapsed</item>
-        <item name="expandedTitleTextAppearance">@style/Theme.SagerNet.CollapsingToolbarTitle.Expanded</item>
+    <style name="Theme.NeverLose.CollapsingToolbar" parent="@style/Base.Widget.Material3.CollapsingToolbar">
+        <item name="collapsedTitleTextAppearance">@style/Theme.NeverLose.CollapsingToolbarTitle.Collapsed</item>
+        <item name="expandedTitleTextAppearance">@style/Theme.NeverLose.CollapsingToolbarTitle.Expanded</item>
         <item name="expandedTitleTextColor">?android:textColorPrimaryInverse</item>
         <item name="collapsedTitleTextColor">?android:textColorPrimaryInverse</item>
     </style>
     
-    <style name="Theme.SagerNet.CollapsingToolbarTitle.Collapsed" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Title">
+    <style name="Theme.NeverLose.CollapsingToolbarTitle.Collapsed" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Title">
         <item name="android:textSize">20.0sp</item>
         <item name="android:letterSpacing">-0.01665734</item>
     </style>
-    <style name="Theme.SagerNet.CollapsingToolbarTitle.Expanded" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Title">
+    <style name="Theme.NeverLose.CollapsingToolbarTitle.Expanded" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Title">
         <item name="android:textSize">30.0sp</item>
         <item name="android:letterSpacing">-0.021954114</item>
     </style>
 
-    <style name="Theme.SagerNet.Dialog" parent="@style/Theme.Material3Expressive.DayNight.Dialog.Alert">
+    <style name="Theme.NeverLose.Dialog" parent="@style/Theme.Material3Expressive.DayNight.Dialog.Alert">
         <item name="android:colorBackground">@color/magenta_background</item>
         <item name="android:statusBarColor">?colorPrimary</item>
         <item name="android:navigationBarColor">?colorPrimary</item>
@@ -246,8 +246,8 @@
         <item name="actionBarStyle">@style/Widget.MaterialComponents.ActionBar.Solid</item>
         <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Dark.ActionBar</item>
         <item name="actionModeCloseDrawable">@drawable/ic_navigation_close</item>
-        <item name="alertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet</item>
-        <item name="chipStyle">@style/Widget.MaterialComponents.Chip.Choice.SagerNet</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.NeverLose</item>
+        <item name="chipStyle">@style/Widget.MaterialComponents.Chip.Choice.NeverLose</item>
         <item name="colorAccent">?colorPrimary</item>
         <item name="colorButtonNormal">?colorAccent</item>
         <item name="colorError">@color/magenta_error</item>
@@ -280,7 +280,7 @@
         <item name="elevation">0.0dip</item>
         <item name="fabColorBackground">?colorPrimary</item>
         <item name="itemShapeAppearance">@style/ShapeAppearance.MaterialComponents.MediumComponent</item>
-        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.NeverLose</item>
         <item name="popupMenuBackground">@drawable/nl_bg_popup</item>
         <item name="primaryOrTextPrimary">?colorPrimary</item>
         <item name="primaryOrTextSecondary">?colorPrimary</item>
@@ -320,7 +320,7 @@
     </style>
 
 
-    <style name="ThemeOverlay.MaterialComponents.MaterialAlertDialog.SagerNet" parent="@style/ThemeOverlay.Material3Expressive.MaterialAlertDialog.Centered">
+    <style name="ThemeOverlay.MaterialComponents.MaterialAlertDialog.NeverLose" parent="@style/ThemeOverlay.Material3Expressive.MaterialAlertDialog.Centered">
         <item name="shapeAppearance">@style/AppThemeAlertDialogShape</item>
         <item name="colorSurface">?attr/colorSurfaceContainer</item>
         <item name="colorSurfaceContainerHigh">?attr/colorSurfaceContainer</item>
@@ -399,7 +399,7 @@
         <item name="android:textAllCaps">false</item>
     </style>
 
-    <style name="Widget.MaterialComponents.Chip.Choice.SagerNet">
+    <style name="Widget.MaterialComponents.Chip.Choice.NeverLose">
         <item name="textStartPadding">30dp</item>
         <item name="textEndPadding">30dp</item>
         <item name="chipBackgroundColor">@color/chip_background</item>
@@ -418,7 +418,7 @@
         <item name="windowNoTitle">true</item>
     </style>
 
-    <style name="Theme.SagerNet.Amber" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Amber" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/amber_background</item>
         <item name="colorError">@color/amber_error</item>
         <item name="colorErrorContainer">@color/amber_errorContainer</item>
@@ -467,7 +467,7 @@
         <item name="colorTertiaryFixedDim">@color/amber_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Black" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Black" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/black_background</item>
         <item name="colorError">@color/black_error</item>
         <item name="colorErrorContainer">@color/black_errorContainer</item>
@@ -516,7 +516,7 @@
         <item name="colorTertiaryFixedDim">@color/black_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Blue" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Blue" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/blue_background</item>
         <item name="colorError">@color/blue_error</item>
         <item name="colorErrorContainer">@color/blue_errorContainer</item>
@@ -565,7 +565,7 @@
         <item name="colorTertiaryFixedDim">@color/blue_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.BlueGrey" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.BlueGrey" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/blue_grey_background</item>
         <item name="colorError">@color/blue_grey_error</item>
         <item name="colorErrorContainer">@color/blue_grey_errorContainer</item>
@@ -614,7 +614,7 @@
         <item name="colorTertiaryFixedDim">@color/blue_grey_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Brown" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Brown" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/brown_background</item>
         <item name="colorError">@color/brown_error</item>
         <item name="colorErrorContainer">@color/brown_errorContainer</item>
@@ -663,7 +663,7 @@
         <item name="colorTertiaryFixedDim">@color/brown_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Cyan" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Cyan" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/cyan_background</item>
         <item name="colorError">@color/cyan_error</item>
         <item name="colorErrorContainer">@color/cyan_errorContainer</item>
@@ -712,7 +712,7 @@
         <item name="colorTertiaryFixedDim">@color/cyan_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.DeepOrange" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.DeepOrange" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/deep_orange_background</item>
         <item name="colorError">@color/deep_orange_error</item>
         <item name="colorErrorContainer">@color/deep_orange_errorContainer</item>
@@ -761,7 +761,7 @@
         <item name="colorTertiaryFixedDim">@color/deep_orange_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.DeepPurple" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.DeepPurple" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/deep_purple_background</item>
         <item name="colorError">@color/deep_purple_error</item>
         <item name="colorErrorContainer">@color/deep_purple_errorContainer</item>
@@ -810,7 +810,7 @@
         <item name="colorTertiaryFixedDim">@color/deep_purple_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Amber" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Amber" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/amber_background</item>
         <item name="colorError">@color/amber_error</item>
         <item name="colorErrorContainer">@color/amber_errorContainer</item>
@@ -859,7 +859,7 @@
         <item name="colorTertiaryFixedDim">@color/amber_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Black" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Black" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/black_background</item>
         <item name="colorError">@color/black_error</item>
         <item name="colorErrorContainer">@color/black_errorContainer</item>
@@ -908,7 +908,7 @@
         <item name="colorTertiaryFixedDim">@color/black_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Blue" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Blue" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/blue_background</item>
         <item name="colorError">@color/blue_error</item>
         <item name="colorErrorContainer">@color/blue_errorContainer</item>
@@ -957,7 +957,7 @@
         <item name="colorTertiaryFixedDim">@color/blue_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.BlueGrey" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.BlueGrey" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/blue_grey_background</item>
         <item name="colorError">@color/blue_grey_error</item>
         <item name="colorErrorContainer">@color/blue_grey_errorContainer</item>
@@ -1006,7 +1006,7 @@
         <item name="colorTertiaryFixedDim">@color/blue_grey_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Brown" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Brown" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/brown_background</item>
         <item name="colorError">@color/brown_error</item>
         <item name="colorErrorContainer">@color/brown_errorContainer</item>
@@ -1055,7 +1055,7 @@
         <item name="colorTertiaryFixedDim">@color/brown_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Cyan" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Cyan" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/cyan_background</item>
         <item name="colorError">@color/cyan_error</item>
         <item name="colorErrorContainer">@color/cyan_errorContainer</item>
@@ -1104,7 +1104,7 @@
         <item name="colorTertiaryFixedDim">@color/cyan_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.DeepOrange" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.DeepOrange" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/deep_orange_background</item>
         <item name="colorError">@color/deep_orange_error</item>
         <item name="colorErrorContainer">@color/deep_orange_errorContainer</item>
@@ -1153,7 +1153,7 @@
         <item name="colorTertiaryFixedDim">@color/deep_orange_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.DeepPurple" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.DeepPurple" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/deep_purple_background</item>
         <item name="colorError">@color/deep_purple_error</item>
         <item name="colorErrorContainer">@color/deep_purple_errorContainer</item>
@@ -1202,7 +1202,7 @@
         <item name="colorTertiaryFixedDim">@color/deep_purple_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Green" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Green" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/green_background</item>
         <item name="colorError">@color/green_error</item>
         <item name="colorErrorContainer">@color/green_errorContainer</item>
@@ -1251,7 +1251,7 @@
         <item name="colorTertiaryFixedDim">@color/green_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Grey" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Grey" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/grey_background</item>
         <item name="colorError">@color/grey_error</item>
         <item name="colorErrorContainer">@color/grey_errorContainer</item>
@@ -1300,7 +1300,7 @@
         <item name="colorTertiaryFixedDim">@color/grey_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Indigo" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Indigo" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/indigo_background</item>
         <item name="colorError">@color/indigo_error</item>
         <item name="colorErrorContainer">@color/indigo_errorContainer</item>
@@ -1349,7 +1349,7 @@
         <item name="colorTertiaryFixedDim">@color/indigo_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.LightBlue" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.LightBlue" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/light_blue_background</item>
         <item name="colorError">@color/light_blue_error</item>
         <item name="colorErrorContainer">@color/light_blue_errorContainer</item>
@@ -1398,7 +1398,7 @@
         <item name="colorTertiaryFixedDim">@color/light_blue_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.LightGreen" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.LightGreen" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/light_green_background</item>
         <item name="colorError">@color/light_green_error</item>
         <item name="colorErrorContainer">@color/light_green_errorContainer</item>
@@ -1447,7 +1447,7 @@
         <item name="colorTertiaryFixedDim">@color/light_green_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Lime" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Lime" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/lime_background</item>
         <item name="colorError">@color/lime_error</item>
         <item name="colorErrorContainer">@color/lime_errorContainer</item>
@@ -1496,7 +1496,7 @@
         <item name="colorTertiaryFixedDim">@color/lime_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Orange" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Orange" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/orange_background</item>
         <item name="colorError">@color/orange_error</item>
         <item name="colorErrorContainer">@color/orange_errorContainer</item>
@@ -1545,7 +1545,7 @@
         <item name="colorTertiaryFixedDim">@color/orange_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Pink_SSR" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Pink_SSR" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/pink_background</item>
         <item name="colorError">@color/pink_error</item>
         <item name="colorErrorContainer">@color/pink_errorContainer</item>
@@ -1594,7 +1594,7 @@
         <item name="colorTertiaryFixedDim">@color/pink_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Purple" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Purple" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/purple_background</item>
         <item name="colorError">@color/purple_error</item>
         <item name="colorErrorContainer">@color/purple_errorContainer</item>
@@ -1643,7 +1643,7 @@
         <item name="colorTertiaryFixedDim">@color/purple_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Red" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Red" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/red_background</item>
         <item name="colorError">@color/red_error</item>
         <item name="colorErrorContainer">@color/red_errorContainer</item>
@@ -1692,7 +1692,7 @@
         <item name="colorTertiaryFixedDim">@color/red_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Teal" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Teal" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/teal_background</item>
         <item name="colorError">@color/teal_error</item>
         <item name="colorErrorContainer">@color/teal_errorContainer</item>
@@ -1741,7 +1741,7 @@
         <item name="colorTertiaryFixedDim">@color/teal_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Dialog.Yellow" parent="@style/Theme.SagerNet.Dialog">
+    <style name="Theme.NeverLose.Dialog.Yellow" parent="@style/Theme.NeverLose.Dialog">
         <item name="android:colorBackground">@color/yellow_background</item>
         <item name="colorError">@color/yellow_error</item>
         <item name="colorErrorContainer">@color/yellow_errorContainer</item>
@@ -1791,7 +1791,7 @@
         <item name="colorTertiaryFixedDim">@color/yellow_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Green" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Green" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/green_background</item>
         <item name="colorError">@color/green_error</item>
         <item name="colorErrorContainer">@color/green_errorContainer</item>
@@ -1840,7 +1840,7 @@
         <item name="colorTertiaryFixedDim">@color/green_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Grey" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Grey" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/grey_background</item>
         <item name="colorError">@color/grey_error</item>
         <item name="colorErrorContainer">@color/grey_errorContainer</item>
@@ -1889,7 +1889,7 @@
         <item name="colorTertiaryFixedDim">@color/grey_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Indigo" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Indigo" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/indigo_background</item>
         <item name="colorError">@color/indigo_error</item>
         <item name="colorErrorContainer">@color/indigo_errorContainer</item>
@@ -1938,7 +1938,7 @@
         <item name="colorTertiaryFixedDim">@color/indigo_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.LightBlue" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.LightBlue" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/light_blue_background</item>
         <item name="colorError">@color/light_blue_error</item>
         <item name="colorErrorContainer">@color/light_blue_errorContainer</item>
@@ -1987,7 +1987,7 @@
         <item name="colorTertiaryFixedDim">@color/light_blue_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.LightGreen" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.LightGreen" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/light_green_background</item>
         <item name="colorError">@color/light_green_error</item>
         <item name="colorErrorContainer">@color/light_green_errorContainer</item>
@@ -2036,7 +2036,7 @@
         <item name="colorTertiaryFixedDim">@color/light_green_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Lime" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Lime" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/lime_background</item>
         <item name="colorError">@color/lime_error</item>
         <item name="colorErrorContainer">@color/lime_errorContainer</item>
@@ -2085,7 +2085,7 @@
         <item name="colorTertiaryFixedDim">@color/lime_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Orange" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Orange" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/orange_background</item>
         <item name="colorError">@color/orange_error</item>
         <item name="colorErrorContainer">@color/orange_errorContainer</item>
@@ -2134,7 +2134,7 @@
         <item name="colorTertiaryFixedDim">@color/orange_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Pink_SSR" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Pink_SSR" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/pink_background</item>
         <item name="colorError">@color/pink_error</item>
         <item name="colorErrorContainer">@color/pink_errorContainer</item>
@@ -2183,7 +2183,7 @@
         <item name="colorTertiaryFixedDim">@color/pink_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Purple" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Purple" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/purple_background</item>
         <item name="colorError">@color/purple_error</item>
         <item name="colorErrorContainer">@color/purple_errorContainer</item>
@@ -2232,7 +2232,7 @@
         <item name="colorTertiaryFixedDim">@color/purple_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Red" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Red" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/red_background</item>
         <item name="colorError">@color/red_error</item>
         <item name="colorErrorContainer">@color/red_errorContainer</item>
@@ -2281,7 +2281,7 @@
         <item name="colorTertiaryFixedDim">@color/red_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Teal" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Teal" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/teal_background</item>
         <item name="colorError">@color/teal_error</item>
         <item name="colorErrorContainer">@color/teal_errorContainer</item>
@@ -2330,7 +2330,7 @@
         <item name="colorTertiaryFixedDim">@color/teal_tertiaryFixedDim</item>
     </style>
     
-    <style name="Theme.SagerNet.Yellow" parent="@style/Theme.SagerNet">
+    <style name="Theme.NeverLose.Yellow" parent="@style/Theme.NeverLose">
         <item name="android:colorBackground">@color/yellow_background</item>
         <item name="colorError">@color/yellow_error</item>
         <item name="colorErrorContainer">@color/yellow_errorContainer</item>

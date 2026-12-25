@@ -10,12 +10,23 @@ plugins {
 
 setupApp()
 
+val collectLicenseNotices = tasks.register<Sync>("collectLicenseNotices") {
+    from(rootProject.projectDir) {
+        include("COPYING", "LICENSE", "NOTICE.md", "AUTHORS", "libcore/LICENSE",
+            "sing-box/LICENSE", "sing-box/common/ja3/LICENSE")
+        into("licenses")
+    }
+    into(layout.buildDirectory.dir("generated/notices"))
+}
+
+tasks.named("preBuild") { dependsOn(collectLicenseNotices) }
+
 kotlin {
     jvmToolchain(21)
 }
 
 android {
-    namespace = "io.nekohasekai.sagernet"
+    namespace = "com.neverlose.android"
 
     defaultConfig {
         vectorDrawables.useSupportLibrary = true
@@ -48,9 +59,12 @@ android {
         aidl = true
     }
 
+    sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/notices"))
+
     packaging {
         jniLibs {
-            useLegacyPackaging = true
+            // Embed mmap-ready libraries. Optional plugin executables require extraction.
+            useLegacyPackaging = fileTree("executableSo") { include("**/*.so") }.files.isNotEmpty()
         }
     }
 
@@ -123,4 +137,12 @@ dependencies {
 
     // Desugaring
     coreLibraryDesugaring(libs.desugar.jdk.libs)
+}
+
+// Static launcher shortcuts must target the installed variant, including debug builds.
+androidComponents.onVariants { variant ->
+    variant.resValues.put(
+        variant.makeResValueKey("string", "shortcut_application_id"),
+        variant.applicationId.map { com.android.build.api.variant.ResValue(it) }
+    )
 }

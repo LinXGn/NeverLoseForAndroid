@@ -1,0 +1,175 @@
+package com.neverlose.android.ui.profile
+
+import android.os.Bundle
+import androidx.preference.EditTextPreference
+import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.SwitchPreference
+import com.neverlose.android.Key
+import com.neverlose.android.R
+import com.neverlose.android.database.DataStore
+import com.neverlose.android.database.preference.EditTextPreferenceModifiers
+import com.neverlose.android.fmt.hysteria.HysteriaBean
+import com.neverlose.android.ktx.applyDefaultValues
+import com.takisoft.preferencex.SimpleMenuPreference
+import androidx.preference.PreferenceCategory
+import androidx.preference.PreferenceGroup
+import androidx.preference.PreferenceScreen
+
+class HysteriaSettingsActivity : ProfileSettingsActivity<HysteriaBean>() {
+
+    override fun createEntity() = HysteriaBean().applyDefaultValues()
+
+    override fun HysteriaBean.init() {
+        DataStore.profileName = name
+        DataStore.protocolVersion = protocolVersion
+        DataStore.serverAddress = serverAddress
+        DataStore.serverPorts = serverPorts
+        DataStore.serverObfs = obfuscation
+        DataStore.serverAuthType = authPayloadType
+        DataStore.serverProtocolInt = protocol
+        DataStore.serverPassword = authPayload
+        DataStore.serverSNI = sni
+        DataStore.serverALPN = alpn
+        DataStore.serverCertificates = caText
+        DataStore.serverAllowInsecure = allowInsecure
+        DataStore.serverUploadSpeed = uploadMbps
+        DataStore.serverDownloadSpeed = downloadMbps
+        DataStore.serverStreamReceiveWindow = streamReceiveWindow
+        DataStore.serverConnectionReceiveWindow = connectionReceiveWindow
+        DataStore.serverDisableMtuDiscovery = disableMtuDiscovery
+        DataStore.serverHopInterval = hopInterval
+    }
+
+    override fun HysteriaBean.serialize() {
+        name = DataStore.profileName
+        protocolVersion = DataStore.protocolVersion
+        serverAddress = DataStore.serverAddress
+        serverPorts = DataStore.serverPorts
+        obfuscation = DataStore.serverObfs
+        authPayloadType = DataStore.serverAuthType
+        authPayload = DataStore.serverPassword
+        protocol = DataStore.serverProtocolInt
+        sni = DataStore.serverSNI
+        alpn = DataStore.serverALPN
+        caText = DataStore.serverCertificates
+        allowInsecure = DataStore.serverAllowInsecure
+        uploadMbps = DataStore.serverUploadSpeed
+        downloadMbps = DataStore.serverDownloadSpeed
+        streamReceiveWindow = DataStore.serverStreamReceiveWindow
+        connectionReceiveWindow = DataStore.serverConnectionReceiveWindow
+        disableMtuDiscovery = DataStore.serverDisableMtuDiscovery
+        hopInterval = DataStore.serverHopInterval
+    }
+
+    override fun PreferenceFragmentCompat.createPreferences(
+        savedInstanceState: Bundle?,
+        rootKey: String?,
+    ) {
+        addPreferencesFromResource(R.xml.hysteria_preferences)
+
+        val styleValue = DataStore.categoryStyle
+        preferenceScreen?.let { screen ->
+            updateAllCategoryStyles(styleValue, screen)
+        }
+
+        val authType = findPreference<SimpleMenuPreference>(Key.SERVER_AUTH_TYPE)!!
+        val authPayload = findPreference<EditTextPreference>(Key.SERVER_PASSWORD)!!
+        authPayload.isVisible = authType.value != "${HysteriaBean.TYPE_NONE}"
+        authType.setOnPreferenceChangeListener { _, newValue ->
+            authPayload.isVisible = newValue != "${HysteriaBean.TYPE_NONE}"
+            true
+        }
+
+        val protocol = findPreference<SimpleMenuPreference>(Key.SERVER_PROTOCOL)!!
+        val alpn = findPreference<EditTextPreference>(Key.SERVER_ALPN)!!
+
+        fun updateVersion(v: Int) {
+            if (v == 2) {
+                authPayload.isVisible = true
+                //
+                authType.isVisible = false
+                protocol.isVisible = false
+                alpn.isVisible = false
+                //
+                findPreference<EditTextPreference>(Key.SERVER_STREAM_RECEIVE_WINDOW)!!.isVisible =
+                    false
+                findPreference<EditTextPreference>(Key.SERVER_CONNECTION_RECEIVE_WINDOW)!!.isVisible =
+                    false
+                findPreference<SwitchPreference>(Key.SERVER_DISABLE_MTU_DISCOVERY)!!.isVisible =
+                    false
+                //
+                authPayload.title = resources.getString(R.string.password)
+            } else {
+                authType.isVisible = true
+                authPayload.isVisible = true
+                protocol.isVisible = true
+                alpn.isVisible = true
+                //
+                findPreference<EditTextPreference>(Key.SERVER_STREAM_RECEIVE_WINDOW)!!.isVisible =
+                    true
+                findPreference<EditTextPreference>(Key.SERVER_CONNECTION_RECEIVE_WINDOW)!!.isVisible =
+                    true
+                findPreference<SwitchPreference>(Key.SERVER_DISABLE_MTU_DISCOVERY)!!.isVisible =
+                    true
+                //
+                authPayload.title = resources.getString(R.string.hysteria_auth_payload)
+            }
+        }
+        findPreference<SimpleMenuPreference>(Key.PROTOCOL_VERSION)!!.setOnPreferenceChangeListener { _, newValue ->
+            updateVersion(newValue.toString().toIntOrNull() ?: 1)
+            true
+        }
+        updateVersion(DataStore.protocolVersion)
+
+        findPreference<EditTextPreference>(Key.SERVER_UPLOAD_SPEED)!!.apply {
+            setOnBindEditTextListener(EditTextPreferenceModifiers.Number)
+        }
+        findPreference<EditTextPreference>(Key.SERVER_DOWNLOAD_SPEED)!!.apply {
+            setOnBindEditTextListener(EditTextPreferenceModifiers.Number)
+        }
+        findPreference<EditTextPreference>(Key.SERVER_STREAM_RECEIVE_WINDOW)!!.apply {
+            setOnBindEditTextListener(EditTextPreferenceModifiers.Number)
+        }
+        findPreference<EditTextPreference>(Key.SERVER_CONNECTION_RECEIVE_WINDOW)!!.apply {
+            setOnBindEditTextListener(EditTextPreferenceModifiers.Number)
+        }
+
+        findPreference<EditTextPreference>(Key.SERVER_PASSWORD)!!.apply {
+            summaryProvider = PasswordSummaryProvider
+        }
+        findPreference<EditTextPreference>(Key.SERVER_OBFS)!!.apply {
+            summaryProvider = PasswordSummaryProvider
+        }
+
+        findPreference<EditTextPreference>(Key.SERVER_HOP_INTERVAL)!!.apply {
+            setOnBindEditTextListener(EditTextPreferenceModifiers.Number)
+        }
+    }
+
+    private fun updateAllCategoryStyles(styleValue: String?, group: PreferenceGroup) {
+        val newLayout = when (styleValue) {
+            "style1" -> R.layout.nl_preference_category_1
+            "style2" -> R.layout.nl_preference_category_2
+            "style3" -> R.layout.nl_preference_category_3
+            "style4" -> R.layout.nl_preference_category_4
+            "style5" -> R.layout.nl_preference_category_5
+            "style6" -> R.layout.nl_preference_category_6
+            "style7" -> R.layout.nl_preference_category_7
+            "style8" -> R.layout.nl_preference_category_8
+            "style9" -> R.layout.nl_preference_category_9
+            "style10" -> R.layout.nl_preference_category_10
+            else -> R.layout.nl_preference_category_1
+        }
+
+        for (i in 0 until group.preferenceCount) {
+            val preference = group.getPreference(i)
+            if (preference is PreferenceCategory) {
+                preference.layoutResource = newLayout
+            }
+            if (preference is PreferenceGroup) {
+                updateAllCategoryStyles(styleValue, preference)
+            }
+        }
+    }
+
+}
