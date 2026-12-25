@@ -52,7 +52,7 @@ jobs:
             unset KEYSTORE_BASE64
           fi
           echo "sdk.dir=${ANDROID_HOME}" > local.properties
-          sdkmanager "platforms;android-36" "build-tools;36.1.0"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.1.0"
           ./run init action gradle
           ./gradlew :app:testStandardDebugUnitTest app:assemblePreviewRelease
           APK=app/build/outputs/apk/preview/release

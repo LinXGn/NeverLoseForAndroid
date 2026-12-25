@@ -40,7 +40,7 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v5
       - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-36" "build-tools;36.1.0"
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.1.0"'
       - name: Test and assemble without release credentials
         env:
           VARIANT: ${{ matrix.flavor }}${{ matrix.mode }}
