@@ -163,10 +163,10 @@
     <string name="license">授权协议</string>
     <string name="route_proxy">代理</string>
     <string name="route_bypass">绕过</string>
-    <string name="route_block">挡住</string>
+    <string name="route_block">拦截</string>
     <string name="route_opt_bypass_lan">绕过局域网地址</string>
     <string name="route_opt_block_ads">挡广告</string>
-    <string name="route_opt_block_quic">挡 QUIC</string>
+    <string name="route_opt_block_quic">拦截 QUIC</string>
     <string name="domain_strategy">域名解析策略</string>
     <string name="traffic_sniffing">流量嗅探</string>
     <string name="disable">禁用</string>
