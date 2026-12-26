@@ -4,7 +4,8 @@ import android.os.Bundle
 import android.widget.Toast
 import com.neverlose.android.fmt.v2ray.Reality
 import com.neverlose.android.fmt.v2ray.RealityError
-import com.neverlose.android.fmt.v2ray.checkTransport
+import com.neverlose.android.fmt.v2ray.xhttpMode
+import com.neverlose.android.fmt.v2ray.xhttpExtra
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.preference.EditTextPreference
@@ -41,6 +42,8 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
     private val type = pbm.add(PreferenceBinding(Type.Text, "type"))
     private val host = pbm.add(PreferenceBinding(Type.Text, "host"))
     private val path = pbm.add(PreferenceBinding(Type.Text, "path"))
+    private val modeBinding = pbm.add(PreferenceBinding(Type.Text, "xhttpMode"))
+    private val extraBinding = pbm.add(PreferenceBinding(Type.Text, "xhttpExtra"))
     private val packetEncoding = pbm.add(PreferenceBinding(Type.TextToInt, "packetEncoding"))
     private val wsMaxEarlyData = pbm.add(PreferenceBinding(Type.TextToInt, "wsMaxEarlyData"))
     private val earlyDataHeaderName = pbm.add(PreferenceBinding(Type.Text, "earlyDataHeaderName"))
@@ -92,7 +95,13 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
 
     override suspend fun saveAndExit() {
         try {
-            checkTransport(type.readStringFromCache())
+            if (type.readStringFromCache() == "xhttp") {
+                xhttpMode(modeBinding.readStringFromCache())
+                xhttpExtra(extraBinding.readStringFromCache())
+                if (encryption.readStringFromCache() !in listOf("", "none")) {
+                    throw RealityError("XHTTP 需要无 Flow 的 VLESS 节点，请清空 Vision")
+                }
+            }
             if (security.readStringFromCache() == "reality") {
                 Reality.parse(realityPubKey.readStringFromCache(), realityShortId.readStringFromCache(),
                     sni.readStringFromCache(), serverAddress.readStringFromCache(), utlsFingerprint.readStringFromCache())
@@ -174,6 +183,11 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
         // menu with listener
 
         type.preference.apply {
+            if (isVless) {
+                this as SimpleMenuPreference
+                setEntries(R.array.vless_networks)
+                setEntryValues(R.array.vless_networks)
+            }
             updateView(type.readStringFromCache())
             this as SimpleMenuPreference
             setOnPreferenceChangeListener { _, newValue ->
@@ -197,7 +211,16 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
         path.preference.isVisible = false
         wsCategory.isVisible = false
 
+        modeBinding.preference.isVisible = network == "xhttp"
+        extraBinding.preference.isVisible = network == "xhttp"
         when (network) {
+            "xhttp" -> {
+                host.preference.title = "XHTTP Host"
+                path.preference.title = "XHTTP Path"
+                host.preference.isVisible = true
+                path.preference.isVisible = true
+            }
+
             "tcp" -> {
                 host.preference.setTitle(R.string.http_host)
                 path.preference.setTitle(R.string.http_path)

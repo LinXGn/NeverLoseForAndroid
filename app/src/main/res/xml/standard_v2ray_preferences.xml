@@ -85,6 +85,17 @@
             app:title="@string/http_path"
             app:useSimpleSummaryProvider="true" />
         <com.takisoft.preferencex.SimpleMenuPreference
+            android:layout="@layout/nl_mid"
+            app:entries="@array/xhttp_modes"
+            app:entryValues="@array/xhttp_modes"
+            app:key="xhttpMode"
+            app:title="XHTTP Mode · Xray"
+            app:useSimpleSummaryProvider="true" />
+        <EditTextPreference
+            android:layout="@layout/nl_mid"
+            app:key="xhttpExtra"
+            app:title="XHTTP Extra (JSON)" />
+        <com.takisoft.preferencex.SimpleMenuPreference
             android:layout="@layout/nl_bot"
             app:entries="@array/transport_layer_encryption_label"
             app:entryValues="@array/transport_layer_encryption_value"

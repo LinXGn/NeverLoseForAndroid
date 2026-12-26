@@ -9,7 +9,7 @@ import zipfile
 PAGE = 16 * 1024
 MACHINES = {"arm64-v8a": 183, "armeabi-v7a": 40, "x86_64": 62, "x86": 3}
 SPLITS = {"arm64-v8a", "armeabi-v7a", "x86_64"}
-NOTICES = ("COPYING", "LICENSE", "NOTICE.md", "AUTHORS", "libcore/LICENSE",
+NOTICES = ("COPYING", "LICENSE", "NOTICE.md", "AUTHORS", "libcore/LICENSE", "xray/LICENSE",
            "sing-box/LICENSE", "sing-box/common/ja3/LICENSE")
 
 
@@ -57,6 +57,8 @@ def check_archive(path):
             if not SPLITS <= abis:
                 raise ValueError(f"{path}: missing ABIs {SPLITS - abis}")
             return
+        if any((abi, "libnlxray.so") not in found for abi in abis):
+            raise ValueError(f"{path}: missing libnlxray")
         if len(abis) != 1:
             raise ValueError(f"{path}: expected a split APK")
         for notice in NOTICES:

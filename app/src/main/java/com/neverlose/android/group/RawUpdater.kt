@@ -1,7 +1,9 @@
 package com.neverlose.android.group
 
 import com.neverlose.android.fmt.v2ray.RealityError
-import com.neverlose.android.fmt.v2ray.checkTransport
+import com.neverlose.android.fmt.v2ray.isXhttp
+import com.neverlose.android.fmt.v2ray.xhttpMode
+import com.neverlose.android.fmt.v2ray.xhttpExtra
 import android.annotation.SuppressLint
 import com.neverlose.android.R
 import com.neverlose.android.database.*
@@ -492,7 +494,17 @@ object RawUpdater : GroupUpdater() {
                             }
                             // Apply after tls so YAML key order cannot disable REALITY.
                             try {
-                                checkTransport(proxy["network"]?.toString().orEmpty())
+                                if (isXhttp(proxy["network"]?.toString().orEmpty())) {
+                                    if (!bean.isVLESS) throw RealityError("XHTTP 当前仅支持 VLESS")
+                                    val x = (proxy["xhttp-opts"] ?: proxy["splithttp-opts"]) as? Map<*, *>
+                                    bean.type = "xhttp"
+                                    bean.host = x?.get("host")?.toString().orEmpty()
+                                    bean.path = x?.get("path")?.toString().orEmpty()
+                                    bean.xhttpMode = xhttpMode(x?.get("mode")?.toString())
+                                    val extra = x?.get("extra")
+                                    val raw = if (extra is Map<*, *>) org.json.JSONObject(extra).toString() else extra?.toString()
+                                    bean.xhttpExtra = xhttpExtra(raw)?.toString().orEmpty()
+                                }
                                 if ("reality-opts" in proxy) {
                                     val opts = proxy["reality-opts"] as? Map<*, *>
                                     val key = opts?.get("public-key")?.toString()?.trim()
@@ -707,7 +719,7 @@ object RawUpdater : GroupUpdater() {
                     it.initializeDefaultValues()
                     if (it is StandardV2RayBean) {
                         // 1. SNI
-                        if (it.isTLS() && it.sni.isNullOrBlank() && !it.host.isNullOrBlank() && !it.host.isIpAddress()) {
+                        if (it.type != "xhttp" && it.isTLS() && it.sni.isNullOrBlank() && !it.host.isNullOrBlank() && !it.host.isIpAddress()) {
                             it.sni = it.host
                         }
                         // 2. globalClientFingerprint

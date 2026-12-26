@@ -9,13 +9,13 @@
 | JDK | 21，需包含 javac |
 | Gradle | 8.14.4，使用仓库的 Wrapper |
 | Android SDK | Platform 36、Build Tools 36.1.0、Platform Tools |
-| 构建原生库 | Go 1.25、Android NDK 25.0.8775105、Bash |
+| 构建原生库 | Go 1.25（libcore）及 Go 1.26（Xray，可通过 GOTOOLCHAIN=auto 获取）、Android NDK 25.0.8775105、Bash |
 
 将 `JAVA_HOME` 指向 JDK，`ANDROID_HOME` 指向 SDK，确保 `java`、`javac` 和 `go` 在 PATH 中。首次构建需要联网获取 Gradle、Maven 和 Go 依赖。
 
 ## 准备原生库
 
-Android 模块依赖 `app/libs/libcore.aar`。若已有与当前源码匹配的 AAR，可直接进入 Gradle 步骤。更换内核或修改 Go 代码后需要重建。
+Android 模块依赖 `app/libs/libcore.aar` 和 `app/libs/xray/<ABI>/libnlxray.so`。若已有与当前源码匹配的两套库，可直接进入 Gradle 步骤。更换内核或修改 Go 代码后需要重建。
 
 在 Linux 或 WSL 中运行以下命令。初始化脚本会整理 Go 依赖并安装 gomobile，建议在干净检出中运行，提交前检查依赖文件变更。
 
@@ -28,6 +28,8 @@ export PATH="$GOPATH/bin:$JAVA_HOME/bin:$PATH"
   bash build.sh
 )
 test -s app/libs/libcore.aar
+bash xray/build.sh
+(cd xray && go test ./...)
 ```
 
 `libcore/go.mod` 使用同级 `sing-box/` 源码。若在临时目录构建时出现 `error obtaining VCS status`，可仅对构建命令使用 `GOFLAGS=-buildvcs=false bash build.sh`。
@@ -39,7 +41,7 @@ bash gradlew --no-daemon --max-workers=4 :app:testStandardDebugUnitTest :app:ass
 bash gradlew --no-daemon --max-workers=4 :app:assembleStandardRelease
 ```
 
-Windows PowerShell 示例（先准备好 AAR，按实际安装位置调整路径）：
+Windows PowerShell 示例（先准备好 AAR 与三种架构的 Xray 库，按实际安装位置调整路径）：
 
 ```powershell
 $env:JAVA_HOME='D:\toolchain\jdk21'

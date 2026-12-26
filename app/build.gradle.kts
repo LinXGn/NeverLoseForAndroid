@@ -12,14 +12,24 @@ setupApp()
 
 val collectLicenseNotices = tasks.register<Sync>("collectLicenseNotices") {
     from(rootProject.projectDir) {
-        include("COPYING", "LICENSE", "NOTICE.md", "AUTHORS", "libcore/LICENSE",
+        include("COPYING", "LICENSE", "NOTICE.md", "AUTHORS", "libcore/LICENSE", "xray/LICENSE",
             "sing-box/LICENSE", "sing-box/common/ja3/LICENSE")
         into("licenses")
     }
     into(layout.buildDirectory.dir("generated/notices"))
 }
 
-tasks.named("preBuild") { dependsOn(collectLicenseNotices) }
+val verifyXray by tasks.registering {
+    doLast {
+        for (abi in listOf("arm64-v8a", "armeabi-v7a", "x86_64")) {
+            check(file("libs/xray/$abi/libnlxray.so").isFile) {
+                "Missing Xray for $abi. Run bash xray/build.sh from the repository root."
+            }
+        }
+    }
+}
+
+tasks.named("preBuild") { dependsOn(collectLicenseNotices, verifyXray) }
 
 kotlin {
     jvmToolchain(21)
@@ -59,6 +69,7 @@ android {
         aidl = true
     }
 
+    sourceSets.getByName("main").jniLibs.srcDir("libs/xray")
     sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/notices"))
 
     packaging {

@@ -156,8 +156,18 @@ fun StandardV2RayBean.parseDuckSoft(url: HttpUrl) {
 
     type = url.firstParameter("type", "network")?.lowercase() ?: "tcp"
     if (type == "raw") type = "tcp"
-    checkTransport(type)
-    if (type == "h2" || url.queryParameter("headerType") == "http") type = "http"
+    if (isXhttp(type)) {
+        if (!isVLESS) throw RealityError("XHTTP 当前仅支持 VLESS")
+        type = "xhttp"
+        if (url.firstParameter("encryption") !in listOf(null, "none")) {
+            throw RealityError("暂不支持此 VLESS encryption")
+        }
+        host = url.queryParameter("host").orEmpty()
+        path = url.queryParameter("path").orEmpty()
+        xhttpMode = xhttpMode(url.queryParameter("mode"))
+        xhttpExtra = xhttpExtra(url.queryParameter("extra"))?.toString().orEmpty()
+    }
+    if (type == "h2" || (type == "tcp" && url.queryParameter("headerType") == "http")) type = "http"
 
     val publicKey = url.firstParameter("pbk", "publicKey", "public-key", "public_key")
     security = url.firstParameter("security")?.lowercase()
@@ -177,7 +187,7 @@ fun StandardV2RayBean.parseDuckSoft(url: HttpUrl) {
                 sni = it
             }
             url.queryParameter("host")?.let {
-                if (sni.isNullOrBlank()) sni = it
+                if (type != "xhttp" && sni.isNullOrBlank()) sni = it
             }
             url.queryParameter("alpn")?.let {
                 alpn = it
@@ -454,6 +464,12 @@ fun StandardV2RayBean.toUriVMessVLESSTrojan(isTrojan: Boolean): String {
     }
 
     when (type) {
+        "xhttp" -> {
+            builder.addQueryParameter("mode", xhttpMode)
+            if (host.isNotBlank()) builder.addQueryParameter("host", host)
+            if (path.isNotBlank()) builder.addQueryParameter("path", path)
+            if (xhttpExtra.isNotBlank()) builder.addQueryParameter("extra", xhttpExtra)
+        }
         "tcp" -> {}
         "ws", "http", "httpupgrade" -> {
             if (host.isNotBlank()) {

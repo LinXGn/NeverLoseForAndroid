@@ -303,6 +303,7 @@ data class ProxyEntity(
                     name = "profiles.txt"
                 }
 
+                config.xrayConfigs.values.forEach { append("\n\n").append(it) }
                 for ((chain) in config.externalIndex) {
                     chain.entries.forEachIndexed { index, (port, profile) ->
                         when (val bean = profile.requireBean()) {
@@ -334,6 +335,7 @@ data class ProxyEntity(
 
     fun needExternal(): Boolean {
         return when (type) {
+            TYPE_VMESS -> vmessBean?.let { it.isVLESS && it.type == "xhttp" } == true
             TYPE_TROJAN_GO -> true
             TYPE_MIERU -> true
             TYPE_NAIVE -> true

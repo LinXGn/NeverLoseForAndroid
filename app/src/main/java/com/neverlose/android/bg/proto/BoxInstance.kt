@@ -28,6 +28,7 @@ abstract class BoxInstance(
     lateinit var config: ConfigBuildResult
 
     val pluginPath = hashMapOf<String, PluginManager.InitResult>()
+    private val xray = com.neverlose.android.core.XraySessions()
     val pluginConfigs = hashMapOf<Int, Pair<Int, String>>()
     val externalInstances = hashMapOf<Int, AbstractInstance>()
     open lateinit var processes: GuardedProcessPool
@@ -200,7 +201,13 @@ abstract class BoxInstance(
             }
         }
 
-        startCore()
+        xray.launch(config.xrayConfigs.values)
+        try {
+            startCore()
+        } catch (failure: Throwable) {
+            xray.close()
+            throw failure
+        }
     }
 
     @Suppress("EXPERIMENTAL_API_USAGE")
@@ -216,6 +223,7 @@ abstract class BoxInstance(
         if (::processes.isInitialized) runCatching { processes.close(GlobalScope + Dispatchers.IO) }
 
         runCatching { closeCore() }
+        xray.close()
     }
 
 }

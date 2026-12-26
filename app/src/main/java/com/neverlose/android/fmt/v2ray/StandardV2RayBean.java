@@ -20,6 +20,8 @@ public abstract class StandardV2RayBean extends AbstractBean {
     public String host;
 
     public String path;
+    public String xhttpMode = "auto";
+    public String xhttpExtra = "";
 
     // --------------------------------------- tls?
 
@@ -112,7 +114,7 @@ public abstract class StandardV2RayBean extends AbstractBean {
 
     @Override
     public void serialize(ByteBufferOutput output) {
-        output.writeInt(4);
+        output.writeInt("xhttp".equals(type) ? 5 : 4);
         super.serialize(output);
         output.writeString(uuid);
         output.writeString(encryption);
@@ -124,6 +126,13 @@ public abstract class StandardV2RayBean extends AbstractBean {
         switch (type) {
             case "tcp":
             case "quic": {
+                break;
+            }
+            case "xhttp": {
+                output.writeString(host);
+                output.writeString(path);
+                output.writeString(xhttpMode);
+                output.writeString(xhttpExtra);
                 break;
             }
             case "ws": {
@@ -181,6 +190,15 @@ public abstract class StandardV2RayBean extends AbstractBean {
         switch (type) {
             case "tcp":
             case "quic": {
+                break;
+            }
+            case "xhttp": {
+                if (version >= 5) {
+                    host = input.readString();
+                    path = input.readString();
+                    xhttpMode = input.readString();
+                    xhttpExtra = input.readString();
+                }
                 break;
             }
             case "ws": {

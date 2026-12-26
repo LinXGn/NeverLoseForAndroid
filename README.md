@@ -21,6 +21,8 @@
 > [!TIP]
 > **v2.5.4**　添加服务器面板适配窄屏与大字体，节点列表支持离线 IP 地区识别，原生库与 APK 均通过 16 KB 对齐检查。[查看完整变更](https://github.com/LinXGn/NeverLoseForAndroid/releases/tag/v2.5.4)
 
+**开发版 · 双内核**　VLESS + XHTTP 自动交给 Xray-core，sing-box 保留 VPN、DNS 和分流。此功能未包含在上方 v2.5.4 正式版中。[参数说明与运行路径](docs/dual-core.md)
+
 ## 快速连接
 
 1. **导入配置**　打开「节点」右上角的添加入口。二维码选扫码，已有分享链接选剪贴板，本地配置选文件。手动填写时，先选择服务端使用的协议。

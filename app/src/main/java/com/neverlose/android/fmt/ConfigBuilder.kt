@@ -1,6 +1,8 @@
 package com.neverlose.android.fmt
 
 import android.widget.Toast
+import com.neverlose.android.fmt.v2ray.xrayConfig
+import java.util.UUID
 import com.neverlose.android.*
 import com.neverlose.android.bg.VpnService
 import com.neverlose.android.database.DataStore
@@ -59,6 +61,7 @@ class ConfigBuildResult(
     var trafficMap: Map<String, List<ProxyEntity>>,
     var profileTagMap: Map<Long, String>,
     val selectorGroupId: Long,
+    val xrayConfigs: Map<Int, String> = emptyMap(),
 ) {
     data class IndexEntity(var chain: LinkedHashMap<Int, ProxyEntity>)
 }
@@ -147,6 +150,7 @@ fun buildConfig(
     val enableDnsRouting = DataStore.enableDnsRouting
     val useFakeDns = DataStore.enableFakeDns && !forTest
     val needSniff = DataStore.trafficSniffing > 0
+    val xrayConfigs = mutableMapOf<Int, String>()
     val externalIndexMap = ArrayList<IndexEntity>()
     val ipv6Mode = if (forTest) IPv6Mode.ENABLE else DataStore.ipv6Mode
 
@@ -385,6 +389,10 @@ fun buildConfig(
                         type = "socks"
                         server = LOCALHOST
                         server_port = localPort
+                        if (proxyEntity.vmessBean != null) {
+                            username = "nl"
+                            password = UUID.randomUUID().toString()
+                        }
                     }
                 } else {
                     // internal outbound
@@ -487,7 +495,7 @@ fun buildConfig(
                 // not loop back into the proxy. Only the entry node of a chain
                 // (index == lastIndex) gets this direct rule; earlier hops are
                 // routed through the next outbound by the chain rules above.
-                if (proxyEntity.needExternal() && index == profileList.lastIndex) {
+                if (proxyEntity.needExternal() && proxyEntity.vmessBean == null && index == profileList.lastIndex) {
                     val pluginServer = bean.serverAddress
                     if (pluginServer.isIpAddress()) {
                         route.rules.add(0, Rule_DefaultOptions().apply {
@@ -504,7 +512,7 @@ fun buildConfig(
                 if (bean.canMapping() && proxyEntity.needExternal()) {
                     // With ss protect, don't use mapping
                     var needExternal = true
-                    if (index == profileList.lastIndex) {
+                    if (index == profileList.lastIndex && proxyEntity.vmessBean == null) {
                         val pluginId = when (bean) {
                             is HysteriaBean -> if (bean.protocolVersion == 1) "hysteria-plugin" else "hysteria2-plugin"
                             else -> ""
@@ -540,6 +548,11 @@ fun buildConfig(
                             }
                         })
                     }
+                }
+
+                if (proxyEntity.vmessBean != null && proxyEntity.needExternal()) {
+                    val socks = currentOutbound as Outbound_SocksOptions
+                    xrayConfigs[socks.server_port] = proxyEntity.vmessBean!!.xrayConfig(socks.server_port, socks.password)
                 }
 
                 // WireGuard is an endpoint (sing-box 1.13+), not an outbound,
@@ -970,7 +983,8 @@ fun buildConfig(
             proxy.id,
             trafficMap,
             tagMap,
-            if (buildOutboundGroup) group.id else -1L
+            if (buildOutboundGroup) group.id else -1L,
+            xrayConfigs,
         )
     }
 

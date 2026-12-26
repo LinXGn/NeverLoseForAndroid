@@ -10,8 +10,8 @@ internal fun HttpUrl.firstParameter(vararg keys: String): String? =
     keys.firstNotNullOfOrNull { key -> queryParameter(key)?.trim()?.takeIf { it.isNotEmpty() } }
 
 internal fun checkTransport(type: String) {
-    if (type.lowercase() in setOf("xhttp", "splithttp", "split-http")) {
-        throw RealityError("当前内核不支持 XHTTP / SplitHTTP，请使用服务端提供的 TCP 或 gRPC 节点")
+    if (isXhttp(type)) {
+        throw RealityError("XHTTP 需要使用 VLESS 和 Xray 内核")
     }
 }
 

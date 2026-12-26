@@ -23,8 +23,10 @@ jobs:
         id: cache
         uses: actions/cache@v5
         with:
-          path: app/libs/libcore.aar
-          key: libcore-${{ runner.os }}-go${{ env.GO_VERSION }}-${{ hashFiles('libcore/**', 'buildScript/**', 'sing-box/**', '.github/workflows/libcore.yml') }}
+          path: |
+            app/libs/libcore.aar
+            app/libs/xray
+          key: libcore-${{ runner.os }}-go${{ env.GO_VERSION }}-${{ hashFiles('xray/**', 'libcore/**', 'buildScript/**', 'sing-box/**', '.github/workflows/libcore.yml') }}
       - uses: actions/setup-java@v5
         if: steps.cache.outputs.cache-hit != 'true'
         with:
@@ -41,6 +43,9 @@ jobs:
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "ndk;25.0.8775105"
           ./run lib core
+          (cd sing-box && go build -tags with_utls,badlinkname,tfogo_checklinkname0 -ldflags=-checklinkname=0 -o "$RUNNER_TEMP/sing-box" ./cmd/sing-box)
+          (cd xray && SING_BOX_BIN="$RUNNER_TEMP/sing-box" go test -count=1 ./...)
+          bash xray/build.sh
           (cd libcore && go test geoip.go geoip_test.go)
           (cd libcore && go test -tags with_utls,badlinkname,tfogo_checklinkname0 -ldflags=-checklinkname=0 reality_test.go)
       - name: Verify native ELF alignment including cached builds
@@ -49,5 +54,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: libcore-aar
-          path: app/libs/libcore.aar
+          path: |
+            app/libs/libcore.aar
+            app/libs/xray
           retention-days: 1

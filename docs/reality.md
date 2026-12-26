@@ -10,13 +10,13 @@
 | --- | --- |
 | TCP / RAW | 选 TCP。仅服务器要求 Vision 时选择 `xtls-rprx-vision` |
 | gRPC | 选 gRPC，逐字核对服务名，注意大小写。不要照抄其他节点的 Vision 设置 |
-| XHTTP / SplitHTTP | 当前内核不支持。需要服务端提供兼容入口，仅修改客户端传输类型无法转换协议 |
+| XHTTP / SplitHTTP | 双内核体验版支持 VLESS + XHTTP。Flow 留空，详见[双内核说明](dual-core.md) |
 | `sni` / `serverName` | 填服务端允许的域名。地址为 IP 时需要单独填写，域名地址留空时默认使用该域名 |
 | `pbk` / `publicKey` | 服务端提供的 32 字节公钥，通常是 43 个 Base64URL 字符。不要填写私钥 |
 | `sid` / `shortId` | 偶数位十六进制，最多 16 位，保留前导零。只有服务端明确允许空值时才留空 |
 | `fp` / `fingerprint` | 缺省使用 chrome。未知指纹会报错，请根据服务端要求选择支持的指纹 |
 
-Clash YAML 的 `reality-opts` 使用 `public-key` 和 `short-id`。建议给 Short ID 加引号，例如 `short-id: "0012"`。混合订阅会跳过缺公钥或使用 XHTTP 的条目，保留其他可解析节点。若整组只有此类条目，导入会提示错误。更新前请备份原始订阅。
+Clash YAML 的 `reality-opts` 使用 `public-key` 和 `short-id`。建议给 Short ID 加引号，例如 `short-id: "0012"`。混合订阅会跳过缺公钥或 XHTTP 参数不受支持 的条目，保留其他可解析节点。若整组只有此类条目，导入会提示错误。更新前请备份原始订阅。
 
 ## 分层排查
 

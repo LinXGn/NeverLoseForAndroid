@@ -38,7 +38,7 @@ class RealityTest {
     }
 
     @Test fun noSilentDowngrade() {
-        for (query in listOf("security=reality", "security=reality&pbk=", "type=xhttp", "type=splitHTTP")) {
+        for (query in listOf("security=reality", "security=reality&pbk=", "type=xhttp&mode=invalid", "type=splitHTTP&extra=invalid")) {
             assertThrows(RealityError::class.java) { parseV2Ray(link + query) }
         }
         val plain = parseV2Ray(link + "security=tls&sni=example.org")
@@ -84,7 +84,7 @@ class RealityTest {
     @Test fun mixedSubscriptionKeepsSupportedEntries() = runBlocking {
         val yaml = """
             proxies:
-              - {name: unknown, type: vless, server: 192.0.2.1, port: 443, network: xhttp}
+              - {name: unknown, type: vless, server: 192.0.2.1, port: 443, network: xhttp, xhttp-opts: {mode: invalid}}
               - {name: missing, type: vless, server: 192.0.2.1, port: 443, reality-opts: {}}
               - {name: good, type: vless, server: 192.0.2.1, port: 443, tls: true}
         """.trimIndent()

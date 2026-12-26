@@ -46,3 +46,12 @@ is distributed under Creative Commons Attribution 4.0 International.
 https://db-ip.com/db/download/ip-to-country-lite
 https://creativecommons.org/licenses/by/4.0/
 Source: https://download.db-ip.com/free/dbip-country-lite-2026-12.mmdb.gz
+
+## Xray-core
+
+The dual-core development build includes Xray-core v1.260327.0, copyright
+XTLS contributors, under Mozilla Public License 2.0. The upstream module is
+used unmodified. Source and license are available at
+https://github.com/XTLS/Xray-core/tree/v1.260327.0 and in
+[the MPL 2.0 text](xray/LICENSE). The native bridge, build script, dependency
+versions and checksums are in [xray/](xray/). This is an independent integration.
