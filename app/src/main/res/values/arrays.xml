@@ -451,9 +451,15 @@
         <item>zero</item>
     </string-array>
 
+    <string-array name="transport_layer_encryption_label">
+        <item>None</item>
+        <item>TLS</item>
+        <item>REALITY</item>
+    </string-array>
     <string-array name="transport_layer_encryption_value">
         <item>none</item>
         <item>tls</item>
+        <item>reality</item>
     </string-array>
 
     <string-array name="notification_entry">

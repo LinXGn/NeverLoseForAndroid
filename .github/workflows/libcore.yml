@@ -42,6 +42,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "ndk;25.0.8775105"
           ./run lib core
           (cd libcore && go test geoip.go geoip_test.go)
+          (cd libcore && go test -tags with_utls,badlinkname,tfogo_checklinkname0 -ldflags=-checklinkname=0 reality_test.go)
       - name: Verify native ELF alignment including cached builds
         run: python3 ci/check_android.py app/libs/libcore.aar
       - name: Upload LibCore Artifact

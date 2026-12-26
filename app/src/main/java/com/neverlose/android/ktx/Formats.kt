@@ -1,5 +1,6 @@
 package com.neverlose.android.ktx
 
+import com.neverlose.android.fmt.v2ray.RealityError
 import com.google.gson.JsonParser
 import com.neverlose.android.fmt.AbstractBean
 import com.neverlose.android.fmt.Serializable
@@ -112,6 +113,7 @@ suspend fun parseProxies(text: String): List<AbstractBean> {
     val entities = ArrayList<AbstractBean>()
     val entitiesByLine = ArrayList<AbstractBean>()
 
+    var realityError: RealityError? = null
     fun String.parseLink(entities: ArrayList<AbstractBean>) {
         if (startsWith("clash://install-config?") || startsWith("sn://subscription?")) {
             throw SubscriptionFoundException(this)
@@ -154,18 +156,21 @@ suspend fun parseProxies(text: String): List<AbstractBean> {
             runCatching {
                 entities.add(parseV2Ray(this))
             }.onFailure {
+                if (it is RealityError) realityError = it
                 Logs.w("Invalid proxy link")
             }
         } else if (startsWith("vless://")) {
             runCatching {
                 entities.add(parseV2Ray(this))
             }.onFailure {
+                if (it is RealityError) realityError = it
                 Logs.w("Invalid proxy link")
             }
         } else if (startsWith("trojan://")) {
             runCatching {
                 entities.add(parseTrojan(this))
             }.onFailure {
+                if (it is RealityError) realityError = it
                 Logs.w("Invalid proxy link")
             }
         } else if (startsWith("trojan-go://")) {
@@ -231,7 +236,7 @@ suspend fun parseProxies(text: String): List<AbstractBean> {
     for (link in linksByLine) {
         link.parseLink(entitiesByLine)
     }
-//    var isBadLink = false
+    if (entities.isEmpty() && entitiesByLine.isEmpty()) realityError?.let { throw it }
     if (entities.onEach { it.initializeDefaultValues() }.size == entitiesByLine.onEach { it.initializeDefaultValues() }.size) run test@{
         entities.forEachIndexed { index, bean ->
             val lineBean = entitiesByLine[index]

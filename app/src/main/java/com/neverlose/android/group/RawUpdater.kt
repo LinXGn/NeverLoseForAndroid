@@ -1,5 +1,7 @@
 package com.neverlose.android.group
 
+import com.neverlose.android.fmt.v2ray.RealityError
+import com.neverlose.android.fmt.v2ray.checkTransport
 import android.annotation.SuppressLint
 import com.neverlose.android.R
 import com.neverlose.android.database.*
@@ -29,7 +31,10 @@ import org.ini4j.Ini
 import org.json.JSONArray
 import org.json.JSONObject
 import org.json.JSONTokener
-import org.yaml.snakeyaml.TypeDescription
+import org.yaml.snakeyaml.constructor.SafeConstructor
+import org.yaml.snakeyaml.nodes.MappingNode
+import org.yaml.snakeyaml.nodes.ScalarNode
+import org.yaml.snakeyaml.nodes.Tag
 import org.yaml.snakeyaml.Yaml
 import org.yaml.snakeyaml.error.YAMLException
 import java.io.StringReader
@@ -235,12 +240,22 @@ object RawUpdater : GroupUpdater() {
 
             try {
 
-                val yaml = Yaml().apply {
-                    addTypeDescription(TypeDescription(String::class.java, "str"))
-                }.loadAs(text, Map::class.java)
+                // YAML 1.1 treats unquoted 0012 as octal. Short IDs are hex strings.
+                val yaml = Yaml(object : SafeConstructor() {
+                    override fun constructMapping2ndStep(node: MappingNode, mapping: MutableMap<Any, Any>) {
+                        for (entry in node.value) {
+                            val value = entry.valueNode as? ScalarNode ?: continue
+                            if ((entry.keyNode as? ScalarNode)?.value == "short-id" && value.tag != Tag.NULL) {
+                                value.tag = Tag.STR
+                            }
+                        }
+                        super.constructMapping2ndStep(node, mapping)
+                    }
+                }).load<Map<*, *>>(text)
 
                 val globalClientFingerprint = yaml["global-client-fingerprint"]?.toString() ?: ""
 
+                var invalidReality: RealityError? = null
                 for (proxy in (yaml["proxies"] as? (List<Map<String, Any?>>) ?: error(
                     app.getString(R.string.no_proxies_found_in_file)
                 ))) {
@@ -370,20 +385,6 @@ object RawUpdater : GroupUpdater() {
                                     "client-fingerprint" -> bean.utlsFingerprint =
                                         opt.value as String
 
-                                    "reality-opts" -> (opt.value as? Map<String, Any?>)?.also {
-                                        for (realityOpt in it) {
-                                            bean.security = "tls"
-
-                                            when (realityOpt.key) {
-                                                "public-key" -> bean.realityPubKey =
-                                                    realityOpt.value?.toString()
-
-                                                "short-id" -> bean.realityShortId =
-                                                    realityOpt.value?.toString()
-                                            }
-                                        }
-                                    }
-
                                     "network" -> {
                                         when (opt.value) {
                                             "h2", "http" -> bean.type = "http"
@@ -488,6 +489,21 @@ object RawUpdater : GroupUpdater() {
                                         }
                                     }
                                 }
+                            }
+                            // Apply after tls so YAML key order cannot disable REALITY.
+                            try {
+                                checkTransport(proxy["network"]?.toString().orEmpty())
+                                if ("reality-opts" in proxy) {
+                                    val opts = proxy["reality-opts"] as? Map<*, *>
+                                    val key = opts?.get("public-key")?.toString()?.trim()
+                                    if (key.isNullOrEmpty()) throw RealityError("REALITY 缺少 public-key")
+                                    bean.security = "tls"
+                                    bean.realityPubKey = key
+                                    bean.realityShortId = opts["short-id"]?.toString()?.trim().orEmpty()
+                                }
+                            } catch (error: RealityError) {
+                                invalidReality = error
+                                continue
                             }
                             proxies.add(bean)
                         }
@@ -685,6 +701,7 @@ object RawUpdater : GroupUpdater() {
                     }
                 }
 
+                if (proxies.isEmpty()) invalidReality?.let { throw it }
                 // Fix ent
                 proxies.forEach {
                     it.initializeDefaultValues()
@@ -726,12 +743,16 @@ object RawUpdater : GroupUpdater() {
         try {
             return parseProxies(text.decodeBase64UrlSafe()).takeIf { it.isNotEmpty() }
                 ?: error("Not found")
+        } catch (e: RealityError) {
+            throw e
         } catch (e: Exception) {
             Logs.w(e)
         }
 
         try {
             return parseProxies(text).takeIf { it.isNotEmpty() } ?: error("Not found")
+        } catch (e: RealityError) {
+            throw e
         } catch (e: SubscriptionFoundException) {
             throw e
         } catch (ignored: Exception) {

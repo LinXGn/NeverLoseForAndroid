@@ -48,10 +48,18 @@ object Protocols {
         }
     }
 
+    private fun realityFailure(message: String): String? = when {
+        "reality verification failed" in message -> "REALITY 验证失败，请核对公钥、Short ID、SNI 和设备时间"
+        "utls is required by reality" in message -> "REALITY 需要启用 uTLS 指纹"
+        "unknown utls fingerprint" in message -> "当前内核不支持该 uTLS 指纹"
+        else -> null
+    }
+
     // Test
 
     fun genFriendlyMsg(msg: String): String {
         val msgL = msg.lowercase()
+        realityFailure(msgL)?.let { return it }
         return when {
             msgL.contains("timeout") || msgL.contains("deadline") -> {
                 app.getString(R.string.connection_test_timeout)
@@ -69,6 +77,7 @@ object Protocols {
     // Anything unknown is returned unchanged.
     fun genCoreError(msg: String): String {
         val msgL = msg.lowercase()
+        realityFailure(msgL)?.let { return it }
         return when {
             msgL.contains("unknown outbound type") -> {
                 val type = msg.substringAfter("unknown outbound type", "")

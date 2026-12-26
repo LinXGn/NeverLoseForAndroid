@@ -50,10 +50,12 @@ fun parseV2Ray(link: String): StandardV2RayBean {
         }
     }
 
-    try {
-        return tryResolveVmess4Kitsunebi(link)
-    } catch (e: Exception) {
-        Logs.i("try Kitsunebi: " + e.readableMessage)
+    if (link.startsWith("vmess://")) {
+        try {
+            return tryResolveVmess4Kitsunebi(link)
+        } catch (e: Exception) {
+            Logs.i("try Kitsunebi: " + e.readableMessage)
+        }
     }
 
     // "std" format
@@ -113,7 +115,7 @@ fun parseV2Ray(link: String): StandardV2RayBean {
             }
 
             "grpc" -> {
-                url.queryParameter("serviceName")?.let {
+                url.firstParameter("serviceName", "service_name", "service-name")?.let {
                     bean.path = it
                 }
             }
@@ -152,10 +154,15 @@ fun StandardV2RayBean.parseDuckSoft(url: HttpUrl) {
         path = url.pathSegments.joinToString("/")
     }
 
-    type = url.queryParameter("type") ?: "tcp"
+    type = url.firstParameter("type", "network")?.lowercase() ?: "tcp"
+    if (type == "raw") type = "tcp"
+    checkTransport(type)
     if (type == "h2" || url.queryParameter("headerType") == "http") type = "http"
 
-    security = url.queryParameter("security")
+    val publicKey = url.firstParameter("pbk", "publicKey", "public-key", "public_key")
+    security = url.firstParameter("security")?.lowercase()
+    if (security.isNullOrBlank() && publicKey != null) security = "reality"
+    if (security == "reality" && publicKey == null) throw RealityError("REALITY 缺少公钥（pbk），请检查分享链接")
     if (security.isNullOrBlank()) {
         security = if (this is TrojanBean) "tls" else "none"
     }
@@ -166,7 +173,7 @@ fun StandardV2RayBean.parseDuckSoft(url: HttpUrl) {
             url.queryParameter("allowInsecure")?.let {
                 allowInsecure = it == "1" || it == "true"
             }
-            url.queryParameter("sni")?.let {
+            url.firstParameter("sni", "serverName", "servername", "server_name")?.let {
                 sni = it
             }
             url.queryParameter("host")?.let {
@@ -178,10 +185,10 @@ fun StandardV2RayBean.parseDuckSoft(url: HttpUrl) {
             url.queryParameter("cert")?.let {
                 certificates = it
             }
-            url.queryParameter("pbk")?.let {
+            publicKey?.let {
                 realityPubKey = it
             }
-            url.queryParameter("sid")?.let {
+            url.firstParameter("sid", "shortId", "short-id", "short_id")?.let {
                 realityShortId = it
             }
         }
@@ -214,7 +221,7 @@ fun StandardV2RayBean.parseDuckSoft(url: HttpUrl) {
         }
 
         "grpc" -> {
-            url.queryParameter("serviceName")?.let {
+            url.firstParameter("serviceName", "service_name", "service-name")?.let {
                 path = it
             }
         }
@@ -238,7 +245,7 @@ fun StandardV2RayBean.parseDuckSoft(url: HttpUrl) {
 
     url.queryParameter("packetEncoding")?.let {
         when (it) {
-            "packet" -> packetEncoding = 1
+            "packet", "packetaddr" -> packetEncoding = 1
             "xudp" -> packetEncoding = 2
         }
     }
@@ -249,7 +256,7 @@ fun StandardV2RayBean.parseDuckSoft(url: HttpUrl) {
         }
     }
 
-    url.queryParameter("fp")?.let {
+    url.firstParameter("fp", "fingerprint", "client-fingerprint")?.let {
         utlsFingerprint = it
     }
 }
@@ -443,7 +450,7 @@ fun StandardV2RayBean.toUriVMessVLESSTrojan(isTrojan: Boolean): String {
 
     if (isVLESS) {
         builder.addQueryParameter("encryption", "none")
-        if (encryption != "auto") builder.addQueryParameter("flow", encryption)
+        if (encryption.isNotBlank() && encryption != "auto") builder.addQueryParameter("flow", encryption)
     }
 
     when (type) {
@@ -521,6 +528,7 @@ fun StandardV2RayBean.toUriVMessVLESSTrojan(isTrojan: Boolean): String {
 }
 
 fun buildSingBoxOutboundStreamSettings(bean: StandardV2RayBean): V2RayTransportOptions? {
+    checkTransport(bean.type)
     when (bean.type) {
         "tcp" -> {
             return null
@@ -591,20 +599,28 @@ fun buildSingBoxOutboundStreamSettings(bean: StandardV2RayBean): V2RayTransportO
 
 fun buildSingBoxOutboundTLS(bean: StandardV2RayBean): OutboundTLSOptions? {
     if (bean.security != "tls") return null
+    return buildTLSOptions(bean, DataStore.globalAllowInsecure)
+}
+
+internal fun buildTLSOptions(bean: StandardV2RayBean, globalAllowInsecure: Boolean): OutboundTLSOptions? {
+    if (bean.security != "tls") return null
     return OutboundTLSOptions().apply {
         enabled = true
-        insecure = bean.allowInsecure || DataStore.globalAllowInsecure
+        insecure = bean.allowInsecure || globalAllowInsecure
         if (bean.sni.isNotBlank()) server_name = bean.sni
         if (bean.alpn.isNotBlank()) alpn = bean.alpn.listByLineOrComma()
         if (bean.certificates.isNotBlank()) certificate = bean.certificates
         var fp = bean.utlsFingerprint
         if (bean.realityPubKey.isNotBlank()) {
+            val options = Reality.parse(bean.realityPubKey, bean.realityShortId.orEmpty(),
+                bean.sni.orEmpty(), bean.serverAddress.orEmpty(), fp.orEmpty())
+            server_name = options.sni
             reality = OutboundRealityOptions().apply {
                 enabled = true
-                public_key = bean.realityPubKey
-                short_id = bean.realityShortId
+                public_key = options.key
+                short_id = options.sid
             }
-            if (fp.isNullOrBlank()) fp = "chrome"
+            fp = options.fingerprint
         }
         if (fp.isNotBlank()) {
             utls = OutboundUTLSOptions().apply {

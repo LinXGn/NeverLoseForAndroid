@@ -1,6 +1,12 @@
 package com.neverlose.android.ui.profile
 
 import android.os.Bundle
+import android.widget.Toast
+import com.neverlose.android.fmt.v2ray.Reality
+import com.neverlose.android.fmt.v2ray.RealityError
+import com.neverlose.android.fmt.v2ray.checkTransport
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.preference.EditTextPreference
 import androidx.preference.PreferenceCategory
 import com.neverlose.android.Key
@@ -63,10 +69,41 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
 
         tmpBean = this // copy bean
         pbm.writeToCacheAll(this)
+        if (security == "tls" && !realityPubKey.isNullOrBlank()) {
+            DataStore.profileCacheStore.putString("security", "reality")
+        }
     }
 
     override fun StandardV2RayBean.serialize() {
         pbm.fromCacheAll(this)
+        // Keep the existing TLS + public key wire format for backups and Room.
+        if (security == "reality") {
+            val options = Reality.parse(realityPubKey, realityShortId, sni, serverAddress, utlsFingerprint)
+            security = "tls"
+            realityPubKey = options.key
+            realityShortId = options.sid
+            sni = options.sni
+            utlsFingerprint = options.fingerprint
+        } else {
+            realityPubKey = ""
+            realityShortId = ""
+        }
+    }
+
+    override suspend fun saveAndExit() {
+        try {
+            checkTransport(type.readStringFromCache())
+            if (security.readStringFromCache() == "reality") {
+                Reality.parse(realityPubKey.readStringFromCache(), realityShortId.readStringFromCache(),
+                    sni.readStringFromCache(), serverAddress.readStringFromCache(), utlsFingerprint.readStringFromCache())
+            }
+        } catch (error: RealityError) {
+            withContext(Dispatchers.Main) {
+                Toast.makeText(this@StandardV2RaySettingsActivity, error.message, Toast.LENGTH_LONG).show()
+            }
+            return
+        }
+        super.saveAndExit()
     }
 
     private lateinit var securityCategory: PreferenceCategory
@@ -196,7 +233,10 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
     }
 
     private fun updateTls(tls: String) {
-        val isTLS = "tls" in tls
+        val isReality = tls == "reality"
+        val isTLS = tls == "tls" || isReality
+        realityPubKey.preference.isVisible = isReality
+        realityShortId.preference.isVisible = isReality
         securityCategory.isVisible = isTLS
         tlsCamouflageCategory.isVisible = isTLS
         echCategory.isVisible = isTLS

@@ -86,7 +86,7 @@
             app:useSimpleSummaryProvider="true" />
         <com.takisoft.preferencex.SimpleMenuPreference
             android:layout="@layout/nl_bot"
-            app:entries="@array/transport_layer_encryption_value"
+            app:entries="@array/transport_layer_encryption_label"
             app:entryValues="@array/transport_layer_encryption_value"
             app:icon="@drawable/ic_baseline_layers_24"
             app:key="security"
