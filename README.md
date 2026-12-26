@@ -14,14 +14,14 @@
 
 用 Android VPN 接管应用流量，在手机上管理订阅、比较线路、配置 DNS 和分流规则。网络内核采用 [sing-box](https://github.com/SagerNet/sing-box)，常规 VPN 模式无需 Root 或 Shizuku。连接前请准备自己的节点或订阅。
 
-**[下载 v2.5.4 ARM64 ↗](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.5.4/NeverLose-2.5.4-arm64-v8a.apk)**　·　[其他架构与升级](#安装与升级)　·　[发布记录](https://github.com/LinXGn/NeverLoseForAndroid/releases/latest)
+**[下载 v2.6.0 ARM64 ↗](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.6.0/NeverLose-2.6.0-arm64-v8a.apk)**　·　[其他架构与升级](#安装与升级)　·　[发布记录](https://github.com/LinXGn/NeverLoseForAndroid/releases/latest)
 
 [快速连接](#快速连接)　/　[流量路径](#流量路径)　/　[智能选线](#智能选线)　/　[国旗识别](#线路识别)　/　[测速读数](#测速读数)　/　[隐私边界](#隐私边界)　/　[排查故障](#排查故障)　/　[开发与验证](#开发与验证)
 
 > [!TIP]
-> **v2.5.4**　添加服务器面板适配窄屏与大字体，节点列表支持离线 IP 地区识别，原生库与 APK 均通过 16 KB 对齐检查。[查看完整变更](https://github.com/LinXGn/NeverLoseForAndroid/releases/tag/v2.5.4)
+> **v2.6.0**　双内核正式上线，新增 VLESS + XHTTP 和独立 REALITY 配置入口。[查看完整变更](https://github.com/LinXGn/NeverLoseForAndroid/releases/tag/v2.6.0)
 
-**开发版 · 双内核**　VLESS + XHTTP 自动交给 Xray-core，sing-box 保留 VPN、DNS 和分流。此功能未包含在上方 v2.5.4 正式版中。[参数说明与运行路径](docs/dual-core.md)
+**sing-box × Xray-core**　VLESS + XHTTP 自动交给 Xray-core，sing-box 保留 VPN、DNS 和分流。旧版若未保留 XHTTP 参数，请从原始链接重新导入。[参数说明与运行路径](docs/dual-core.md)
 
 ## 快速连接
 
@@ -54,13 +54,13 @@
 
 ## 安装与升级
 
-支持 Android 7.0（API 24）及以上。**v2.5.4** 版本码为 **70**。在 Release 的 Assets 中下载对应架构的 APK。
+支持 Android 7.0（API 24）及以上。**v2.6.0** 版本码为 **75**。在 Release 的 Assets 中下载对应架构的 APK。
 
-| 设备 | v2.5.4 直接下载 |
+| 设备 | v2.6.0 直接下载 |
 | --- | --- |
-| 大多数近年的 Android 手机、平板 | [`arm64-v8a.apk`](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.5.4/NeverLose-2.5.4-arm64-v8a.apk) |
-| 仅支持 32 位 ARM 的旧设备 | [`armeabi-v7a.apk`](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.5.4/NeverLose-2.5.4-armeabi-v7a.apk) |
-| x86_64 模拟器或 Intel 设备 | [`x86_64.apk`](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.5.4/NeverLose-2.5.4-x86_64.apk) |
+| 大多数近年的 Android 手机、平板 | [`arm64-v8a.apk`](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.6.0/NeverLose-2.6.0-arm64-v8a.apk) |
+| 仅支持 32 位 ARM 的旧设备 | [`armeabi-v7a.apk`](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.6.0/NeverLose-2.6.0-armeabi-v7a.apk) |
+| x86_64 模拟器或 Intel 设备 | [`x86_64.apk`](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.6.0/NeverLose-2.6.0-x86_64.apk) |
 
 不确定时，可用 `adb shell getprop ro.product.cpu.abilist` 查看设备支持的架构，优先选列表中靠前的匹配项。下载后按 Android 提示确认安装。部分设备需要临时允许浏览器安装应用。
 
@@ -71,7 +71,7 @@
 
 ### 核验安装包
 
-从同一 Release 下载 [`SHA256SUMS.txt`](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.5.4/SHA256SUMS.txt)，核对对应文件的 SHA-256。也可以用 Android SDK 的 `apksigner verify --print-certs 文件名.apk` 验证签名。自 v2.3.1 起使用的正式签名证书 SHA-256 为
+从同一 Release 下载 [`SHA256SUMS.txt`](https://github.com/LinXGn/NeverLoseForAndroid/releases/download/v2.6.0/SHA256SUMS.txt)，核对对应文件的 SHA-256。也可以用 Android SDK 的 `apksigner verify --print-certs 文件名.apk` 验证签名。自 v2.3.1 起使用的正式签名证书 SHA-256 为
 
 ```text
 74ea1e2a01f1d4211e47ecc7e0c34d465386169f9800e0f20702122daba4e5b8
@@ -84,12 +84,12 @@
 
 ```bash
 # Linux
-sha256sum NeverLose-2.5.4-arm64-v8a.apk
+sha256sum NeverLose-2.6.0-arm64-v8a.apk
 # Android SDK Build Tools
-apksigner verify --print-certs NeverLose-2.5.4-arm64-v8a.apk
+apksigner verify --print-certs NeverLose-2.6.0-arm64-v8a.apk
 ```
 
-Windows PowerShell 可用 `Get-FileHash .\NeverLose-2.5.4-arm64-v8a.apk -Algorithm SHA256`，macOS 可用 `shasum -a 256 NeverLose-2.5.4-arm64-v8a.apk`。任一校验不符请停止安装，重新从正式发布页下载。
+Windows PowerShell 可用 `Get-FileHash .\NeverLose-2.6.0-arm64-v8a.apk -Algorithm SHA256`，macOS 可用 `shasum -a 256 NeverLose-2.6.0-arm64-v8a.apk`。任一校验不符请停止安装，重新从正式发布页下载。
 
 </details>
 
@@ -221,7 +221,7 @@ flowchart TD
 
 ## 排查故障
 
-**VLESS + REALITY 连接失败？** 参阅 [REALITY 参数对照与握手排查](docs/reality.md)。文档区分 v2.5.4 和开发版入口，包含 Vision、gRPC、Short ID 与不支持的传输方式。
+**VLESS + REALITY 连接失败？** 参阅 [REALITY 参数对照与握手排查](docs/reality.md)。文档区分 v2.5.4 和 v2.6.0 的入口，包含 Vision、gRPC、Short ID 与不支持的传输方式。
 
 | 症状 | 建议检查顺序 |
 | --- | --- |
@@ -272,7 +272,13 @@ bash gradlew :app:assembleStandardDebug
 ## 版本记录
 
 <details>
-<summary>展开 v2.5.0 至 v2.5.4 的变化</summary>
+<summary>展开 v2.5.0 至 v2.6.0 的变化</summary>
+
+### v2.6.0 双内核与 REALITY
+
+- VLESS 节点选择 `xhttp` 后自动使用 Xray-core，支持明文、TLS 和 REALITY。普通单节点配置继续使用 sing-box。
+- 增加 REALITY 公钥、Short ID、SNI、指纹检查和握手错误提示。修复 Clash YAML 中前导零丢失和配置顺序问题。
+- 双内核增大了安装包体积。选择器包含多个 XHTTP 节点时可能同时启动多个实例。支持范围及限制见[双内核使用说明](docs/dual-core.md)。
 
 ### v2.5.4 原生库与升级兼容
 

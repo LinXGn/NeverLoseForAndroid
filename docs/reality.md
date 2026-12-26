@@ -1,6 +1,6 @@
 # VLESS + REALITY 调试指南
 
-适用范围为包含独立 REALITY 选项的开发版。已发布的 v2.5.4 在 TLS 设置中填写公钥和 Short ID。
+v2.6.0 提供独立 REALITY 选项。v2.5.4 在 TLS 设置中填写公钥和 Short ID。
 
 ## 先确认传输方式
 
@@ -10,7 +10,7 @@
 | --- | --- |
 | TCP / RAW | 选 TCP。仅服务器要求 Vision 时选择 `xtls-rprx-vision` |
 | gRPC | 选 gRPC，逐字核对服务名，注意大小写。不要照抄其他节点的 Vision 设置 |
-| XHTTP / SplitHTTP | 双内核体验版支持 VLESS + XHTTP。Flow 留空，详见[双内核说明](dual-core.md) |
+| XHTTP / SplitHTTP | v2.6.0 支持 VLESS + XHTTP。Flow 留空，详见[双内核说明](dual-core.md) |
 | `sni` / `serverName` | 填服务端允许的域名。地址为 IP 时需要单独填写，域名地址留空时默认使用该域名 |
 | `pbk` / `publicKey` | 服务端提供的 32 字节公钥，通常是 43 个 Base64URL 字符。不要填写私钥 |
 | `sid` / `shortId` | 偶数位十六进制，最多 16 位，保留前导零。只有服务端明确允许空值时才留空 |
